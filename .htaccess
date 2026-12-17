@@ -1,0 +1,56 @@
+# ɩ.com / JustAnIota.com — Apache configuration (needs mod_rewrite).
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# AI memory (.uai, docs, AGENTS.md), tests, build scripts and application code are not web
+	# content. These rules run before the static-file shortcut below.
+	RewriteRule (^|/)\.uai(/|$) - [F,L,NC]
+	RewriteRule \.uai$ - [F,L,NC]
+	RewriteRule ^(app|content|templates|docs|tests|build)(/|$) - [F,L,NC]
+	RewriteRule ^(config\.php|router\.php|README\.md|AGENTS\.md)$ - [F,L,NC]
+	# A release zip left in the web root after extracting it is never served.
+	RewriteRule \.zip$ - [F,L,NC]
+
+	# Serve real files (CSS, JS, images) directly; everything else goes to index.php.
+	RewriteCond %{REQUEST_FILENAME} -f
+	RewriteRule ^ - [L]
+	RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "(\.uai|^AGENTS\.md|^README\.md)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+</FilesMatch>
+
+<IfModule mod_mime.c>
+	AddType application/manifest+json .webmanifest
+	AddType image/webp .webp
+	AddType text/javascript .mjs
+	AddDefaultCharset UTF-8
+	AddCharset UTF-8 .txt .js .mjs
+</IfModule>
+
+# Published IOTA-1 files (primer, registry, schema, vectors, reference
+# implementation) may be fetched by agents and tools on other origins.
+<IfModule mod_headers.c>
+	<FilesMatch "\.(txt|json|js|mjs)$">
+		<If "%{REQUEST_URI} =~ m#^/iota-1/#">
+			Header set Access-Control-Allow-Origin "*"
+		</If>
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 month"
+	ExpiresByType image/png "access plus 6 months"
+	ExpiresByType image/webp "access plus 6 months"
+	ExpiresByType image/x-icon "access plus 6 months"
+</IfModule>

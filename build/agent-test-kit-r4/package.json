@@ -1,0 +1,14 @@
+{
+  "name": "iota1-reasoning-transfer-kit-r4",
+  "version": "4.0.0-r4-draft",
+  "private": true,
+  "description": "IOTA-1 reasoning-transfer test: alpha.2, the unpublished machine-native draft alpha.3.m1, English and JSON at fixed token budgets (JustAnIota.com).",
+  "scripts": {
+    "dry": "node check.mjs",
+    "measure": "node measure.mjs",
+    "score": "node score.mjs"
+  },
+  "dependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

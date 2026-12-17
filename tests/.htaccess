@@ -1,0 +1,7 @@
+# Internal AI memory and test files. Never served to visitors.
+<IfModule mod_authz_core.c>
+	Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+	Deny from all
+</IfModule>

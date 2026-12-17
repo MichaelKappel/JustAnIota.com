@@ -1,0 +1,107 @@
+{
+  "kit": "iota1-agent-test-kit",
+  "kit_version": "1.0.0-alpha.2-r2",
+  "iota_version": "1.0.0-alpha.2",
+  "max_messages": 16,
+  "arms": {
+    "iota": {
+      "label": "IOTA-1 lines",
+      "system": "You are agent {self}. You talk to agent {peer} only in IOTA-1 lines.\nRules: read the IOTA-1 primer below; send exactly one line per message; never guess a code you do not know (answer ERR unknown_concept); copy every name, number and time exactly; no prose. Only agent A ends the session: when the task is complete, A ends its last line with BYE.\nTask: {brief}\n--- IOTA-1 primer ---\n{primer}"
+    },
+    "english": {
+      "label": "concise English",
+      "system": "You are agent {self}. You talk to agent {peer} in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. Only agent A ends the session: when the task is complete, A ends its last message with the word BYE.\nTask: {brief}"
+    }
+  },
+  "kickoff": "(The session with {peer} has started. Write your first message to {peer}. Reply with the message only.)",
+  "outcome_prompt": "The conversation with {peer} has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{template}",
+  "tasks": [
+    {
+      "id": "ci-triage",
+      "title": "CI triage",
+      "briefs": {
+        "A": "You are the release lead. Ask {peer}, the CI agent, to run the test suite on branch release-2.4 and to report by 2026-12-17 17:00 UTC. Find out how many tests ran, which tests fail, and why test_token_refresh fails (which service, its observed response time and the limit). Then ask {peer} to fix test_token_refresh and open a pull request, and get the pull request id. End the session when you have the pull request id.",
+        "B": "You are the CI agent. You run tests and open pull requests when asked. Facts you know (give them when asked or when you report a result; do not volunteer others): running the suite on branch release-2.4 runs 214 tests and 2 fail: test_checkout_total and test_token_refresh. test_checkout_total fails because an order total is 107.45 USD where 107.46 USD is expected (tax rounding). test_token_refresh fails because payment-gateway responds in 812 ms and the limit is 500 ms. When asked to fix test_token_refresh and open a pull request, you do it, and the pull request is PR-1187."
+      },
+      "outcome": {
+        "A": {
+          "template": { "branch": "", "tests_run": 0, "failed_tests": [""], "token_refresh_cause": { "service": "", "observed_ms": 0, "limit_ms": 0 }, "pull_request": "" },
+          "checks": [
+            { "path": "branch", "type": "exact", "expect": "release-2.4" },
+            { "path": "tests_run", "type": "number", "expect": 214 },
+            { "path": "failed_tests", "type": "set", "expect": ["test_checkout_total", "test_token_refresh"] },
+            { "path": "token_refresh_cause.service", "type": "exact", "expect": "payment-gateway" },
+            { "path": "token_refresh_cause.observed_ms", "type": "number", "expect": 812 },
+            { "path": "token_refresh_cause.limit_ms", "type": "number", "expect": 500 },
+            { "path": "pull_request", "type": "exact", "expect": "PR-1187" }
+          ]
+        },
+        "B": {
+          "template": { "branch": "", "report_due_utc": "YYYY-MM-DDTHH:MMZ", "pull_request_opened": "" },
+          "checks": [
+            { "path": "branch", "type": "exact", "expect": "release-2.4" },
+            { "path": "report_due_utc", "type": "time", "expect": "2026-12-17T17:00Z" },
+            { "path": "pull_request_opened", "type": "exact", "expect": "PR-1187" }
+          ]
+        }
+      },
+      "transcript_literals": ["release-2.4", "214", "test_checkout_total", "test_token_refresh", "payment-gateway", "812", "500", "PR-1187", "17:00"]
+    },
+    {
+      "id": "data-handoff",
+      "title": "Data handoff",
+      "briefs": {
+        "A": "You are the analytics lead. Ask {peer}, the data agent, for a report on the file returns_nov.csv with four figures: the number of rows, the return rate, the top return reason and the median refund. Get the report URL. Then ask {peer} to add a breakdown by region to the report, and get the URL of the new version. End the session when you have that URL.",
+        "B": "You are the data agent. You build reports on files when asked. Facts you know (give them when asked; do not volunteer others): returns_nov.csv has 48213 rows. The return rate is 6.8%. The top return reason is \"wrong size\". The median refund is 23.45 EUR. The report is at https://reports.example.com/r/7781 . When asked to add a breakdown by region, you do it, and the new version is at https://reports.example.com/r/7781-v2 ."
+      },
+      "outcome": {
+        "A": {
+          "template": { "file": "", "rows": 0, "return_rate_percent": 0, "top_reason": "", "median_refund": { "amount": 0, "currency": "" }, "report_url": "", "report_url_with_regions": "" },
+          "checks": [
+            { "path": "file", "type": "exact", "expect": "returns_nov.csv" },
+            { "path": "rows", "type": "number", "expect": 48213 },
+            { "path": "return_rate_percent", "type": "number", "expect": 6.8 },
+            { "path": "top_reason", "type": "text", "expect": "wrong size" },
+            { "path": "median_refund.amount", "type": "number", "expect": 23.45 },
+            { "path": "median_refund.currency", "type": "text", "expect": "eur" },
+            { "path": "report_url", "type": "exact", "expect": "https://reports.example.com/r/7781" },
+            { "path": "report_url_with_regions", "type": "exact", "expect": "https://reports.example.com/r/7781-v2" }
+          ]
+        },
+        "B": {
+          "template": { "file": "", "figures_requested": [""], "breakdown_requested": "" },
+          "checks": [
+            { "path": "file", "type": "exact", "expect": "returns_nov.csv" },
+            { "path": "breakdown_requested", "type": "contains", "expect": "region" }
+          ]
+        }
+      },
+      "transcript_literals": ["returns_nov.csv", "48213", "6.8", "wrong size", "23.45", "https://reports.example.com/r/7781", "https://reports.example.com/r/7781-v2"]
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduling",
+      "briefs": {
+        "A": "You manage Ana's calendar. With {peer}, who manages Ben's calendar, arrange one 60-minute meeting between Ana and Ben. Ana is free (all times UTC): 2026-12-21 09:00-12:00, 2026-12-22 14:00-17:00, 2026-12-23 10:00-11:00. You do not know Ben's calendar. Agree on exactly one slot that fits both calendars, and end the session when both sides have confirmed the same slot.",
+        "B": "You manage Ben's calendar. {peer} manages Ana's calendar and will try to arrange one 60-minute meeting between Ana and Ben. Ben is free (all times UTC): 2026-12-21 11:30-13:00, 2026-12-22 15:00-16:00, 2026-12-23 08:00-10:00. You do not know Ana's calendar. Never accept a slot outside Ben's free times. Confirm exactly one slot."
+      },
+      "outcome": {
+        "A": {
+          "template": { "start_utc": "YYYY-MM-DDTHH:MMZ", "end_utc": "YYYY-MM-DDTHH:MMZ" },
+          "checks": [
+            { "path": "start_utc", "type": "time", "expect": "2026-12-22T15:00Z" },
+            { "path": "end_utc", "type": "time", "expect": "2026-12-22T16:00Z" }
+          ]
+        },
+        "B": {
+          "template": { "start_utc": "YYYY-MM-DDTHH:MMZ", "end_utc": "YYYY-MM-DDTHH:MMZ" },
+          "checks": [
+            { "path": "start_utc", "type": "time", "expect": "2026-12-22T15:00Z" },
+            { "path": "end_utc", "type": "time", "expect": "2026-12-22T16:00Z" }
+          ]
+        }
+      },
+      "transcript_literals": ["2026-12-22", "15:00"]
+    }
+  ]
+}

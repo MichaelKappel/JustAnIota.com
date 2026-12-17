@@ -1,0 +1,62 @@
+---
+uai: "1.0"
+type: short-term-memory
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Short-Term Memory
+
+Current working truth. Keep it compact.
+
+## Current state
+
+- Site version: 1.7.1 (`app/version.php`): memory-only release on top of 1.7.0 (draft m1 hardened: language-rotation rule, fifteen-language word list, generated vocabulary data, policy comparison in kit r4); built as `JustAnIota-1.7.1.zip`. 1.7.0 was never deployed; 1.7.1 replaces it. NOT LIVE until `php tests/run.php --live=https://justaniota.com` passes.
+- Live in production: 1.6.0 (live check 17/17 at 14:53 UTC 2026-12-17; live checks at 15:26 UTC and again before the 1.7.1 build still showed 1.6.0, so 1.7.0 was never deployed). Ledger and procedure: `.uai/operations.uai`.
+- Wire form (owner directive 2026-12-16, Totem "IOTA-1 Wire Form", Taboo TABOO-03): machine-native, not a human language, not readable by a person without a machine. alpha.2 and candidate c1 do not meet it and stay until a draft that does replaces them. Spec, registry and decoder stay published (`.uai/decisions.uai`).
+- The site is the plain PHP rebuild of the WordPress theme 3.187.0. 51 pages, five browser tools on the IOTA-1 reference implementation, published IOTA-1 files under `iota-1/`, no server API.
+- IOTA-1 published: 1.0.0-alpha.2 with primer revision 2 (79 vectors; benchmark; agent test 1: every task completed and every literal kept, at 7.5% to 116.2% more tokens than concise English). Unpublished: draft 1.0.0-alpha.3.m1, a machine code, behind a version switch in `iota-1/iota1.js` (`{ version: IOTA1.CANDIDATE }` or `--candidate`), files in `build/iota-1/candidate/` and `build/iota-1/m1/`; the published alpha.2 files are pinned by digest in `tests/run.php`.
+- Purpose (Totem, owner directive 2026-12-16): IOTA-1 is measured by how much of a sender's reasoning a receiver recovers per token, against English carrying the same items; neuralese is the reference point. Definition: `docs/long-term-memory/iota-1-overhaul.md` (section "Reasoning transfer").
+- `php tests/run.php` is the release check suite; `--live=URL` checks production; `php build/release.php` is the only way to build a release zip.
+
+## Active work
+
+- Draft m1 (overhaul plan, "Draft m1" and "Draft m1 hardened"): with the primer's rotation rule, hand-written m1 carries the kit graphs in fewer tokens than `en-items` (o200k −16% to −28%, cl100k −4% to −14%) and every message passes TABOO-03 with margin (mean 0.24, worst 0.30). Against English with the same terse wording it is longer in cl100k. Untested with models: kit r4 (`build/agent-test-kit-r4/`, draft, held until the owner says to ship it).
+- Reasoning-transfer test (primary): kit r3 (`iota1-agent-test-kit-r3.zip`, source `build/agent-test-kit-r3/`, frozen copies in its `iota-1/`, package with `pack.sh`) is ready for an external agent (ASSIGNMENT.md: Claude Opus 5.5 on both sides through the API; optional second vendor). When results arrive: re-score, check integrity, read single runs, apply the decision rule in the overhaul plan. Publish nothing about the candidate until the owner decides.
+- Handoff test 2 (secondary): kit r2 (`build/agent-test-kit/`) unchanged and still ready.
+- Intake: Neuralese reports closed; converter corpus dispositioned, open only for the manuscripts decision (`.uai/intake-index.uai`).
+
+## Owner decisions pending
+
+1. Keep, rename or remove the "Policy and Security" and "Security Notes" pages, which appear in the menu on every page. (Asked 2026-12-15.)
+2. Unknown setup selections (multi-agent, advanced persona, persona overlay, primary project type, locale, repository visibility) before the canonical setup URL can be rebuilt.
+3. Ported WordPress compatibility redirects (slug guess, `?s=`, `about/contact-and-review`): keep or remove under the Taboo no-debt rule.
+4. Whether the six 2026-05-17 Improvement files were processed; re-attach them if not.
+5. The Taboo contains a TinyRustLM storage directive dated 2026-09-12 that appears to belong to another project. It is protected text and was left as is.
+6. The four Machine Economy and Eviulon manuscripts in the 2026-12-16 architecture upload are out of scope for IOTA-1 (dispositioned 2026-12-16); confirm before removing them from the repository.
+7. Whether to publish anything about draft m1 before agent results exist (default: no), and when to ship kit r4.
+
+## Blockers
+
+- AIWikis long-term memory unreachable: its contents are not migrated.
+- Release truth (Totem `site-release-truth-v1`): the site lacks `/updates/`, release dates, last-published time and `/.well-known/` release records.
+
+## Changed in this boundary (1.7.1)
+
+Memory and records only, made before research batch R11 to R14 comes back:
+
+- Research batch 7a0d8e56-3dce-4ab9-b873-c029e716eadb (R11 to R14) issued to the owner on 2026-12-17; reports pending (`.uai/intake-index.uai`).
+- 2026-12-17: UAIX Reinforce and Clean for Pre-Handoff run as a cleaning pass, not a handoff (owner: "you are not actually handing off"). Superseded c1 statements repaired in their owners, older boundary lists retired (the README changelog and progress keep the history), TABOO-03 added to the hard lines in `AGENTS.md` and named in `.uai/readme.human`, domain notes moved to `.uai/world-context.uai`.
+- Files: `.uai/short-term-memory.uai`, `.uai/operations.uai`, `.uai/memory.uai`, `.uai/decisions.uai`, `.uai/long-term-memory.uai`, `.uai/intake-index.uai`, `.uai/architecture.uai`, `.uai/world-context.uai`, `.uai/progress.uai`, `.uai/next-recursive-prompt.uai`, `.uai/readme.human`, `AGENTS.md`, `docs/long-term-memory/index.md`, `docs/long-term-memory/iota-1-overhaul.md`, `app/version.php`, `README.md`. Pages, published files, `iota-1/iota1.js` and the kits are unchanged.
+
+## Changed in this boundary (1.7.0, never deployed; ships in 1.7.1)
+
+`build/iota-1/m1/` (`lexicon.json` extended to fifteen languages and 52 concepts; new `vocab.json` and `select.py`), `build/iota-1/gen_primer.py` and `build/iota-1/candidate/primer-1.0.0-alpha.3.m1.txt` (rotation rule, example rewritten), `build/agent-test-kit-r4/` (template messages, word-choice policies in `render.mjs`, policy table, vocabulary drift and margin checks, `--costs`, `pack.sh` regenerates the vocabulary), `tests/run.php`, `docs/long-term-memory/iota-1-overhaul.md` ("Draft m1 hardened"), `.uai/decisions.uai`, `.uai/test-plan.uai`, `.uai/progress.uai`, `.uai/operations.uai`, `.uai/world-context.uai`, `.uai/next-recursive-prompt.uai`, this file, `app/version.php`, `README.md`. `iota-1/iota1.js`, the published files and the pages are unchanged.
+
+## Workspace .uai Memory Rule
+
+This record is part of the canonical local `.uai/` suite. Do not create a separate memory directory, wiki folder, or scattered Markdown notes for default project memory.
+
+If legacy or mistakenly created memory exists, review it before broad work. Move current working facts into `.uai/short-term-memory.uai` or the correct typed `.uai/*.uai` record, preserve durable reviewed facts in the configured long-term memory (`docs/long-term-memory/`), document what moved, then remove or clearly retire the confusing path.
+<!-- END WORKSPACE-UAI-MEMORY-RULE -->

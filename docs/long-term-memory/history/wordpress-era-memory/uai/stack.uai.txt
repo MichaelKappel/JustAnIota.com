@@ -1,0 +1,14 @@
+---
+uai: "1.0"
+type: stack
+status: active
+---
+
+# Stack
+
+- Runtime: WordPress local site, WordPress core 6.9.4.
+- Local tooling: WordPress Studio when available.
+- CLI: Use studio wp instead of bare wp when Studio CLI is installed.
+- Database: SQLite through wp-content/db.php and wp-content/mu-plugins/sqlite-database-integration/.
+- Bundled plugins: Akismet is present.
+- Bundled themes: Twenty Twenty-Three, Twenty Twenty-Four, Twenty Twenty-Five.

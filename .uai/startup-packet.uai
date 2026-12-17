@@ -1,0 +1,62 @@
+---
+uai: "1.0"
+type: startup-packet
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Startup Packet
+
+Compact first-load sequence. Keep it short and consistent with the files it names.
+
+## Required, in order
+
+1. `AGENTS.md` (site root)
+2. `.uai/readme.human`
+3. `.uai/agent-pickup.uai`
+4. `.uai/startup-packet.uai` (this file)
+5. `.uai/memory-maintenance.uai`
+6. `.uai/totem.uai` (protected; read and obey)
+7. `.uai/taboo.uai` (protected; read and obey)
+8. `.uai/talisman.uai` (protected; empty by owner decision 2026-12-15; ecosystem Talisman routing is in `.uai/talisman-ecosystem-routing.uai`)
+9. `.uai/identity.uai`
+10. `.uai/world-context.uai`
+11. `.uai/operations.uai` (build, deploy, verify; ledger of what is live)
+12. `.uai/short-term-memory.uai`
+13. `.uai/progress.uai`
+14. `.uai/next-recursive-prompt.uai`
+
+## Load when the configuration or task calls for it
+
+- Any release, zip, deploy or "is it live" question: `.uai/operations.uai` (mandatory; build only with `build/release.php`)
+- Setup selections and their evidence: `.uai/system-profile.uai`
+- Any change to the site: `.uai/context.uai`, `.uai/constraints.uai`, `.uai/decisions.uai`
+- Code scope (code=yes): `.uai/coding-standards.uai`, `.uai/architecture.uai`, `.uai/test-plan.uai`, `.uai/stack.uai`, `.uai/style.uai`
+- File handoff (on): `.uai/file-handoff.uai`, `.uai/intake-index.uai`
+- Durable memory: `.uai/long-term-memory.uai`, then only the `docs/long-term-memory/` pages for the task's topic
+- Protocol5 or converter research: `.uai/protocol5-experiment.uai`
+- Talisman or UAIX ecosystem questions: `.uai/talisman-ecosystem-routing.uai`
+- Working inside the E:/Source/WP workspace: `.uai/workspace-guidance.uai`
+- Quick orientation for a receiving agent: `.uai/receiver-brief.uai`
+- Memory routing summary and version authority: `.uai/memory.uai`
+
+Never load `docs/long-term-memory/history/` by default. It is evidence only.
+
+## Immediate verification
+
+- FIRST: `php tests/run.php --live=https://justaniota.com`. Production must show "Site version" equal to `app/version.php`. If it does not, report "deployment not live" before anything else, with the cause and fix it prints, and update the ledger in `.uai/operations.uai`. With no network, say "live version not verified" and ask the owner to read the footer.
+- `php tests/run.php` passes (PHP lint, every sitemap route, internal links, denial of memory and code paths, taboo terms, footer version, protected-anchor prefixes, manifest digests).
+- `app/version.php` matches the version in `.uai/short-term-memory.uai`.
+
+## Current objective
+
+The bounded next task is in `.uai/next-recursive-prompt.uai`.
+
+## Stop conditions
+
+- Totem, Taboo or Talisman missing, unreadable or changed without an owner order: stop and report.
+- Project root unclear (more than one `.uai/` root, or `AGENTS.md` missing): stop and report.
+- A requested change would break TABOO-01 or TABOO-02: skip that change only, finish the rest, report the rule ID.
+- Deploying, publishing, committing or pushing without an owner order: do not do it.
+- Production shows a different version than `app/version.php`: report it first as a deployment failure; never describe a release as live until the live check passes.

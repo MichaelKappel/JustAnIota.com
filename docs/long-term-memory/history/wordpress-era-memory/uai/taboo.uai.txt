@@ -1,0 +1,40 @@
+---
+uai: "1.0"
+type: taboo
+title: "JustAnIota Hard No-Go Boundaries"
+project: "JustAnIota"
+created: "2026-07-29"
+updated: "2026-07-29"
+status: active
+---
+
+# Taboo
+
+## Pre-Publication No-Debt Prohibitions
+
+Policy ID: `pre-publication-clean-slate-v1`.
+
+- Until the human explicitly removes this prohibition, do not add or retain technical debt, legacy or backward-compatibility support, compatibility shims, deprecated aliases, dual contracts, migration branches, fallback paths for superseded code, low-quality patches, knowingly temporary architecture, or deferred cleanup.
+- Do not preserve obsolete routes, schemas, behavior, or code merely because a dogfood client used them. Update every dogfood client to the verified current design and remove the obsolete path.
+- Do not deploy from a dirty, partially validated, or ambiguous release closure. A reachable dogfood or development surface is not evidence of a public release.
+- Do not call work complete while known in-scope correctness, security, accessibility, test, documentation, or cleanup defects remain.
+
+## Verifiable Site Release Prohibitions
+
+Policy ID: `site-release-truth-v1`.
+
+- Do not publish a site change without a new source-controlled release entry and a strictly greater SemVer version for that site.
+- Do not guess, predate, reuse, or silently rewrite a release date, last-published time, source revision, hash, publication identity, change description, or prior history entry.
+- Do not update the current-release record independently of its append-only history, and do not upload the current marker before ordinary content and history are in place.
+- Do not call a package build, local test, upload attempt, cache purge, HTTP response, or admin-screen success a completed publication. Completion requires exact public HTTPS readback, visible-site verification, preserved receipts, and source-ledger finalization.
+- Do not omit material changes, publish unverifiable marketing claims, expose secrets or private paths in release records, or overwrite evidence from failed, rejected, superseded, or interrupted attempts.
+
+# User directive 2026-09-12: TinyRustLM storage and replacement policy
+# TinyRustLM editable source has one home: E:\Source\Rust\TinyRustLM.com.
+# TinyRustLM models have one home: D:\LLMs\TinyRustLM; model payloads stay out of Git.
+# Never create extra source clones, worktrees, backups, dated copies, proof copies, or scattered tool/build folders.
+# Check in coherent source changes regularly; Git history replaces backup source directories.
+# Keep bounded temporary build/test output under the canonical repository and remove it when its operation ends.
+# When a verified new version replaces an old version, retain only the current copy and remove the superseded bytes.
+# Preserve useful unique work in the canonical source or model root before deleting duplicates; keep receipts, not junk copies.
+# This explicit user directive supersedes older instructions allowing TinyRustLM source/model sprawl or forbidding the designated D: model store.

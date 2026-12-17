@@ -1,0 +1,29 @@
+---
+uai: "1.0"
+type: workspace-guidance
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+workspace: "E:/Source/WP (when the project is placed there)"
+---
+
+# Workspace Guidance
+
+## Standalone or workspace
+
+- As a standalone folder or release zip, the folder containing `AGENTS.md` and `.uai/` is the project root.
+- When the project sits inside the `E:/Source/WP` multisite workspace, read `E:/Source/WP/workspace.uai` first if target routing is unclear, then this site's `AGENTS.md`, `.uai/readme.human` and the startup packet. `E:/Source/WP` and `E:/Source/WP-FFTAC` are separate version domains.
+
+## Canonical memory rule
+
+- Hot memory is `.uai/`; durable memory is `docs/long-term-memory/`. Do not create another memory directory, wiki folder or scattered Markdown notes.
+- If an old memory folder or stray handoff note appears, review it, move current facts into the owning `.uai/` record, keep durable reviewed facts in `docs/long-term-memory/`, record what moved, then retire the stray path.
+
+## Talisman ecosystem routing
+
+See `.uai/talisman-ecosystem-routing.uai`. In short: UAIX.org owns the official Talisman client and manager specs and tooling; Teleodynamic.com is the ecosystem Talisman and philosophical fulcrum; client sync, receipts and telemetry are proposal and evidence surfaces only and never change protected anchors.
+
+## Version numbers
+
+- Site version: `app/version.php` (see `.uai/memory.uai`).
+- Workspace package numbers: only `E:/Source/WP/workspace.uai`, and only when the project is in that workspace.

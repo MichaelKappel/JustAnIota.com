@@ -1,0 +1,155 @@
+---
+uai: "1.0"
+type: progress
+status: active
+---
+
+# Progress
+
+## 2026-05-16
+
+- Processed the active Improvement strategy batch for Protocol5 evaluation, symbolic-system deployment architecture, SQL Server/LM Studio private-engine boundaries, IOTA implementation, and semantic-decoupling patterns. Disposition: apply-now for public-safe WordPress registry/tooling/docs slices; keep private Protocol5 semantic engine, vectors, SQL Server, LM Studio, and private corpora outside WordPress.
+- Added a versioned public seed registry JSON, registry loader, richer converter evidence output, registry-aware validator, public REST routes `/status`, `/registry`, `/registry/{id}`, `/convert`, `/validate`, `/resolve`, and `/examples`, plus admin-only public projection export/import-review with nonce and capability checks.
+- Expanded public page generation for nested specification records, converter alias, normalization/security notes, reports, references, related links, handoff guides, file handoff, starter evidence notes, and governance roadmap; upgraded browser tools for REST validation, registry cards/copy buttons, safer HTML extraction, and public registry-backed explanations.
+- Added/updated public schemas, `llms.txt`, `openapi.justaniota.json`, `.well-known/uaix.json`, plugin/root docs, and manual verification checklist to keep crawler/agent discovery aligned with the public/private boundary.
+- Checks: registry/discovery/schema JSON parsed with Node; `justaniota-tools.js` parsed with Node; plugin tests passed through `studio wp eval "require ...run-tests.php"`; REST status endpoint returned `status => pass` through `studio wp eval`.
+
+## 2026-05-14
+
+- Processed the active Content/Improvement File Handoff batch for universal semantics, language-agnostic embeddings, translation centroids, concept retrieval, ISO/Unicode boundaries, and duplicate Neurokinetic reports.
+- Applied the public/source-site slice: added `specification/universal-semantic-representations/concept-retrieval`, expanded universal semantic representations theory/spec guidance, and added retrieval/centroid evidence fields to IOTA-1 schemas, fixtures, sample packets, converter outputs, and envelope evidence summaries.
+- Updated external documentation guides, `.well-known` discovery, sitemaps, changelog/current-state/next-action records, and the architectural roadmap while preserving that dense/sparse/descriptor/centroid lanes are evidence, not authority.
+- Preserved all eleven originals in AIWikis long memory at `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-14-universal-semantics-and-concept-retrieval/agent-file-handoff/`, wrote manifest `E:/Source/WP/AIWikis/raw/system-archives/2026-05-14-justaniota-universal-semantics-concept-retrieval-intake.json`, added summary `content/pages/947-justaniota-universal-semantics-concept-retrieval-intake.md`, archived source files under `agent-file-handoff/Archive/2026-05-14/`, and refreshed active intake to `records: []`.
+- Checks: edited JSON and XML files parsed successfully; PHP lint and fixture smoke did not run because `php` is not on PATH.
+
+## 2026-05-09
+
+- Moved the active local WordPress Studio root up one level: `E:/Source/WP/JustAnIota` is now the registered Studio site for JustAnIota.com. The previous nested `E:/Source/WP/JustAnIota/JustAnIota.com` Studio registration was removed with files preserved on disk.
+- Verified Studio status at `http://localhost:8886/`, confirmed `home` and `siteurl` point to `http://localhost:8886`, and confirmed the active theme is `iota-authority-theme` with the JustAnIota converter, locale router, Google Site Kit, and SpeedyCache plugins active.
+- Updated hot memory and workspace routing to name `E:/Source/WP/JustAnIota` as the site root and `E:/Source/WP/JustAnIota-Publish` as the current publish artifact root.
+
+## 2026-05-08
+
+- Processed the three active JustAnIota strategic-positioning reports as `apply-now`: accepted the compact AI-message middleware framing, best-fit audience language, validator-first evidence posture, open documentation guidance, and technology-display ideas; bounded roadmap-only SaaS, SDK, partnership, certification, universal-language, exact-translation, blockchain/security guarantee, and UAI-1 protocol-authority claims.
+- Added a public strategic positioning route, homepage positioning cards, updated public content records, external documentation guidance, README/project overview language, discovery metadata, sitemap entry, press/roadmap/governance wording, and plugin/roadmap technology-display boundaries.
+- Technology advances now safe to display are framed as evidence-model surfaces: converter, validator, registry explorer, HTML keyless extraction, deterministic demo registry, REST endpoints, discovery metadata, phrase-first segmentation, maximal segment lookup, seed-vs-SQL comparison, ranking lanes, source-atlas counts, vector evidence summaries, vector coverage, unknown rate, database-only fallback, and local-only embedding population.
+- Refreshed `E:/Source/WP/JustAnIota-Publish/` v2.8.0 packages after the strategic-positioning changes and verified the release manifest SHA-256 hashes.
+
+## 2026-05-07
+
+- Added the cross-site WordPress Studio health guard and disabled the SpeedyCache `WP_CACHE` early drop-in after JustAnIota and sibling sites showed front-end critical-error loops that cleared when `/wp-admin` was requested. The guard writes redacted local PHP-wrapped JSONL logs to `wp-content/site-health-logs/`, exposes recent logs only to admins or a configured token, and attempts conservative request-time recovery after recorded front-end fatals without adding daemons, cron, CI, public log exposure, release packages, or production deployment.
+
+- Cleared two prompt-coupled duplicate Protocol5 glyph reports from active JustAnIota intake after the current work targeted Teleodynamic AI and the Protocol5 `ɩ≃1` converter rather than a new JustAnIota WordPress support expansion. Dispositions were `archive-as-duplicate`: the accepted semantic glyph interpretation and converter-improvement content is already represented in the Protocol5 SemanticHybrid implementation, the JustAnIota 2026-05-07 intake digest, and the Teleodynamic.com public theme. Preserved raw copies and transfer evidence in AIWikis at `raw/system-archives/2026-05-07-justaniota-teleodynamic-glyph-duplicate-clearance.json` and `content/pages/868-justaniota-teleodynamic-glyph-duplicate-clearance.md`; source files were archived under `agent-file-handoff/Archive/2026-05-07/Improvement/`; active intake was refreshed to `records: []`.
+
+- Processed the five active `agent-file-handoff/Improvement/` Protocol5 semantic glyph converter reports after the human named the bucket. Dispositions were `apply-now`: accepted meaning registry, text/visual vector evidence, grapheme-safe tokenization, public-neighbor unknown fallback, rare-glyph semantic-resonance diagnostics as diagnostic-only, and ISO 9186-1-style evaluation; rejected unsupported exact-semantics, private-use, secret-codebook, certification, and speculative-theory-as-truth claims.
+- Applied the actionable slices in the Protocol5 .NET converter rather than only routing memory: `ConversionMode.SemanticHybrid`, glyph meaning records, deterministic glyph rendering/visual embedding fallback, SQL Server `GlyphMeaningRegistry`/vector migration, tokenization mode, public Unicode neighbor fallback, evaluation harness, focused tests, and README/architecture docs were added under `E:/Source/GH/Variable-Base-Math`.
+- Preserved the five originals in AIWikis long memory at `E:/Source/WP/AIWikis/raw/system-archives/2026-05-07-justaniota-protocol5-semantic-glyph-converter-intake.json`, added compiled summary page `content/pages/867-justaniota-protocol5-semantic-glyph-converter-intake.md`, archived the source drops under `agent-file-handoff/Archive/2026-05-07/Improvement/`, and refreshed active intake to `records: []`.
+
+## 2026-05-06
+
+- Aligned JustAnIota packages to the cross-site `v2.8.0` release round. Added `scripts/build-justaniota-packages.ps1` as the reproducible local packager, bumped the authority theme and IOTA-1 converter metadata to `2.8.0`, copied the UAIX `ns12-locale-router-v2.8.0.zip`, and wrote fresh publish artifacts, checksums, release notes, and manifest now retained under `E:/Source/WP/JustAnIota-Publish/`.
+
+- Promoted JustAnIota.com / ɩ.com from a generic "tools on top of UAI" posture to the bounded IOTA-1 (ɩ≃1) authority surface: public profile records, registry/evidence vocabulary, examples, converter/validator expectations, and WordPress reference tooling lead here, while UAIX.org remains UAI-1 authority.
+- Pulled the newer Protocol5 IOTA-1 experiment language back into JustAnIota public surfaces and memory: phrase-first segmentation, maximal segment lookup, Category.Categories before Category.Words, Category.ISO10646 public-symbol candidates, candidate ranking lanes, evidence summaries, source-evidence atlas families, vector coverage, unknown rate, database-only fallback, drift, and live-AI disclosure are now named as evidence concepts rather than unsupported support claims.
+- Deepened the JustAnIota authority record from the current Protocol5 implementation surface: read-only status/search/ranking-demo APIs, seed-only versus SQL-backed comparison, output/top-candidate changed flags, ranking-lane deltas, SQL corpus status, segment-vector dimensions/magnitude/preview stats, and local-only embedding population are now public evidence-model concepts rather than Protocol5-only UI details.
+- Updated the active theme homepage and content-record seed data, `.well-known/uaix.json`, `sitemap.xml`, `site.webmanifest`, and hot handoff memory to align the IOTA-1 authority boundary with Protocol5 experiment progress.
+
+## 2026-05-05
+
+- Deleted the obsolete separate `E:/Source/WP/JustAnIota/ɩ.com` local install after verifying the resolved path stayed inside `E:/Source/WP/JustAnIota`; future short-domain work must use the canonical JustAnIota.com WordPress package and redirect `ɩ.com`/`xn--8na.com` to JustAnIota.com.
+- Started a release-bound short-domain/SEO sweep in `iota-authority-theme`: bumped the theme to `2.7.0-iota.4`, kept `ɩ.com` as the visible brand, added canonical short-domain redirects, moved public canonical/share URLs to locale-prefixed `/en-us/...` shape, strengthened social description/image metadata, and updated root discovery metadata.
+- Replaced the local `wp-content/plugins/ns12-locale-router/` copy from `E:/Source/WP/UAIX-Publish/ns12-locale-router-v2.7.0.zip`; the installed plugin header and constant now report `2.7.0`.
+- Refreshed File Handoff intake after the shared Protocol5/JustAnIota duplicate reports had already been processed; active Content and Improvement buckets are empty and `.uai/intake-index.uai` records no active files.
+- Preserved the current short-domain/SEO release outcome in AIWikis long memory at `E:/Source/WP/AIWikis/raw/system-archives/2026-05-05-justaniota-short-domain-seo-release-sweep.json`, with 24 copied current source/memory/discovery files and compiled source/log nodes.
+- Built fresh JustAnIota artifacts, now retained under `E:/Source/WP/JustAnIota-Publish/`: `justaniota-authority-theme-2.7.0-iota.4.zip`, `justaniota-iota1-converter-0.2.0.zip`, `justaniota-iota1-converter-mu-loader-0.2.0.zip`, `justaniota-root-discovery-2026-05-05.zip`, `JustAnIota.com-production-custom-2026-05-05.zip`, copied `ns12-locale-router-v2.7.0.zip`, and wrote refreshed checksums plus `RELEASE_MANIFEST.json`.
+
+## 2026-05-04
+
+- Dogfooded File Handoff plus LLM Wiki setup after three Protocol5 WordPress memory export reports were dropped directly under `agent-file-handoff/` while `Content/` and `Improvement/` were missing. Repaired the folder shape, upgraded `scripts/Invoke-UaiFileIntake.ps1` to create required buckets and flag root-level misplaced files, classified the reports into Improvement, and recorded the setup defect in durable handoff guidance.
+- Processed the Protocol5 WordPress memory export batch as `convert-into-roadmap-progress`: accepted a C# manifest plus sharded NDJSON/JSONL package, optional derived sidecars, custom WordPress-table import, lexical-first query, safe REST projection, private vectors/raw packages, checksum validation, idempotent refresh, and no live SQL Server from WordPress.
+- Updated JustAnIota hot memory and planning surfaces for the export boundary: `PROTOCOL5_IOTA1_DOTNET_ARCHITECTURE.md`, `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`, `.uai/protocol5-experiment.uai`, `.uai/file-handoff.uai`, `.uai/intake-digests.uai`, `AGENTS.md`, `AGENT_FILE_HANDOFF_PLAN.md`, `readme.human`, and `LLM_WIKI_MEMORY_PLAN.md`.
+- Preserved the three originals in AIWikis long memory, archived the source files under `agent-file-handoff/Archive/2026-05-04/Improvement/`, refreshed active intake to `records: []`, and verified the cross-site dogfood work with targeted JustAnIota, UAIX, LlmWikis, and AIWikis checks. PHP CLI checks were blocked because `php` is not on PATH.
+
+- Added an official-image UI polish pass to the active `iota-authority-theme`: the final CSS cascade now aligns the broader homepage, header, cards, document surfaces, tool consoles, and footer around the official logo's cream/navy/blue palette; tightened radii to the current 8px card rule; removed the old dark grid/orb backdrop; improved button, search, navigation, and responsive homepage spacing; and bumped the theme asset version to `2.7.0-iota.3`.
+- Verified the UI polish pass with `php -l` on `functions.php`, `git diff --check` for the changed theme files, and a CSS brace-balance check. Local WordPress route smoke remains blocked in this shell because PHP lacks the `pdo_sqlite` driver required by the Studio SQLite database.
+- Added multisite workspace dogfood pointers so JustAnIota.com agents read `E:/JustAnIota/workspace.uai` when a human names LLMWikis.org, UAIX.org, AIWikis.org, the short domain, or another registered site before loading this site's local `.uai` memory.
+
+- Added the first dedicated external-explanation path for JustAnIota: seeded `about/what-we-are-building`, `specification/approximation-and-evidence`, and `implementations/wordpress-and-protocol5` public page records; linked them through primary/dropdown, utility, footer, sidebar, `sitemap.xml`, and `.well-known/uaix.json` human/machine discovery metadata; added `EXTERNAL_DOCUMENTATION_GUIDE.md`; and expanded the converter plugin README to preserve evidence/result-mode/drift boundaries.
+- Verified the external-explanation pass with PHP lint, seeded-record presence checks, JSON/XML validation, converter plugin tests, and `git diff --check`. Local route smoke could not complete because `localhost:8883` accepted TCP connections but timed out on HTTP page requests from this shell.
+
+- Reorganized `.uai/memory.uai` into concise hot-memory sections for purpose/trust, load order, identity/authority, WordPress implementation, Protocol5 experiment, cold-memory evidence, and risks.
+- Added `.uai/progress.uai` to the AGENTS loaded-context list so future broad work loads recent evidence by default.
+- Processed the active Content file `eff_large_wordlist.txt`: recorded the official EFF source URL `https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt`, preserved the 7,776-line raw file in AIWikis long memory with SHA-256 `sha256:addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e`, and constrained use to raw lexical test data because token IDs and embeddings are model-specific.
+- Updated `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md` with the EFF source link and model-specific encoding boundary.
+
+- Processed the active 8-file IOTA-1 facade/public-symbol Improvement intake batch after the user noted the incoming files were still active. Preserved originals in AIWikis long memory, recorded dispositions in `.uai/intake-digests.uai`, and applied the relevant architecture to the WordPress converter.
+- Upgraded `wp-content/plugins/justaniota-iota1-converter/` to version `0.2.0` with `Contract\ConverterFacadeInterface`, `Application\ConverterFacade`, result mode constants, facade REST routes for English-to-IOTA, IOTA-to-English, round-trip, and health, plus expanded standalone PHP tests for the enterprise contract.
+- Aligned the demo converter with the public-symbol architecture from the incoming files: public demo registry entries now use assigned Unicode symbols instead of Plane 15 PUA code points, envelopes expose `symbol_scalars`/`symbol_preview`, legacy `pua_*` aliases remain only for compatibility, and round-trip output reports drift instead of exact reconstruction.
+- Updated the converter workbench/browser fallback and public content copy from PUA preview language to public symbol preview language, while preserving warnings for private-use input.
+- Verified the IOTA-1 converter update with PHP lint on changed plugin/theme PHP, `node --check` on `justaniota-tools.js`, and `php wp-content/plugins/justaniota-iota1-converter/tests/run-tests.php`.
+
+- Completed a release-bound SEO and packaging sweep for JustAnIota.com: theme version `2.7.0-iota.2`, canonical/robots meta output, JustAnIota/ɩ.com social-schema naming, root `robots.txt`, `sitemap.xml`, `.well-known/uaix.json`, `site.webmanifest`, root icons, and `.htaccess` public-surface guards.
+- Built production ZIP artifacts, now retained under `E:/Source/WP/JustAnIota-Publish/`, with SHA-256 sidecars and `RELEASE_MANIFEST.json`. The combined custom package excludes WordPress core, `wp-config.php`, local database content, `.uai`, active file handoff buckets, scripts, and local planning artifacts.
+- Verified release files with PHP lint on 30 custom PHP files, IOTA-1 converter standalone tests, Node syntax on 3 theme JavaScript files, JSON/XML validation, ZIP entry inspection, SHA-256 sidecar verification, and `git diff --check`. Full WordPress bootstrap and route smoke are blocked in this shell because PHP lacks `pdo_sqlite`.
+- Refreshed active File Handoff intake after the user noted accidental re-adds; `.uai/intake-index.uai` listed 26 active Improvement files.
+- Classified the re-added batch into prior-processed duplicates and new architecture/Protocol5 synthesis inputs. Exact duplicate alias pairs were identified by SHA-256 before disposition.
+- Added `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md` as the durable roadmap for the JustAnIota IOTA-1 Bidirectional Semantic Converter's architecture and linguistic synthesis.
+- Updated Protocol5 memory to require a public-symbol atlas: UCD/CLDR/Unihan/public metadata descriptors, approved grapheme or emoji sequence units, English anchors, provenance, search audits, and approximate ranked retrieval rather than raw code-point semantics.
+- Verified current primary technical docs for the roadmap: .NET 10 LTS support, SQL Server 2025 vector/SqlClient behavior, exact/approximate vector search status, and LM Studio OpenAI-compatible embeddings/chat endpoints.
+
+## 2026-05-03
+
+- Renamed the converter product family to `JustAnIota IOTA-1 Bidirectional Semantic Converter` and added `.uai/protocol5-experiment.uai` as the durable rule set for Protocol5's approximate, non-exact, no-secret-dictionary, no-versioned-private-use-profile experiment path.
+- Added `PROTOCOL5_IOTA1_DOTNET_ARCHITECTURE.md` to define the planned Protocol5 .NET architecture: Facade, application/logic layer, ADO.NET SQL repositories, SQL Server 2025 vector storage/search, local LM Studio embedding adapter, database-only query mode after population, and test strategy.
+- Preserved the active Protocol5 converter rules and .NET architecture brief into AIWikis long memory at `E:/IBSE/AIWikis/raw/system-archives/2026-05-03-protocol5-bidirectional-semantic-converter-rules.json`.
+
+- Added `wp-content/plugins/justaniota-iota1-converter/` as the enterprise-quality IOTA-1 Converter service layer with modular registry, Unicode inspector, deterministic converter/decode service, envelope validator, REST controller, README, and standalone PHP tests. Added `wp-content/mu-plugins/justaniota-iota1-converter-loader.php` so the local Studio site loads the service without WordPress CLI activation.
+- Wired the existing theme converter workbench to use `window.JustAnIotaIota1` REST endpoints when available, while preserving the browser-only converter/decode implementation as fallback.
+- Verified plugin PHP syntax with `php -l`, verified the theme tool script with `node --check`, ran `php wp-content/plugins/justaniota-iota1-converter/tests/run-tests.php`, and smoke-checked the running local REST endpoints under `http://localhost:8883/wp-json/justaniota/v1/iota1/` plus the localized converter page at `/en-us/tools/encoder/`.
+
+- Upgraded the existing Semantic Unit Converter into the IOTA-1 Converter public MVP surface. The tool now emits deterministic visible IOTA-1 tokens, PUA scalar previews, canonical envelopes, source/codepoint analysis, and reverse English glosses from visible tokens, scalar notation, or envelope JSON.
+- Earlier converter work made concrete source-site progress on the converter slice while active Improvement files still required full File Handoff/AIWikis disposition. The later IOTA-1 Converter Architecture Batch completed that disposition and refreshed `.uai/intake-index.uai` to `records: []`.
+- Earlier verification covered changed converter PHP files with `php -l`, `justaniota-tools.js` with `node --check`, and a Node DOM harness that produced `IOTA1:?REV+HREV+VALR+REL!` plus the expected registry gloss. The later plugin pass added standalone PHP service tests and local REST smoke checks.
+
+- Recovered the failed File Handoff plus LLM Wiki intake loop for 13 active Improvement files. Copied every original into `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-03/agent-file-handoff/Improvement/`, wrote `E:/IBSE/AIWikis/raw/system-archives/2026-05-03-justaniota-intake-processing.json` with SHA-256 hashes and dispositions, added `.uai/intake-digests.uai`, and strengthened local AGENTS/file-handoff/LLM Wiki instructions so memory routing alone is not completion.
+- Added the HTML Keyless Extractor as concrete site work from the HTML/keyless JSON intake reports. The active theme now has a shortcode component, browser logic, route record, and navigation entries for `tools/html-keyless-extractor`, exposing raw DOM evidence, cleaned text, registry candidates, warnings, and positional keyless array output.
+- Checked UAIX source/live wizard guidance for the File Handoff plus LLM Wiki setup. UAIX already contains the corrected rule requiring real project work plus hot/cold memory evidence; the local JustAnIota package instructions were the stale weak link and were updated here.
+
+- Updated the local AI Memory Package Wizard and repository memory package against the current UAIX wizard page. The wizard now exposes Base, File Handoff, LLM Wiki, and combined setup paths; the local package now records `file-handoff-llm-wiki`, includes `DEPLOYMENT_MEMORY_AND_TEST_REPORT.md`, and refreshes overlay/model/profile/brief/startup/manifest metadata for release-bound memory/test reporting.
+- Completed the roadmap route review for IOTA-1, Registry Explorer, Validator, and Encoder against the running local Studio URL `http://localhost:8883/en-us/`. Fixed a validator bug where WordPress formatting inserted `<br>` into the default JSON sample, moved form-heavy JustAnIota tool consoles behind runtime shortcodes so `input` and `select` controls survive post-content sanitization, and removed inherited non-release labels from the checked routes.
+- Mirrored the runtime shortcode/tool-rendering and inherited-navigation cleanup from `JustAnIota.com` into the related `ɩ.com` local theme root.
+- Verified changed PHP files with `php -l`, verified `justaniota-tools.js` with `node --check`, and checked rendered DOM for the IOTA-1, Registry Explorer, Validator, and Encoder routes. Studio CLI remains unavailable in this shell, so route review used the running local URL and Chrome headless rather than `studio wp`.
+
+- Replaced the top utility-strip internal authority sentence with short public-facing positioning copy: `We build compact AI messaging tools.` Recorded that this highly visible strip must remain reader-facing and not carry canonical-host/protocol-authority bookkeeping.
+- Shortened the header support line to `Language-neutral AI messaging: registries, schemas, validation.` so it can stay on one desktop line. Matched only the top header label and smaller support line to the same accent color; restored `Compact AI messaging tools` to the muted blue-gray title color and recorded that boundary in durable logo/tagline guidance.
+- Added durable header-brand guidance to preserve the muted `Compact AI messaging tools` tagline near the logo/domain when layout space allows, so future logo edits do not remove or recolor the explanatory site line.
+- Removed the remaining header shield pseudo-frame/backplate behavior by overriding image-mark frames in the active theme CSS; enlarged the transparent shield mark slot, switched the header image source to the 256px derivative for the larger slot, and recorded the no-box header-logo rule in durable style memory.
+- Added the UAIX AI Memory Wizard `#setup-llm-wiki` handoff update without replacing starter files: `LLM_WIKI_MEMORY_PLAN.md`, `AGENT_FILE_HANDOFF_PLAN.md`, overlay metadata, receiver brief, system profile, startup packet, and package model references now describe optional LLM Wiki planning plus existing Agent File Handoff intake.
+- Refreshed Agent File Handoff intake after new Improvement drops; `JustAnIota.com/.uai/intake-index.uai` now lists 13 active records. Updated generated LLM Wiki metadata to name `AIWikis.org` as the long-memory system.
+
+- Removed the deprecated duplicate custom theme from both `JustAnIota.com` and `ɩ.com`, leaving `iota-authority-theme` as the only JustAnIota custom theme in each local WordPress install.
+- Promoted `IOTA-1` as the visible JustAnIota implementation profile while preserving the boundary that UAIX.org controls UAI-1.
+- Added rendered Registry Explorer and Semantic Unit Converter tool surfaces, expanded the local browser tooling script, and mirrored the active theme edits into the `ɩ.com` install.
+- Reframed inherited report routes as archived JustAnIota source notes and verified the old UAIX report titles no longer render on the checked routes.
+- Removed inherited UAIX.org release/news seed records, page-seed release history, build manifests, and zh-CN release entries from the active theme; old `uaix-*` news posts now trash during JustAnIota content sync.
+- Verified changed PHP files with `php -l`, verified `justaniota-tools.js` with `node --check`, and confirmed local Studio routes for homepage, IOTA-1, Registry Explorer, and Encoder render expected strings under `http://localhost:8883/en-us/`.
+
+- Converted the active public site content from inherited protocol-site wording to JustAnIota platform wording across homepage, about, specification, registry, examples, tools, implementation, governance, changelog, and press records.
+- Added Concept Bridge Console and Validator / Encoder browser prototypes to the active theme.
+- Updated rendered titles, metadata, header, footer, search, sidebar, and press language so `ɩ.com` is the visual brand, JustAnIota.com is canonical, and UAIX.org remains the UAI-1 protocol authority.
+- Mirrored the active theme changes into the `ɩ.com` install.
+- Verified core local routes under `http://localhost:8883/en-us/` return 200 and no longer render the old contradictory protocol-ownership language.
+
+## 2026-05-02
+
+- Promoted `E:/Source/WP/JustAnIota/Just_An_Iota_Offical_Logo.png` as the official branding source, generated transparent PNG/WebP/ICO logo derivatives under `wp-content/themes/iota-authority-theme/assets/brand/`, and wired the active theme to those assets.
+- Removed black logo backplates from active theme CSS so header, front-page, and footer logo images render with transparent backgrounds.
+
+- Installed UAIX Project Handoff memory deck for JustAnIota.com.
+- Generated wizard overlay, package model, system profile, receiver brief, and startup packet.
+- Confirmed WordPress version file reports 6.9.4.
+- Confirmed SQLite integration directory is present.
+- Studio CLI was not available from this shell during setup.
+- Added UAIX Agent File Handoff buckets, `.uai/file-handoff.uai`, `.uai/intake-index.uai`, and `scripts/Invoke-UaiFileIntake.ps1`.
+- Indexed 9 active `agent-file-handoff/Improvement/` files as `needs-agent-review`.
+- Mirrored an earlier block theme layout shell for the related site pair; this was superseded by `iota-authority-theme` and removed on 2026-05-03.

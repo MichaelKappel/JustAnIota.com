@@ -1,0 +1,395 @@
+{
+ "format": "jai.iota-1.vectors.v1",
+ "iota": "1.0.0-alpha.3.m1",
+ "registry": "core@1",
+ "about": "UNPUBLISHED draft vectors for IOTA-1 1.0.0-alpha.3.m1 (a machine code of signs, mixed-language words and exact values; one item per line). Same kinds and digest rules as the alpha.2 vectors.",
+ "vectors": [
+  {
+   "id": "M-P01",
+   "kind": "parse",
+   "input": "⇒ причина: пул枯渇 @85, 缓存 @20 ←bc\n•b conexiones 40 ≤40\n•c attente 510ms",
+   "line": "⇒ причина: пул枯渇 @85, 缓存 @20 ←bc\n•b conexiones 40 ≤40\n•c attente 510ms",
+   "json": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "claim",
+      "parts": [
+       {
+        "text": "причина: пул枯渇",
+        "conf": 85
+       },
+       {
+        "text": "缓存",
+        "conf": 20
+       }
+      ],
+      "rests": [
+       "b",
+       "c"
+      ]
+     },
+     {
+      "kind": "fact",
+      "label": "b",
+      "parts": [
+       {
+        "text": "conexiones 40 ≤40"
+       }
+      ]
+     },
+     {
+      "kind": "fact",
+      "label": "c",
+      "parts": [
+       {
+        "text": "attente 510ms"
+       }
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:55d2f3f451999ee56bc4602fad0c87b0ee3a55a308a03e4878cbb56fac6a86c2",
+   "gloss_en": "Claim: причина: пул枯渇 (85% sure), 缓存 (20% sure) (because of b, c). Fact [b]: conexiones 40 ≤40. Fact [c]: attente 510ms.",
+   "gloss_zh": "结论：причина: пул枯渇（把握85%），缓存（把握20%），依据b、c。事实［b］：conexiones 40 ≤40。事实［c］：attente 510ms。",
+   "note": "A sign starts each item; a letter after it is a label; @85 is a confidence; ←bc says the item rests on b and c, which may come later."
+  },
+  {
+   "id": "M-P02",
+   "kind": "parse",
+   "input": "ɩ1 id=m2 re=m1\n¬ dual-write: retraso 73s\n◇ скорость 60gb/h\n¿ Risk-Board одобрение\n→ REL-751 aviso Kunden\n✓ copia\n‼ 403\n· Hinweis",
+   "line": "ɩ1 id=m2 re=m1\n¬ dual-write: retraso 73s\n◇ скорость 60gb/h\n¿ Risk-Board одобрение\n→ REL-751 aviso Kunden\n✓ copia\n‼ 403\n· Hinweis",
+   "json": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "out",
+      "parts": [
+       {
+        "text": "dual-write: retraso 73s"
+       }
+      ]
+     },
+     {
+      "kind": "assumption",
+      "parts": [
+       {
+        "text": "скорость 60gb/h"
+       }
+      ]
+     },
+     {
+      "kind": "open",
+      "parts": [
+       {
+        "text": "Risk-Board одобрение"
+       }
+      ]
+     },
+     {
+      "kind": "step",
+      "parts": [
+       {
+        "text": "REL-751 aviso Kunden"
+       }
+      ]
+     },
+     {
+      "kind": "done",
+      "parts": [
+       {
+        "text": "copia"
+       }
+      ]
+     },
+     {
+      "kind": "error",
+      "parts": [
+       {
+        "text": "403"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "parts": [
+       {
+        "text": "Hinweis"
+       }
+      ]
+     }
+    ],
+    "id": "m2",
+    "re": "m1"
+   },
+   "digest": "sha256:27473b61b5800c63f0abea802fc61abf9a0b3e53eed83e9732d138e3c404c0bb",
+   "gloss_en": "Ruled out: dual-write: retraso 73s. Assumed, not checked: скорость 60gb/h. Open question: Risk-Board одобрение. Step: REL-751 aviso Kunden. Done: copia. Error: 403. Note: Hinweis.",
+   "note": "The nine signs other than claim and fact; header fields on an optional first line."
+  },
+  {
+   "id": "M-P03",
+   "kind": "parse",
+   "input": "⇒  Σ 時間枠 4.9h @65  \n\n→a REL-674 заморозка 10min\n→ REL-478 copia ←a",
+   "line": "⇒ Σ 時間枠 4.9h @65\n→a REL-674 заморозка 10min\n→ REL-478 copia ←a",
+   "json": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "claim",
+      "parts": [
+       {
+        "text": "Σ 時間枠 4.9h",
+        "conf": 65
+       }
+      ]
+     },
+     {
+      "kind": "step",
+      "label": "a",
+      "parts": [
+       {
+        "text": "REL-674 заморозка 10min"
+       }
+      ]
+     },
+     {
+      "kind": "step",
+      "parts": [
+       {
+        "text": "REL-478 copia"
+       }
+      ],
+      "rests": [
+       "a"
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:f2f6d6000fb21b14138ce096041d5cbed6e46a4c7a582de9d45f549e2d27ac8d",
+   "note": "The canonical form drops blank lines and repeated or trailing spaces. For a step, ←a means \"after a\"."
+  },
+  {
+   "id": "M-P04",
+   "kind": "parse",
+   "input": "⇒ стоимость 150..200usd/mo @70 ←ab\n•a 2400/min запросы\n•b precio 3.5usd / millón",
+   "line": "⇒ стоимость 150..200usd/mo @70 ←ab\n•a 2400/min запросы\n•b precio 3.5usd / millón",
+   "json": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "claim",
+      "parts": [
+       {
+        "text": "стоимость 150..200usd/mo",
+        "conf": 70
+       }
+      ],
+      "rests": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "kind": "fact",
+      "label": "a",
+      "parts": [
+       {
+        "text": "2400/min запросы"
+       }
+      ]
+     },
+     {
+      "kind": "fact",
+      "label": "b",
+      "parts": [
+       {
+        "text": "precio 3.5usd / millón"
+       }
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:07ea9d3bd2cb67f591e8425422627f64f0cfbd326130bf6acc87d7e1d961119a",
+   "note": "Exact values: a range whose end carries the unit for both ends, a rate per time unit, and / as a word for \"per\"."
+  },
+  {
+   "id": "M-P05",
+   "kind": "parse",
+   "input": "· nota \"v2.1-beta, final\" @40",
+   "line": "· nota \"v2.1-beta, final\" @40",
+   "json": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "note",
+      "parts": [
+       {
+        "text": "nota \"v2.1-beta, final\"",
+        "conf": 40
+       }
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:50eafda44bfabf99cfe33d8b4647bf03a35a8f58957f274be173e2f57a1dd57a",
+   "note": "Quoted text is exact data: a comma inside it does not split the item, and a value-like string inside it is not checked."
+  },
+  {
+   "id": "M-J01",
+   "kind": "json",
+   "input": {
+    "iota": 1,
+    "items": [
+     {
+      "kind": "fact",
+      "label": "a",
+      "parts": [
+       {
+        "text": "трафик 2x",
+        "conf": 90
+       }
+      ]
+     },
+     {
+      "kind": "claim",
+      "parts": [
+       {
+        "text": "Prüfung"
+       }
+      ],
+      "rests": [
+       "a"
+      ]
+     }
+    ],
+    "id": "m7"
+   },
+   "line": "ɩ1 id=m7\n•a трафик 2x @90\n⇒ Prüfung ←a"
+  },
+  {
+   "id": "M-E01",
+   "kind": "error",
+   "input": "= x",
+   "error": "bad_syntax",
+   "note": "Only the nine signs start an item."
+  },
+  {
+   "id": "M-E02",
+   "kind": "error",
+   "input": "⇒ a ←z",
+   "error": "unknown_ref",
+   "note": "Every cited label is defined in the message."
+  },
+  {
+   "id": "M-E03",
+   "kind": "error",
+   "input": "⇒ 5parsecs",
+   "error": "unknown_unit",
+   "note": "Units come from the registry."
+  },
+  {
+   "id": "M-E04",
+   "kind": "error",
+   "input": "⇒ a @85 b",
+   "error": "bad_syntax",
+   "note": "A confidence ends a part."
+  },
+  {
+   "id": "M-E05",
+   "kind": "error",
+   "input": "•bb x",
+   "error": "bad_syntax",
+   "note": "A label is one letter."
+  },
+  {
+   "id": "M-E06",
+   "kind": "error",
+   "input": "⇒ ok @101",
+   "error": "bad_literal",
+   "note": "Confidence runs from @0 to @100."
+  },
+  {
+   "id": "M-E07",
+   "kind": "error",
+   "input": "• 60GB/h",
+   "error": "bad_literal",
+   "note": "Units are lowercase."
+  },
+  {
+   "id": "M-E08",
+   "kind": "error",
+   "input": "•a x\n•a y",
+   "error": "conflict",
+   "note": "Labels are unique in a message."
+  },
+  {
+   "id": "M-E09",
+   "kind": "error",
+   "input": "⇒ a ←b c\n•b d",
+   "error": "bad_syntax",
+   "note": "The reference list comes last on its line."
+  },
+  {
+   "id": "M-E10",
+   "kind": "error",
+   "input": "ɩ1 v=1.0.0-alpha.2\n• x",
+   "error": "bad_version"
+  },
+  {
+   "id": "M-E11",
+   "kind": "error",
+   "input": "• 9/10",
+   "error": "bad_number",
+   "note": "A value that starts with a digit must be exact; write ×9 or quote it."
+  },
+  {
+   "id": "M-V01",
+   "kind": "validate",
+   "input": "•a x",
+   "issues": [
+    "unused_label"
+   ],
+   "ok": true,
+   "note": "Label only what you cite."
+  },
+  {
+   "id": "M-V02",
+   "kind": "validate",
+   "input": "⇒a x ←a",
+   "issues": [
+    "self_ref"
+   ],
+   "ok": true
+  },
+  {
+   "id": "M-V03",
+   "kind": "validate",
+   "input": "• 13:10",
+   "issues": [
+    "no_tz"
+   ],
+   "ok": true
+  },
+  {
+   "id": "M-S01",
+   "kind": "session",
+   "input": [
+    "ɩ1 id=m1\n• x",
+    "ɩ1 id=m2 re=m1\n⇒ y",
+    "ɩ1 id=m2\n• z",
+    "ɩ1 re=m9\n• w"
+   ],
+   "issues": [
+    [],
+    [],
+    [
+     "conflict"
+    ],
+    [
+     "unknown_ref"
+    ]
+   ],
+   "note": "Header ids are unique in a session; re= points to an earlier id."
+  }
+ ]
+}

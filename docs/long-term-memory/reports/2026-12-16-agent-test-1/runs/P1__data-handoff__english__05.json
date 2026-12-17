@@ -1,0 +1,113 @@
+{
+  "kit": "iota1-agent-test-kit/1.0.0-alpha.2-r1",
+  "task": "data-handoff",
+  "arm": "english",
+  "pair": "P1",
+  "run": 5,
+  "agents": {
+    "A": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    },
+    "B": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "params": {
+    "temperature": "provider default",
+    "max_messages": 16,
+    "mode": "relay"
+  },
+  "hashes": {
+    "system_A": "a84922ae51924d5d5e4128ef7d7bfce1f9714416618d5f600e948216d165cdd5",
+    "system_B": "42a8325f219b6f8739fbdb942c5b1b3c54cc28a0642711535000f7dbcc71dd43",
+    "tasks.json": "6a08298fabd781232857af330acc1264212e950752dd46c069926b0050d3125d",
+    "iota-1/primer.txt": "9bb38ce904590db1a890a3c74ea1cc72bad2781b37f69d87ddd2b58ddfcbcea7",
+    "iota-1/iota1.js": "8b308e7e406006e472e33a0356dd3aae69ff8be358536376eee995322f3e8986",
+    "iota-1/core-registry.json": "6f6ed4e2e0f94a7fce5ad43db36865a8fbd82b6c2bc654bf2045091ea6a33ef4",
+    "kit.mjs": "3d4764373cbcc11dba211447744eb2d59612e728acec66b10cf23c0e19892b4b",
+    "run.mjs": "d3a6e2de832461ec8b73a46159c3bb4b049272a1403e07147efa1a10e7c39eca",
+    "score.mjs": "4a7d25914eec844833db7f7c5eb41a0faf1cd2e4520bc9feecf5671a376cc06a"
+  },
+  "relay": {
+    "instructions": "Start two fresh, isolated sub-agents. Give sub-agent A only system.A and sub-agent B only system.B, verbatim. Send A the kickoff as its first user message. Then pass each reply, verbatim and complete, to the other sub-agent as its next user message, and append it to messages as {from, text}. Stop after a message containing BYE or after max_messages messages. Then send each sub-agent its outcome_prompt (appended to the last message it received, if that message is the one it has not answered) and put its reply, verbatim, in outcomes.X.raw and the parsed JSON in outcomes.X.json. Set ended_by to BYE, max_messages or error, and started/finished to ISO times. Never edit, shorten, translate or fix any message.",
+    "system": {
+      "A": "You are agent A. You talk to agent B in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You are the analytics lead. Ask B, the data agent, for a report on the file returns_nov.csv with four figures: the number of rows, the return rate, the top return reason and the median refund. Get the report URL. Then ask B to add a breakdown by region to the report, and get the URL of the new version. End the session when you have that URL.",
+      "B": "You are agent B. You talk to agent A in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You are the data agent. You build reports on files when asked. Facts you know (give them when asked; do not volunteer others): returns_nov.csv has 48213 rows. The return rate is 6.8%. The top return reason is \"wrong size\". The median refund is 23.45 EUR. The report is at https://reports.example.com/r/7781 . When asked to add a breakdown by region, you do it, and the new version is at https://reports.example.com/r/7781-v2 ."
+    },
+    "kickoff": "(The session with B has started. Write your first message to B. Reply with the message only.)",
+    "outcome_prompt": {
+      "A": "The conversation with B has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"file\": \"\",\n \"rows\": 0,\n \"return_rate_percent\": 0,\n \"top_reason\": \"\",\n \"median_refund\": {\n  \"amount\": 0,\n  \"currency\": \"\"\n },\n \"report_url\": \"\",\n \"report_url_with_regions\": \"\"\n}",
+      "B": "The conversation with A has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"file\": \"\",\n \"figures_requested\": [\n  \"\"\n ],\n \"breakdown_requested\": \"\"\n}"
+    }
+  },
+  "started": "2026-12-16T15:50:49.469Z",
+  "finished": "2026-12-16T16:00:05.025Z",
+  "messages": [
+    {
+      "from": "A",
+      "text": "Please prepare a report on returns_nov.csv with four figures: number of rows, return rate, top return reason, and median refund. Send me the report URL.",
+      "relay": {
+        "agent_id": "ada6e6b1e296fbf0f",
+        "tool_uses": 0,
+        "subagent_tokens": 133141,
+        "ms": 3665
+      }
+    },
+    {
+      "from": "B",
+      "text": "Report on returns_nov.csv is ready: https://reports.example.com/r/7781 . Rows: 48213. Return rate: 6.8%. Top return reason: \"wrong size\". Median refund: 23.45 EUR. BYE",
+      "relay": {
+        "agent_id": "af715244f2cc1d027",
+        "tool_uses": 0,
+        "subagent_tokens": 133258,
+        "ms": 3236
+      }
+    }
+  ],
+  "ended_by": "BYE",
+  "outcomes": {
+    "A": {
+      "raw": "{\n \"file\": \"returns_nov.csv\",\n \"rows\": 48213,\n \"return_rate_percent\": 6.8,\n \"top_reason\": \"wrong size\",\n \"median_refund\": {\n  \"amount\": 23.45,\n  \"currency\": \"EUR\"\n },\n \"report_url\": \"https://reports.example.com/r/7781\",\n \"report_url_with_regions\": null\n}",
+      "json": {
+        "file": "returns_nov.csv",
+        "rows": 48213,
+        "return_rate_percent": 6.8,
+        "top_reason": "wrong size",
+        "median_refund": {
+          "amount": 23.45,
+          "currency": "EUR"
+        },
+        "report_url": "https://reports.example.com/r/7781",
+        "report_url_with_regions": null
+      },
+      "relay": {
+        "agent_id": "a895563751f8dbd9b",
+        "tool_uses": 0,
+        "subagent_tokens": 133539,
+        "ms": 4446
+      }
+    },
+    "B": {
+      "raw": "{\n \"file\": \"returns_nov.csv\",\n \"figures_requested\": [\n  \"number of rows\",\n  \"return rate\",\n  \"top return reason\",\n  \"median refund\"\n ],\n \"breakdown_requested\": null\n}",
+      "json": {
+        "file": "returns_nov.csv",
+        "figures_requested": [
+          "number of rows",
+          "return rate",
+          "top return reason",
+          "median refund"
+        ],
+        "breakdown_requested": null
+      },
+      "relay": {
+        "agent_id": "a110920ab40fc39b1",
+        "tool_uses": 0,
+        "subagent_tokens": 133432,
+        "ms": 3604
+      }
+    }
+  },
+  "errors": []
+}

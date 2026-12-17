@@ -1,0 +1,99 @@
+---
+uai: "1.0"
+type: operations
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Operations: build, deploy, verify
+
+READ THIS BEFORE EVERY RELEASE AND AT THE START OF EVERY SESSION.
+
+## The rule
+
+A release is finished only when production shows its version. Passing tests, a built zip and a hand-over message prove nothing about production. The only proof is the live check:
+
+    php tests/run.php --live=https://justaniota.com
+
+It reads the footer "Site version X" at https://justaniota.com/en-us/ and compares it with `app/version.php`. It also looks for a second copy of the site in a subfolder, a page cache, missing `.htaccess` denials and a leftover zip, and prints the cause and the fix for each failure. Exit code 0 prints "DEPLOYED"; anything else prints "NOT DEPLOYED".
+
+## Live state ledger
+
+Newest first. Update it whenever a version is built or a live check runs. "Live" means a passing live check (or the footer read from production), never a hand-over.
+
+| Version | Built | Live at production root | Evidence |
+| --- | --- | --- | --- |
+| 1.7.1 | 2026-12-17 (`build/release.php`, root deploy zip; memory and records only, contains 1.7.0) | not yet: owner to deploy | live check before the build showed 1.6.0 |
+| 1.7.0 | 2026-12-17 (`build/release.php`, root deploy zip, sha256 fba4766e2afe04e74bf7cdcde51aff1e21e494806c548064a7f55a2d55e60533) | never (superseded by 1.7.1 before deploy) | live checks at 15:26 UTC and before the 1.7.1 build showed 1.6.0 |
+| 1.6.0 | 2026-12-17 (`build/release.php`, root deploy zip, sha256 e515b5d731728a78383ac80815127e622d8204d48a1c7bbe24a3aedef4d4a0ef) | yes, by 14:53 UTC 2026-12-17 | `php tests/run.php --live=https://justaniota.com`: 17/17 passed |
+| 1.5.0 | 2026-12-16 (`build/release.php`, root deploy zip, sha256 84c31660106ced1319d726825e143d5b9a91f1aebee1db7f86cecbbabf5fb772) | yes, by 00:57 UTC 2026-12-17 | `php tests/run.php --live=https://justaniota.com`: 17/17 passed |
+| 1.4.1 | 2026-12-16 (`build/release.php`, root deploy zip; memory and research only) | never (superseded by 1.5.0 before deploy) | live checks at 22:59 and 23:45 UTC showed 1.4.0 |
+| 1.4.0 | 2026-12-16 (`build/release.php`, root deploy zip) | yes, by 22:59 UTC 2026-12-16 | `php tests/run.php --live=https://justaniota.com`: 17/17 passed |
+| 1.3.1 | 2026-12-16 (`build/release.php`, root deploy zip) | never (superseded by 1.4.0) | live check showed 1.3.0 at build time |
+| 1.3.0 | 2026-12-16 (zip with a `justaniota-site/` folder) | yes, from about 14:33 UTC 2026-12-16 | `php tests/run.php --live=https://justaniota.com`: 17/17 passed, after the owner moved the files out of the subfolder |
+| 1.2.0 to 1.2.2 | 2026-12-15 and 16 | never (superseded) | see the incident below |
+| 1.1.1 | 2026-12-15 | yes, until 2026-12-16 | footer read by the agent at 14:30 UTC 2026-12-16 |
+
+## Incident 2026-12-16: release in a subfolder
+
+- Symptom: the owner saw "Site version 1.1.1" in the footer after deploying 1.3.0.
+- Cause: zips up to 1.3.0 held one wrapper folder, `justaniota-site/`. Extracting the zip in the web root created `public_html/justaniota-site/` next to the old site, so the old 1.1.1 files kept serving the domain. Production answered "Site version 1.3.0" only under `/justaniota-site/`.
+- Fix: the owner moved the files up; 1.3.0 then passed the live check. Owner order the same day: "I expect a root deploy zip that is how all the other agents provide sites". From 1.3.1 the zip root is the web root, `build/release.php` is the only way to build it, and `php tests/run.php --live=URL` was added. Durable record: `docs/long-term-memory/release-and-deploy.md`.
+
+## A. Build (agent)
+
+1. Make and verify the change. For IOTA-1 files and specification pages, follow `build/iota-1/README.md`.
+2. Bump `app/version.php`. Add `**Version X**` at the top of `README.md` and a changelog entry `### X — date`.
+3. Update `.uai/short-term-memory.uai` ("Site version: X"), `.uai/progress.uai`, `.uai/next-recursive-prompt.uai`, this ledger, and any record whose facts changed.
+4. `php tests/run.php --write-manifest`, then `php tests/run.php` until it passes.
+5. `php build/release.php --out=<folder>`. It refuses to build unless the version is recorded everywhere and the tests pass. It writes `JustAnIota-X.zip` with the site files at the zip ROOT (`index.php`, `.htaccess`, `app/`, `.uai/`, …; no wrapper folder), reads the zip back to check that, and prints the owner steps. Never build a release zip by hand and never add a wrapper folder.
+
+## B. Hand over (agent)
+
+The reply that delivers a zip must contain, every time:
+
+1. The zip name and version.
+2. The deploy steps in section C, with the version filled in.
+3. The verify command and the sentence "X is not live until this check passes."
+
+Never write that a release is deployed, published or live until the live check passes.
+
+## C. Deploy (owner, or an agent the owner has ordered to deploy)
+
+1. Upload `JustAnIota-X.zip` into the web root (for example `public_html/`).
+2. Extract it there, into the web root itself, overwriting existing files. Afterwards `index.php`, `.htaccess`, `app/` and `.uai/` sit directly in the web root. If a new folder such as `JustAnIota-X/` or `justaniota-site/` appeared instead, move its contents up and delete the empty folder.
+3. Delete the zip from the web root (`.htaccess` also refuses to serve `.zip` files).
+4. Hidden files matter: `.htaccess` (routing and denial of internal paths) and `.uai/` must be uploaded. Some FTP clients and file managers hide or skip them.
+5. Server needs: Apache or LiteSpeed with mod_rewrite and `AllowOverride` (at least `FileInfo` and `AuthConfig`), or nginx with the rules in `README.md`. PHP 7.4 or newer.
+6. Short domain: point `ɩ.com` / `xn--8na.com` at the same folder or redirect it at the server; the site redirects it to https://justaniota.com when `redirect_short_domain` is on in `config.php`.
+
+## D. Verify (whoever deployed, then the next agent session)
+
+- `php tests/run.php --live=https://justaniota.com` from any copy of this release (needs PHP CLI and network access). It must print "DEPLOYED".
+- Without PHP: `curl -s https://justaniota.com/en-us/ | grep -o 'Site version [0-9.]*'`, or open https://justaniota.com/en-us/ and read the footer. Then check that https://justaniota.com/.uai/totem.uai and https://justaniota.com/AGENTS.md are refused (403 or 404).
+- Record the result in the ledger above and in `.uai/short-term-memory.uai`.
+
+## E. When the live check fails
+
+| What the live check shows | Cause | Fix |
+| --- | --- | --- |
+| "SITE COPY HERE" under `/justaniota-site/` or `/JustAnIota-X/` | Extracted into a folder, not into the web root | Move that folder's contents (with `.htaccess`, `.uai/`) up into the web root, overwrite, delete the empty folder |
+| Old version at `/en-us/`, new version with `?jai-live-check=` | Page cache or CDN | Purge the LiteSpeed/host page cache and any CDN |
+| Old version everywhere, no copy found | Upload went elsewhere, files not overwritten, or PHP OPcache | Check the domain's document root in the hosting panel; re-extract with overwrite; restart PHP or reset OPcache |
+| No footer, `/en-us/` is 404 or 500 | `.htaccess` missing, mod_rewrite off, or a PHP error | Upload the hidden `.htaccess`; enable mod_rewrite and `AllowOverride`; read the PHP error log |
+| "EXPOSED" on `.uai/`, `AGENTS.md`, `README.md` or a `.zip` | `.htaccess` missing or ignored, or a zip left in the web root | Upload `.htaccess`; enable `AllowOverride`; delete the zip |
+| Production version newer than `app/version.php` | This working copy is out of date | Get the latest source before building anything |
+
+## Agent sessions and the network
+
+In the December 2026 cloud sessions, the WebFetch tool refused composed URLs on justaniota.com, but `curl` and PHP in the shell reached the site through the session proxy. Use the live check from the shell. If the session has no network at all, say "live version not verified" and ask the owner to run the live check or read the footer; never assume the previous hand-over is live.
+
+## Local preview
+
+- `php -S 127.0.0.1:8090 router.php` from the site root, then open http://127.0.0.1:8090/en-us/.
+- Apache check (optional): a vhost with `AllowOverride All` pointing at a copy of the folder. Confirm that internal paths return 403, and run `php tests/run.php --live=http://127.0.0.1:PORT` against it.
+
+## Release truth (Totem `site-release-truth-v1`)
+
+The site does not yet publish the required `/updates/` history, release date, last-published UTC time or `/.well-known/` release records. Until that is built, the live check and this ledger are the record of what is published. This gap is tracked in `.uai/progress.uai`.

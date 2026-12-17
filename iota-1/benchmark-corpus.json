@@ -1,0 +1,127 @@
+{
+ "about": "Agent-to-agent handoff conversations. Each turn has a concise English message and the IOTA-1 line an agent would send in a channel opened with HI.",
+ "hi": [
+  "ɩ1 HI | v=1.0.0-alpha.2",
+  "HI"
+ ],
+ "scenarios": [
+  {
+   "id": "ci-triage",
+   "title": "CI failure triage (planner and coder agents)",
+   "turns": [
+    [
+     "Run the test suite on branch feature-x and report failures to me by 17:00 UTC.",
+     "REQ run test in feature-x REQ report fail to me due 17:00Z"
+    ],
+    [
+     "Accepted. Running the tests on feature-x now.",
+     "ACC"
+    ],
+    [
+     "Tests finished on feature-x: 140 passed, 3 failed: test_login_timeout, test_cache_eviction, test_unicode_paths.",
+     "DONE test in feature-x is fail n 3 INF fail is #test_login_timeout,#test_cache_eviction,#test_unicode_paths INF pass n 140"
+    ],
+    [
+     "Why did test_login_timeout fail?",
+     "ASK fail of #test_login_timeout because ?"
+    ],
+    [
+     "It failed because the auth service took 31 seconds to respond; the limit is 30 seconds.",
+     "INF fail because (time of auth-service is 31s max 30s)"
+    ],
+    [
+     "Raise the auth timeout to 45 seconds in the staging config, rerun the three failed tests, and tell me the result.",
+     "REQ set limit of time to 45s in (config of staging) REQ retry fail REQ report result to me"
+    ],
+    [
+     "Done. All three tests now pass on feature-x with the 45-second timeout.",
+     "DONE retry is pass n 3"
+    ],
+    [
+     "Good. Open a pull request for feature-x with the config change and assign it to Dana for review.",
+     "REQ open pr for feature-x with (change of config) REQ assign pr to Dana for review"
+    ],
+    [
+     "Pull request 412 is open and assigned to Dana.",
+     "DONE open PR-412 DONE assign to Dana"
+    ],
+    [
+     "Thanks. Closing this task.",
+     "BYE"
+    ]
+   ]
+  },
+  {
+   "id": "board-report",
+   "title": "Data report handoff (analyst and writer agents)",
+   "turns": [
+    [
+     "Summarize the Q3 sales data in sales_q3.csv as a one-page report for the board by 2026-12-18.",
+     "REQ summarize data in #sales_q3.csv as report for Board due 2026-12-18 pages=1"
+    ],
+    [
+     "Which metrics should the report include?",
+     "ASK metric of report is ?"
+    ],
+    [
+     "Include total revenue, revenue change versus Q2, the top 5 products by revenue, and the refund rate.",
+     "INF metric is (total of money),(change of money from Q2),(best item n 5),\"refund rate\""
+    ],
+    [
+     "Total Q3 revenue was $4.82M, up 12.4% from Q2. The refund rate was 2.1%.",
+     "INF total of money in Q3 is 4820000usd INF change from Q2 is 12.4% INF \"refund rate\" is 2.1%"
+    ],
+    [
+     "The top 5 products were Atlas, Nimbus, Vega, Orion and Lyra.",
+     "INF best item n 5 is Atlas,Nimbus,Vega,Orion,Lyra"
+    ],
+    [
+     "The draft is at https://docs.example.com/q3-board-report. Please review it by 2026-12-17.",
+     "INF doc in https://docs.example.com/q3-board-report +draft REQ review due 2026-12-17"
+    ],
+    [
+     "Reviewed. Make the revenue chart a bar chart and add a one-line summary at the top.",
+     "DONE review REQ replace chart of money with \"bar chart\" REQ add summary n 1 at first"
+    ],
+    [
+     "Both changes are done and the final report is ready.",
+     "DONE INF doc is ready"
+    ]
+   ]
+  },
+  {
+   "id": "scheduling",
+   "title": "Meeting negotiation (two assistant agents)",
+   "turns": [
+    [
+     "Can we schedule a 30-minute meeting with Ana and Ben between 2026-12-21 and 2026-12-24?",
+     "REQ schedule meeting with Ana,Ben at 2026-12-21..2026-12-24 len=30min"
+    ],
+    [
+     "Ana is free on 2026-12-21 from 10:00 to 12:00 UTC and on 2026-12-23 from 14:00 to 16:00 UTC.",
+     "INF Ana is available at 2026-12-21T10:00Z..12:00Z,2026-12-23T14:00Z..16:00Z"
+    ],
+    [
+     "Ben is only free on 2026-12-23 from 15:00 to 17:00 UTC.",
+     "INF Ben is available at 2026-12-23T15:00Z..17:00Z"
+    ],
+    [
+     "I propose 2026-12-23 at 15:00 UTC for 30 minutes.",
+     "PRO meeting at 2026-12-23T15:00Z len=30min"
+    ],
+    [
+     "Accepted for Ana.",
+     "ACC for Ana"
+    ],
+    [
+     "Accepted for Ben. Send the invite with a video link.",
+     "ACC for Ben REQ send meeting with link via email"
+    ],
+    [
+     "Invite sent to Ana and Ben for 2026-12-23 at 15:00 UTC.",
+     "DONE send meeting to Ana,Ben at 2026-12-23T15:00Z"
+    ]
+   ]
+  }
+ ]
+}

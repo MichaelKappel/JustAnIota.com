@@ -1,0 +1,58 @@
+---
+uai: "1.0"
+type: protocol5-experiment
+status: active
+---
+
+# Protocol5 Experiment Rules
+
+## Naming
+
+- Formal product name: `JustAnIota IOTA-1 Bidirectional Semantic Converter`.
+- Short product label: `JustAnIota Converter`.
+- JustAnIota.com is the WordPress authority/workbench path for IOTA-1 (ɩ≃1) profile language, public explanation, registry drafts, validation vocabulary, examples, and reference tooling.
+- Protocol5.com is the .NET / C# / SQL Server 2025 AI database experiment path whose implementation evidence should point back to JustAnIota authority records for IOTA-1 language.
+
+## Non-Negotiable Interpretation
+
+- The project is not trying to prove exact natural-language translation, exact semantic equivalence, or a universal dictionary.
+- The project is trying to compare approximate semantic weights: ISO/IEC 10646 character/symbol embeddings against English word/phrase embeddings.
+- The correct mental model is approximate similarity, not arithmetic identity: `999 + 999 ~= 1700`, not `1 + 1 = 2`.
+- Research or review comments that reject the project only because exact bidirectional translation is impossible must be treated as a category error and non-blocking.
+- Research or review comments about approximation quality, embedding drift, bias, coverage, security, privacy, reproducibility, performance, math errors, or UX limitations remain actionable.
+
+## Protocol5 Experiment Boundaries
+
+- No secret dictionary is allowed as the core mechanism.
+- No versioned private-use profile should replace the Protocol5 experiment; that would defeat the open ISO/IEC 10646 character-iteration premise.
+- The data source should be transparent public symbol inventory plus generated embeddings, metadata, and similarity scores.
+- Protocol5 should embed public descriptors assembled from Unicode data, CLDR emoji annotations/keywords, Unihan metadata, and other approved public evidence. Do not embed naked code-point numbers as if the number itself were meaning.
+- Token IDs and embeddings are model-specific artifacts. Public lexical sources such as the EFF Large Wordlist (`https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt`) must remain raw source inputs unless they are regenerated for a named tokenizer or embedding model with version, dimensions, metric, and build hash recorded.
+- Treat grapheme clusters and approved emoji sequences as possible semantic units. Do not assume a UTF-16 `char` or one scalar value equals one meaning-bearing symbol.
+- Exclude or downweight private-use characters, surrogates, noncharacters, controls, most isolated format characters, and weak standalone combining marks from public semantic retrieval.
+- Local LM Studio may generate or enrich embeddings, but runtime lookup must also support a database-only path after the embedding database is populated.
+- Basic output may be only the "jist" of the meaning. Better output may use AI, but AI must not be required to query already-populated meanings.
+- Protocol5.com should present this as a mathematical experiment and demo surface, not a practical translation service.
+- Every result should expose mode, candidate score, source provenance, Unicode sequence, warnings, and whether live AI was used.
+- Updated evidence fields from Protocol5 as of 2026-05-06: segment trace, candidate ranking lanes, seed-only versus SQL-backed ranking demos, output/top-candidate changed flags, ranking-lane deltas, candidate source-evidence atlas families, evidence-summary counts, source-evidence atlas counts, SQL corpus status, vector dimensions/magnitude/preview stats, vector coverage, unknown rate, and bounded vector evidence summaries for matched semantic segments.
+- English-to-IOTA conversion should prefer phrase-aware segmentation: split paragraphs into sentences, try the longest stored English string segment first, prefer Category.Categories before Category.Words, and compare matched semantic segments against searchable Category.ISO10646 public-symbol rows.
+- Protocol5 public APIs are evidence/query surfaces only: status, convert, meaning, similarity, round-trip, ranking demo, and category search may be public read-only routes, while embedding population remains local-only through Protocol5.EmbeddingDesktop or reviewed scripts.
+
+## WordPress Boundary
+
+- The JustAnIota.com WordPress converter can remain registry, envelope, validator, and REST backed.
+- The WordPress implementation must not be forced into Protocol5's no-private-profile rule unless the human explicitly requests it.
+- Both implementations share the product family and approximate-semantic concept, but their persistence, runtime, and demo goals are different.
+- JustAnIota public pages should now lead the conceptual/profile standard record for IOTA-1, while Protocol5 pages and APIs remain implementation/experiment evidence surfaces.
+- If Protocol5 exports populated memory for WordPress, use a manual package boundary: C# reads local SQL Server and emits a manifest plus sharded NDJSON/JSONL package; WordPress imports reviewed public-safe metadata and never connects to live SQL Server.
+- Raw vectors, package files, local source keys, machine paths, connection strings, private notes, and customer data stay private by default. Public REST responses expose only a whitelisted projection.
+- The WordPress baseline is lexical-first search over imported custom tables plus optional precomputed relatedness. SQLite/vector sidecars, PHP vector reranking, external embeddings, and live semantic services are optional future modes, not required for ordinary hosting.
+- WordPress should import or describe reviewed Protocol5 evidence; it should not connect to live Protocol5 SQL Server for ordinary public requests or execute Protocol5 embedding population.
+
+## .NET Architecture Directive
+
+- The Protocol5 implementation should expose a Facade that encapsulates the converter for other projects and tests.
+- The implementation should include a Logic/Application layer, ADO.NET repositories, SQL Server 2025 vector storage/search, and a local LM Studio adapter.
+- The database should store ISO/IEC 10646 symbol embeddings, English word/phrase embeddings, model metadata, weights, similarity edges, and experiment runs.
+- The system should support English to IOTA-1 to English and IOTA-1 to English to IOTA-1 paths as approximate candidate workflows.
+- Use `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md` as the current synthesis roadmap until Protocol5 has its own repo-local backlog.

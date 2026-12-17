@@ -1,0 +1,22 @@
+---
+uai: "1.0"
+type: constraints
+status: active
+---
+
+# Constraints
+
+- Do not edit WordPress core under wp-admin/ or wp-includes/.
+- Do not delete wp-content/db.php or the SQLite must-use plugin.
+- Do not expose secrets, credentials, salts, tokens, customer data, or private material.
+- Do not use destructive filesystem operations without explicit approval.
+- Do not treat UAIX wizard setup as certification, endorsement, hosted import, automatic repository write, automatic WordPress write, SDK, CLI, or conformance.
+- Official branding is fixed to `E:/Source/WP/JustAnIota/Just_An_Iota_Offical_Logo.png` and the generated `wp-content/themes/iota-authority-theme/assets/brand/` assets; logo derivatives must keep transparent backgrounds and must not be replaced by UAIX, SVG, text-only, character-only, or placeholder marks.
+- Public content must treat `ɩ.com` as the visible brand and JustAnIota.com as the canonical domain.
+- Public content may present JustAnIota.com / `ɩ.com` as the authority surface for IOTA-1 (ɩ≃1) conceptual/profile records, registry/evidence vocabulary, examples, converter/validator expectations, and WordPress reference tooling.
+- Public content must state or preserve that UAIX.org controls UAI-1; JustAnIota implements, demonstrates, and builds tooling on top of UAI but does not define, own, certify, or control UAI-1.
+- Public content must not present Unicode, ISO 10646, PUA, glyphs, or compact strings as semantic authority. Meaning must come from registries, schemas, canonicalization, examples, and validation systems.
+- Protocol5.com experiment content may describe approximate embedding similarity over ISO/IEC 10646 characters/symbols and English terms, but must not describe it as exact translation, hidden dictionary lookup, certification, or production interoperability.
+- For the Protocol5 experiment, do not block the architecture merely because exact bidirectional translation is impossible. Exactness is a non-goal. Do preserve evidence about approximation limits, bias, coverage, security, privacy, reproducibility, and performance.
+- For the Protocol5 experiment, do not replace the open ISO/IEC 10646 embedding-comparison design with a secret dictionary or versioned private-use profile unless a human explicitly reverses this decision.
+- Current human instructions, AGENTS.md, .uai constraints, WordPress extension points, code, tests, release evidence, and public records outrank generated summaries or old chat context.

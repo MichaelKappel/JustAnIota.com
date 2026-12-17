@@ -1,0 +1,29 @@
+---
+uai: "1.0"
+type: identity
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Identity
+
+- Project: JustAnIota.com website and the IOTA-1 (ɩ≃1) compact message profile it publishes.
+- Visible brand: ɩ.com. Canonical domain: JustAnIota.com (ASCII `justaniota.com`). The short domain `ɩ.com` (IDNA `xn--8na.com`) redirects to https://justaniota.com; there is no separate ɩ.com codebase.
+- Owner: Michael Joseph Kappel, MCP. Public contact page: `/en-us/contact/`.
+- Product names: "JustAnIota IOTA-1 Bidirectional Semantic Converter" (formal), "JustAnIota Converter" (short).
+- Purpose (Totem, owner directive 2026-12-15): show the benefits of compact non-human communication.
+
+## Authority boundaries
+
+- JustAnIota.com is the authority for IOTA-1: profile records, registry and evidence vocabulary, examples, converter and validator expectations, and the reference tools.
+- UAIX.org is a related but separate site. It controls UAI-1 and the official UAIX tooling and guidance (including Talisman client and manager specs). JustAnIota builds on UAI-1 and never defines, owns, certifies or controls it. Never present one site as the other (owner directive 2026-12-15).
+- Protocol5.com is the separate .NET / C# / SQL Server experiment track for approximate English-to-IOTA-1 conversion. Its evidence points back to JustAnIota for IOTA-1 language.
+- Teleodynamic.com is the ecosystem Talisman and philosophical fulcrum (see `.uai/talisman-ecosystem-routing.uai`).
+- AIWikis.org held this project's earlier long-term wiki namespace (`/justaniota/`); durable memory now lives in `docs/long-term-memory/`.
+
+## Aliases
+
+- IOTA-1 = ɩ≃1. Current version 1.0.0-alpha.2 (the standard stays at version 1 while in alpha, owner directive 2026-12-16). The only line marker is `ɩ1` (owner choice 2026-12-16). The older token form `IOTA1:?REV+HREV+VALR` is retired.
+- Earlier WordPress implementation: theme "JustAnIota Authority" (`iota-authority-theme`, last uploaded build 3.187.0) plus the `justaniota-iota1-converter` plugin. Both are superseded by this plain PHP site.
+- Record codes on pages: `JAI-{SERIES}-{id}` (for example `JAI-ABOU-0008`).

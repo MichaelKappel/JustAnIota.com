@@ -1,0 +1,131 @@
+---
+uai: "1.0"
+type: intake-index
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Agent File Intake Index
+
+Open items first. Digests are SHA-256 of the file as received.
+
+## Open
+
+- id: 2026-12-17-research-requests-r11-r14
+  operation: UAIX Create Report Request(s), contract uaix.agent-setup-entry.v1 / 1.4.0; guidance fetched live from https://uaix.org/assets/agent-setup-guidance/create-report-request.txt on 2026-12-17, its bytes matched the owner-supplied SHA-256 7e9da80b867990d99adef9e44c0ecf1c90de443149e60411939fdb0469998673, and the server page marked the selection valid
+  selections: research, 4 complementary assignments, technical, prompt-only, comprehensive, primary evidence, default output level (no rendered math)
+  batch: 7a0d8e56-3dce-4ab9-b873-c029e716eadb
+  assignments: R11 mixed-language machine text (report JAI-R11-report-mixed-language-machine-text.md); R12 machine check that a message does not read as a human language (JAI-R12-report-human-language-detection.md); R13 vocabulary without a human language (JAI-R13-report-concept-vocabulary.md); R14 carrying uncertainty and epistemic status (JAI-R14-report-uncertainty-transfer.md)
+  gaps addressed: not covered by R01 to R10, P01 to P10 or the neuralese reports (checked by searching them on 2026-12-17); prompt compression and per-language token costs were left out as already covered (R03, R09, P01)
+  status: issued to the owner on 2026-12-17; reports pending. The prompts were delivered, not archived here (UAIX guidance: no research-request archive). Ingest returned reports with the UAIX Ingest Report Result(s) operation.
+
+- id: 2026-12-16-semantic-converter-architecture
+  received: Semantic_Converter_Architecture.zip (chat upload, 2026-12-16)
+  sha256: 4fad21804f540b21815952a3963106e97f736ca652a210f41cd0a5e03963bffc
+  contents: 34 Markdown files (32 unique; 2 byte-identical duplicates)
+  retained: docs/long-term-memory/reports/2026-12-16-semantic-converter-architecture/ (text copies, inline images removed; per-file digests in docs/long-term-memory/reports/README.md)
+  status: dispositioned 2026-12-16; open only for the owner's decision on the four manuscripts
+  read: opening lines and heading outlines of all 32; keyword scan for reasoning-transfer terms (none found); further reading of the files marked "read" below
+  findings: docs/long-term-memory/iota-1-overhaul.md (Research 2026-12-16, "Semantic converter corpus")
+  dispositions:
+    reference (Unicode glyph semantics and embeddings; out of scope for the protocol because meaning comes from the registry):
+      - AI Attractors Glyphs and Degeneracy.md
+      - Achieving Semantic Isomorphism Across Mutable Languages and ISO-10646.md
+      - Architecture of Protocol5 JustAnIota Public Unicode-to-Meaning Embedding System.md
+      - Deep Dive_ Unicode Embedding System Report.md
+      - Enhancing AI Glyph Meaning Capture.md
+      - Enhancing IOTA-1 Semantic Glyph Interpretation.md
+      - Heuristic Semantic Bridge_ ISO_IEC 10646.md
+      - Language-Agnostic Embeddings Strategy.md
+      - Language-Agnostic Embeddings by Averaging Mutable Translations.md
+      - Mapping Semantic Universals into a Shared Cross-Lingual Vector Space.md
+      - Protocol5 Research Report on a Public Unicode-to-Meaning Embedding System.md
+      - Protocol5.com_ Language Embedding Architecture.md
+      - Semantic Glyph Interpretation Teleodynamics AI and Unicode Governance for Protocol5 IOTA-1.md
+      - Semantic Glyph Interpretation and Teleodynamic AI.md
+      - Semantic Isomorphism Mutable Languages ISO-10646.md
+      - Teleodynamics Glyphs and ISO 10646.md
+      - Unicode Embedding Semantic Converter Architecture.md
+    roadmap input for a later English-to-line converter (observation recorded: round-trip gist score; rules-first, registry-backed matching):
+      - Best Practices for a Bidirectional English-IOTA-1 Converter on Protocol5.com.md (read: executive summary)
+      - Bidirectional Iota-1 Conversion for Protocol5.com.md (read: executive summary)
+      - Grammatically Informed Sentence Segmentation for Semantic Search.md
+      - Iota-1 Translation Interface Integration - First.md
+      - JustAnIota Converter.md (read: evaluation metrics)
+      - Protocol5 IOTA-1 Converter and Glyph Semantics.md (read: whole)
+      - Segmenting Sentences for Semantic Search.md
+    roadmap observation (strategy and positioning; market figures not checked; no site change):
+      - JustAnIota.com AI Ecosystem Strategy.md
+      - JustAnIota.com is a new niche project.md (read: executive summary)
+      - Open Symbol Architecture for JustAnIota and Protocol5.md (read: framing section)
+      - Strategic Positioning for JustAnIota.com.md
+    out of scope, kept until the owner confirms removal from the repository:
+      - Deepening The Machine Economy Manuscript.md
+      - Eviulon-Book-XVI-Eight-Research-Assignments.md
+      - Machine Economy Missing Foundations.md
+      - The-Machine-Economy-Book-XVI-draft.md
+
+- id: 2026-05-17-legacy-improvement-batch
+  received: agent-file-handoff/Improvement/ in the E:/Source/WP/JustAnIota workspace (indexed 2026-05-17)
+  status: blocked (files not available in this environment; not integrated)
+  files:
+    - Comprehensive Evaluation of Protocol5.md (sha256:7bc27e9814c9e48a83bcb0a01d5aee0881bd655168fdd31fe8947a6a415b8d5b)
+    - Decoupled Symbolic Systems Deployment Architecture.md (sha256:4b13867745c6c66877979d0ace0465d6fdfd755eb6e04988c085decfcfb41035)
+    - Deployment of Highly Compact Symbolic Systems with SQL Server 2025 and LM Studio.md (sha256:cbf8a2cb920b708feb34d64620378dd167e124a5ceb3b61887c35dacee6b06a2)
+    - From Theory to IOTA Implementation.md (sha256:a6acf5ad9558660082b64e4c594755ce602be3b7902e93721f0ffbb60de35dd0)
+    - Mapping Semantic Decoupling Patterns.md (sha256:b4066e9f8d42dab641db26505cf324f0344c73728bcb8d38c605d5f2bd9d4dec)
+    - Semantic decoupling.md (sha256:888e7088375ffb02d817418c521181e15a0dbba3a65c2b05c7384ac9ded6af0b)
+  note: The 2026-05-16 progress entry processed a batch with these titles, but the 2026-05-17 index still listed them as needs-agent-review. Confirm with the owner whether they were processed; if not, re-attach them.
+
+## Closed
+
+- id: 2026-12-16-neuralese-reports
+  received: Neuralese_Reports.zip (chat upload, 2026-12-16)
+  sha256: 9aaf7937c8fd1b8516adb0294efa6db5c476edb19e9d96501a607692aace8958
+  contents: 7 research workstream reports (WS01, WS02, WS03, WS04, WS05, WS07, WS08)
+  retained: docs/long-term-memory/reports/2026-12-16-neuralese-reports/
+  status: closed 2026-12-16 (integrated as observations; one rule applied: recovery is measured at the receiver)
+  read: WS01 executive assessment; WS02 executive assessment and conclusions (SEC-01.1 to 01.3); WS03 executive assessment (SEC-01) and hybrid architectures (SEC-04.5); WS04 executive assessment, recommendations, fallback ladder and core envelope requirements; WS05 executive assessment (SEC-01) and recommendations (SEC-10); WS07 executive assessment, baseline matrix and falsification rules; WS08 versioning, normative discipline and recommendations; heading outlines of all seven. Other sections not read.
+  findings: docs/long-term-memory/iota-1-overhaul.md (Research 2026-12-16, "Neuralese WS02, WS03 and WS05"; earlier findings applied in site 1.3.0)
+
+- id: 2026-12-16-research-requests
+  issued: ten briefs R01 to R10, docs/long-term-memory/research-requests/2026-12-16/
+  received: all ten on 2026-12-16 as chat uploads (R01 and R10 as pasted text files; R02 to R09 as Markdown with inline charts)
+  retained: docs/long-term-memory/reports/2026-12-16-research-r01-r10/ (R02 to R09 with charts replaced by digest placeholders; digests in reports-manifest.json)
+  disposition: apply now (UAIX Ingest Report Result(s), integrate-accepted)
+  outcome: findings integrated in docs/long-term-memory/iota-1-overhaul.md#research-2026-12-16, .uai/test-plan.uai, .uai/world-context.uai and .uai/decisions.uai. R01's token table and R10's token figures rejected after measurement; the rest recorded as observations or proposals.
+
+- id: 2026-12-16-research-batch-p01-p10
+  received: ten reports numbered "prompt 1 to 10 of 10" (tokenizers, prior art, vocabulary, reliability, primer learning, benchmark, economics, habits, literals, validator), chat uploads 2026-12-16
+  retained: docs/long-term-memory/reports/2026-12-16-research-p01-p10/ (byte for byte)
+  disposition: apply now
+  outcome: as above; P03, P04, P05, P08 and P09 measurements verified. Unresolved: the briefs for this batch are not in the repository, so its assignment and scope are inferred from the reports themselves.
+
+- id: 2026-12-16-agent-test-1-results
+  received: iota1-agent-test-results-20261216.zip (chat upload, 2026-12-16)
+  sha256: aca2431898218c3d1c802fc0a1a5ad4218095a6b21a52a0fc1a302a32d0493ae
+  contents: REPORT.md, summary.md, summary.json, 30 run files (kit r1, P1 only)
+  retained: docs/long-term-memory/reports/2026-12-16-agent-test-1/ (byte for byte; digests in reports-manifest.json)
+  disposition: apply now
+  outcome: verified by re-scoring; published as iota-1/agent-test-1.json and on the Agent Test Kit page; primer revision 2 and kit r2 made from its findings (site 1.4.0).
+
+- id: 2026-12-16-memory-update
+  received: uai.zip (sha256 53f321543d8ae0f42e2b8540f510c842dd204ac837c0572478be01a0b18c9731) and the UAIX Update prompt (attachment.txt, sha256 f3fcfee85645567be9582a72410e50c3a3b0fd9cf4676dc9f4c4050ce2bfa5bb), 2026-12-16
+  disposition: apply now
+  outcome: memory restored and updated (release 1.2.2). The older memory is kept as evidence in docs/long-term-memory/history/wordpress-era-memory/ with digests.
+
+- id: 2026-12-15-ingest-report-prompt
+  received: attachment.txt (UAIX Ingest Report Result(s) prompt, sha256 19768310f32507266191f8a575c9f664a05370caa0edb920c485da86c9875228), 2026-12-15
+  disposition: convert into roadmap/progress state
+  outcome: no reports were attached; the owner's note "Construct plan to improve the concepts of this site" is carried by the IOTA-1 overhaul task.
+
+- id: 2026-12-15-header-screenshot
+  received: image.png (sha256 d779ad811fc72268bb234aba04379840b127d6cf17cf2095c38bb096a79d8578), 2026-12-15
+  disposition: apply now
+  outcome: main header bar height reduced in release 1.1.1.
+
+- id: 2026-12-15-theme-source
+  received: JustAnIota-20261215.zip (WordPress theme JustAnIota Authority 3.187.0, sha256 0314725c43c980c0cfe038dd6394ab3f2c77f4e77d5ce9ecd983c4803bd8f9a6), 2026-12-15
+  disposition: apply now
+  outcome: rebuilt as this plain PHP site (release 1.0.0). The zip itself is not kept in the repository; the owner holds the original.

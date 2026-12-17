@@ -1,0 +1,12 @@
+# 2026-05-14 Universal Semantics Progress
+
+- Reviewed active Content intake for language-agnostic embeddings, translation averaging, cross-lingual vector spaces, semantic isomorphism, mutable languages, and ISO/IEC 10646.
+- Reviewed active Improvement intake for concept retrieval, language-agnostic embedding strategy, Neurokinetic duplicate strategy reports, and UI/SEO routing reports.
+- Applied the accepted public slices as a bounded multipage section under `specification/universal-semantic-representations`.
+- Added `wp-content/mu-plugins/jai-universal-semantic-representations.php` to seed runtime pages and generated nav links, including the new `specification/universal-semantic-representations/concept-retrieval` route.
+- Expanded `wp-content/mu-plugins/zz-justaniota-iota1-proof-surface.php` so registry records, semantic packets, converter results, and evidence summaries expose retrieval mode, threshold state, abstain reason, ranking lanes, negative-example checks, retrieval evidence, and centroid evidence.
+- Updated IOTA-1 JSON schemas, fixtures, sample packets, external documentation guides, public discovery records, sitemaps, changelog/current-state/next-action files, and `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`.
+- Preserved claim boundaries: embeddings are model-specific evidence, translation centroids are mutable derived artifacts, ISO/IEC 10646 and Unicode are encoding substrates, dense/sparse/descriptor/centroid lanes are retrieval evidence rather than authority, Protocol5 is approximate experiment evidence, JustAnIota owns IOTA-1 profile/tooling, and UAIX.org controls UAI-1.
+- Duplicates/out-of-scope: the three Neurokinetic site-strategy reports were byte-identical to Neurokinetic active Improvement files and were archived without promotion as JustAnIota public truth. The language/concept retrieval duplicates still contributed accepted JustAnIota roadmap/spec slices where relevant.
+- AIWikis long memory: copied all eleven active source files into `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-14-universal-semantics-and-concept-retrieval/agent-file-handoff/`, wrote manifest `E:/Source/WP/AIWikis/raw/system-archives/2026-05-14-justaniota-universal-semantics-concept-retrieval-intake.json`, and added public-safe summary `E:/Source/WP/AIWikis/content/pages/947-justaniota-universal-semantics-concept-retrieval-intake.md`.
+- Checks: JSON and XML parse checks passed; PHP lint and fixture smoke test could not run because `php` is not on PATH.

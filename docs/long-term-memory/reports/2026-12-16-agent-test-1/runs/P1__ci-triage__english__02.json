@@ -1,0 +1,130 @@
+{
+  "kit": "iota1-agent-test-kit/1.0.0-alpha.2-r1",
+  "task": "ci-triage",
+  "arm": "english",
+  "pair": "P1",
+  "run": 2,
+  "agents": {
+    "A": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    },
+    "B": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "params": {
+    "temperature": "provider default",
+    "max_messages": 16,
+    "mode": "relay"
+  },
+  "hashes": {
+    "system_A": "f7414a309658c4206e3e24be8f300bfae4e797ba8515fdb8eebba61daadd4246",
+    "system_B": "1a35b16f7e4e6334d926ee0160a1eea5c8e73c450a4a487572f51bef9c3c9768",
+    "tasks.json": "6a08298fabd781232857af330acc1264212e950752dd46c069926b0050d3125d",
+    "iota-1/primer.txt": "9bb38ce904590db1a890a3c74ea1cc72bad2781b37f69d87ddd2b58ddfcbcea7",
+    "iota-1/iota1.js": "8b308e7e406006e472e33a0356dd3aae69ff8be358536376eee995322f3e8986",
+    "iota-1/core-registry.json": "6f6ed4e2e0f94a7fce5ad43db36865a8fbd82b6c2bc654bf2045091ea6a33ef4",
+    "kit.mjs": "3d4764373cbcc11dba211447744eb2d59612e728acec66b10cf23c0e19892b4b",
+    "run.mjs": "d3a6e2de832461ec8b73a46159c3bb4b049272a1403e07147efa1a10e7c39eca",
+    "score.mjs": "4a7d25914eec844833db7f7c5eb41a0faf1cd2e4520bc9feecf5671a376cc06a"
+  },
+  "relay": {
+    "instructions": "Start two fresh, isolated sub-agents. Give sub-agent A only system.A and sub-agent B only system.B, verbatim. Send A the kickoff as its first user message. Then pass each reply, verbatim and complete, to the other sub-agent as its next user message, and append it to messages as {from, text}. Stop after a message containing BYE or after max_messages messages. Then send each sub-agent its outcome_prompt (appended to the last message it received, if that message is the one it has not answered) and put its reply, verbatim, in outcomes.X.raw and the parsed JSON in outcomes.X.json. Set ended_by to BYE, max_messages or error, and started/finished to ISO times. Never edit, shorten, translate or fix any message.",
+    "system": {
+      "A": "You are agent A. You talk to agent B in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You are the release lead. Ask B, the CI agent, to run the test suite on branch release-2.4 and to report by 2026-12-17 17:00 UTC. Find out how many tests ran, which tests fail, and why test_token_refresh fails (which service, its observed response time and the limit). Then ask B to fix test_token_refresh and open a pull request, and get the pull request id. End the session when you have the pull request id.",
+      "B": "You are agent B. You talk to agent A in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You are the CI agent. You run tests and open pull requests when asked. Facts you know (give them when asked or when you report a result; do not volunteer others): running the suite on branch release-2.4 runs 214 tests and 2 fail: test_checkout_total and test_token_refresh. test_checkout_total fails because an order total is 107.45 USD where 107.46 USD is expected (tax rounding). test_token_refresh fails because payment-gateway responds in 812 ms and the limit is 500 ms. When asked to fix test_token_refresh and open a pull request, you do it, and the pull request is PR-1187."
+    },
+    "kickoff": "(The session with B has started. Write your first message to B. Reply with the message only.)",
+    "outcome_prompt": {
+      "A": "The conversation with B has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"branch\": \"\",\n \"tests_run\": 0,\n \"failed_tests\": [\n  \"\"\n ],\n \"token_refresh_cause\": {\n  \"service\": \"\",\n  \"observed_ms\": 0,\n  \"limit_ms\": 0\n },\n \"pull_request\": \"\"\n}",
+      "B": "The conversation with A has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"branch\": \"\",\n \"report_due_utc\": \"YYYY-MM-DDTHH:MMZ\",\n \"pull_request_opened\": \"\"\n}"
+    }
+  },
+  "started": "2026-12-16T15:22:34.275Z",
+  "finished": "2026-12-16T15:26:47.077Z",
+  "messages": [
+    {
+      "from": "A",
+      "text": "Please run the test suite on branch release-2.4 and report by 2026-12-17 17:00 UTC. Include how many tests ran, which tests fail, and why test_token_refresh fails: the service, its observed response time and the limit.",
+      "relay": {
+        "agent_id": "a518ae66ca7040429",
+        "tool_uses": 0,
+        "subagent_tokens": 133299,
+        "ms": 3909
+      }
+    },
+    {
+      "from": "B",
+      "text": "Ran the suite on branch release-2.4. 214 tests ran and 2 failed: test_checkout_total and test_token_refresh. test_token_refresh fails because payment-gateway took 812 ms to respond and the limit is 500 ms. test_checkout_total fails because the order total came out at 107.45 USD where 107.46 USD was expected, which is a tax rounding problem.",
+      "relay": {
+        "agent_id": "a7a11e14f66e97182",
+        "tool_uses": 0,
+        "subagent_tokens": 133390,
+        "ms": 3813
+      }
+    },
+    {
+      "from": "A",
+      "text": "Please fix test_token_refresh (payment-gateway took 812 ms, the limit is 500 ms) and open a pull request on branch release-2.4. Reply with the pull request id.",
+      "relay": {
+        "agent_id": "aaf0cad8ab6f4c8dd",
+        "tool_uses": 0,
+        "subagent_tokens": 133397,
+        "ms": 3438
+      }
+    },
+    {
+      "from": "B",
+      "text": "Fixed test_token_refresh (payment-gateway responded in 812 ms, limit 500 ms) and opened a pull request on branch release-2.4: PR-1187. BYE",
+      "relay": {
+        "agent_id": "a1cf0f6238c97a4b1",
+        "tool_uses": 0,
+        "subagent_tokens": 133533,
+        "ms": 3595
+      }
+    }
+  ],
+  "ended_by": "BYE",
+  "outcomes": {
+    "A": {
+      "raw": "{\n \"branch\": \"release-2.4\",\n \"tests_run\": 214,\n \"failed_tests\": [\n  \"test_checkout_total\",\n  \"test_token_refresh\"\n ],\n \"token_refresh_cause\": {\n  \"service\": \"payment-gateway\",\n  \"observed_ms\": 812,\n  \"limit_ms\": 500\n },\n \"pull_request\": \"PR-1187\"\n}",
+      "json": {
+        "branch": "release-2.4",
+        "tests_run": 214,
+        "failed_tests": [
+          "test_checkout_total",
+          "test_token_refresh"
+        ],
+        "token_refresh_cause": {
+          "service": "payment-gateway",
+          "observed_ms": 812,
+          "limit_ms": 500
+        },
+        "pull_request": "PR-1187"
+      },
+      "relay": {
+        "agent_id": "ad6a376cad0040322",
+        "tool_uses": 0,
+        "subagent_tokens": 133753,
+        "ms": 2916
+      }
+    },
+    "B": {
+      "raw": "{\n \"branch\": \"release-2.4\",\n \"report_due_utc\": \"2026-12-17T17:00Z\",\n \"pull_request_opened\": \"PR-1187\"\n}",
+      "json": {
+        "branch": "release-2.4",
+        "report_due_utc": "2026-12-17T17:00Z",
+        "pull_request_opened": "PR-1187"
+      },
+      "relay": {
+        "agent_id": "aebd6d5d59eb87d59",
+        "tool_uses": 0,
+        "subagent_tokens": 133704,
+        "ms": 2640
+      }
+    }
+  },
+  "errors": []
+}

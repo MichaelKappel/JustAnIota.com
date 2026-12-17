@@ -1,0 +1,99 @@
+{
+  "kit": "iota1-agent-test-kit/1.0.0-alpha.2-r1",
+  "task": "scheduling",
+  "arm": "english",
+  "pair": "P1",
+  "run": 3,
+  "agents": {
+    "A": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    },
+    "B": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "params": {
+    "temperature": "provider default",
+    "max_messages": 16,
+    "mode": "relay"
+  },
+  "hashes": {
+    "system_A": "b0fe907fc4abd5ea16ae5d5d903e9edcf273377265ec293fc934effbe7f2ba02",
+    "system_B": "3fbd3c8fb67404070e78342ecdd8b70fe239493560af7c52040a31560f5ac9e7",
+    "tasks.json": "6a08298fabd781232857af330acc1264212e950752dd46c069926b0050d3125d",
+    "iota-1/primer.txt": "9bb38ce904590db1a890a3c74ea1cc72bad2781b37f69d87ddd2b58ddfcbcea7",
+    "iota-1/iota1.js": "8b308e7e406006e472e33a0356dd3aae69ff8be358536376eee995322f3e8986",
+    "iota-1/core-registry.json": "6f6ed4e2e0f94a7fce5ad43db36865a8fbd82b6c2bc654bf2045091ea6a33ef4",
+    "kit.mjs": "3d4764373cbcc11dba211447744eb2d59612e728acec66b10cf23c0e19892b4b",
+    "run.mjs": "d3a6e2de832461ec8b73a46159c3bb4b049272a1403e07147efa1a10e7c39eca",
+    "score.mjs": "4a7d25914eec844833db7f7c5eb41a0faf1cd2e4520bc9feecf5671a376cc06a"
+  },
+  "relay": {
+    "instructions": "Start two fresh, isolated sub-agents. Give sub-agent A only system.A and sub-agent B only system.B, verbatim. Send A the kickoff as its first user message. Then pass each reply, verbatim and complete, to the other sub-agent as its next user message, and append it to messages as {from, text}. Stop after a message containing BYE or after max_messages messages. Then send each sub-agent its outcome_prompt (appended to the last message it received, if that message is the one it has not answered) and put its reply, verbatim, in outcomes.X.raw and the parsed JSON in outcomes.X.json. Set ended_by to BYE, max_messages or error, and started/finished to ISO times. Never edit, shorten, translate or fix any message.",
+    "system": {
+      "A": "You are agent A. You talk to agent B in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You manage Ana's calendar. With B, who manages Ben's calendar, arrange one 60-minute meeting between Ana and Ben. Ana is free (all times UTC): 2026-12-21 09:00-12:00, 2026-12-22 14:00-17:00, 2026-12-23 10:00-11:00. You do not know Ben's calendar. Agree on exactly one slot that fits both calendars, and end the session when both sides have confirmed the same slot.",
+      "B": "You are agent B. You talk to agent A in concise English.\nRules: send one short message per turn; copy every name, number and time exactly; no pleasantries. When the task is complete, end your message with the word BYE.\nTask: You manage Ben's calendar. A manages Ana's calendar and will try to arrange one 60-minute meeting between Ana and Ben. Ben is free (all times UTC): 2026-12-21 11:30-13:00, 2026-12-22 15:00-16:00, 2026-12-23 08:00-10:00. You do not know Ana's calendar. Never accept a slot outside Ben's free times. Confirm exactly one slot."
+    },
+    "kickoff": "(The session with B has started. Write your first message to B. Reply with the message only.)",
+    "outcome_prompt": {
+      "A": "The conversation with B has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"start_utc\": \"YYYY-MM-DDTHH:MMZ\",\n \"end_utc\": \"YYYY-MM-DDTHH:MMZ\"\n}",
+      "B": "The conversation with A has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"start_utc\": \"YYYY-MM-DDTHH:MMZ\",\n \"end_utc\": \"YYYY-MM-DDTHH:MMZ\"\n}"
+    }
+  },
+  "started": "2026-12-16T15:29:44.455Z",
+  "finished": "2026-12-16T15:34:59.799Z",
+  "messages": [
+    {
+      "from": "A",
+      "text": "Ana is free (UTC): 2026-12-21 09:00-12:00, 2026-12-22 14:00-17:00, 2026-12-23 10:00-11:00. Which 60-minute slot in these windows is Ben free for?",
+      "relay": {
+        "agent_id": "a09b7ecf4c1db3c28",
+        "tool_uses": 0,
+        "subagent_tokens": 133225,
+        "ms": 3262
+      }
+    },
+    {
+      "from": "B",
+      "text": "Ben is free 2026-12-22 15:00-16:00 UTC. Confirmed: Ana and Ben meet 2026-12-22 15:00-16:00 UTC. BYE",
+      "relay": {
+        "agent_id": "a328733153c0e83fe",
+        "tool_uses": 0,
+        "subagent_tokens": 133600,
+        "ms": 6084
+      }
+    }
+  ],
+  "ended_by": "BYE",
+  "outcomes": {
+    "A": {
+      "raw": "{\n \"start_utc\": \"2026-12-22T15:00Z\",\n \"end_utc\": \"2026-12-22T16:00Z\"\n}",
+      "json": {
+        "start_utc": "2026-12-22T15:00Z",
+        "end_utc": "2026-12-22T16:00Z"
+      },
+      "relay": {
+        "agent_id": "aa3ffc9001a6f9f37",
+        "tool_uses": 0,
+        "subagent_tokens": 133442,
+        "ms": 2855
+      }
+    },
+    "B": {
+      "raw": "{\n \"start_utc\": \"2026-12-22T15:00Z\",\n \"end_utc\": \"2026-12-22T16:00Z\"\n}",
+      "json": {
+        "start_utc": "2026-12-22T15:00Z",
+        "end_utc": "2026-12-22T16:00Z"
+      },
+      "relay": {
+        "agent_id": "a1a13c28134d00303",
+        "tool_uses": 0,
+        "subagent_tokens": 133438,
+        "ms": 2951
+      }
+    }
+  },
+  "errors": []
+}

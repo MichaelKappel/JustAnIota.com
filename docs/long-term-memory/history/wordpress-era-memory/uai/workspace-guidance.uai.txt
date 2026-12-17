@@ -1,0 +1,47 @@
+---
+uai: "1.0"
+type: workspace-guidance
+project: "JustAnIota.com"
+created: "2026-05-26"
+updated: "2026-05-26"
+status: active
+workspace: "E:/Source/WP"
+long_memory_destination: "https://AIWikis.org/justaniota/"
+---
+
+# Workspace Guidance
+
+This site is part of the `E:/Source/WP` multisite WordPress workspace. Read `E:/Source/WP/workspace.uai` when target routing is ambiguous, then this site's `AGENTS.md`, `.uai/readme.human`, and focused typed `.uai/*.uai` records.
+
+## Canonical Memory Rule
+
+- The durable local AI memory root is `.uai/`.
+- Do not create a separate memory directory, wiki folder, or scattered Markdown notes for default project memory.
+- The full Project Handoff suite should include `.uai/context.uai`, `.uai/stack.uai`, `.uai/architecture.uai`, `.uai/constraints.uai`, `.uai/progress.uai`, `.uai/operations.uai`, `.uai/test-plan.uai`, `.uai/style.uai`, `.uai/decisions.uai`, `.uai/memory.uai`, `.uai/short-term-memory.uai`, and `.uai/long-term-memory.uai`.
+- `.uai/file-handoff.uai` is used when Agent File Handoff is enabled.
+
+## Legacy Memory Cleanup Rule
+
+If an old memory folder, wiki-memory folder, or stray Markdown handoff note already exists, do not leave it as confusing code debt. Review it, move current working facts into `.uai/short-term-memory.uai` or the right typed `.uai/*.uai` record, preserve durable reviewed facts in the long-term wiki/AIWikis namespace at `https://AIWikis.org/justaniota/` or in `.uai/archives/` evidence, record what moved, then remove or clearly retire the mistaken path.
+
+LLM Wiki and AIWikis records are optional long-memory/cold-memory destinations after source-site review. They do not replace this local `.uai/` suite, and they are not proof of current production deployment.
+
+## Talisman Ecosystem Routing
+
+- UAIX.org owns the official uaix-talisman-client and uaix-talisman-ecosystem-manager specifications, guidance, public documentation, package documentation, validators, package behavior, standards-alignment work, and official WordPress, PHP, .NET, and Python plugin/package lines, including plugin/package development and plugin/package distribution.
+- Teleodynamic.com is the Talisman and philosophical fulcrum for this ecosystem; client sites should point active Talisman receiver/fulcrum configuration at Teleodynamic.com unless a human explicitly names a bounded exception.
+- UAIX.org may install Talisman tooling for development and dogfood, but that does not make UAIX.org the ecosystem Talisman.
+- Dogfood findings flow back into UAIX-owned tooling/docs/tests and into Teleodynamic.com when philosophy, claim boundaries, life-centered posture, trust posture, or Talisman assumptions need repair.
+- Client sync, talkback, receipts, packets, and telemetry are proposal/request/evidence surfaces only and do not mutate protected anchors or certify alignment without human-reviewed evidence.
+
+## UAIX And LLM Wiki Wizard Alignment
+
+- Read .uai/wiki-wizard-alignment.uai when setting up, repairing, or updating this .uai package or its long-memory wiki route.
+- UAIX.org AI Memory Package Wizard defines the local package/setup/File Handoff behavior; LLMWikis.org Setup Wizard defines wiki topology and ingest/review behavior.
+- Reviewed long memory for this project routes to https://AIWikis.org/justaniota/.
+
+## Workspace Version Authority
+
+- Read `E:\Source\WP\workspace.uai` for the selected production package version before package builds, upload instructions, artifact naming, or deployment summaries.
+- The current deployment/package version belongs only in that root workspace coordinator. Site, project, plugin, theme, and generated `.uai` records point to root `workspace.uai` instead of carrying direct current/deployment/package-version numbers.
+- `E:\Source\WP` and `E:\Source\WP-FFTAC` are separate version domains. Each workspace can tick forward independently, and unchanged sibling publish roots may skip version numbers until their next package pass.

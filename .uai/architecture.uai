@@ -1,0 +1,44 @@
+---
+uai: "1.0"
+type: architecture
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Architecture
+
+Derived from the source in this folder on 2026-12-16.
+
+## Request flow
+
+- `index.php` defines `JAI_ROOT`, requires `app/bootstrap.php` and calls `handle_request()`.
+- `app/bootstrap.php` loads, in order: `version`, `helpers`, `records`, `components`, `content`, `render`, `search`, `seo`, `machine`, `router`; it also defines `render_view()` and `body_classes()`.
+- `app/router.php` (`handle_request()`): sets `$GLOBALS['jai_request_path']`; blocks internal paths with a 404 before anything else (`is_internal_path()`: `.uai`, `docs/`, `tests/`, `build/`, `AGENTS.md`, `README.md`, `app|content|templates`, `config.php`, `router.php`); redirects the short domain to https://justaniota.com; adds trailing slashes; strips `/en-us/` or `/zh-cn/`; serves `/robots.txt`, `/sitemap.xml`, `/site.webmanifest`; `?s=` redirects to `/search/{term}/`; `/news/` and `/news/page/N/`; posts at `/YYYY/MM/DD/slug/`; pages by path; then `content/redirects.php`; then a guess redirect to the page with the same unique slug; else 404.
+- `router.php` is only for `php -S`: it serves real files under `/assets/` and `/iota-1/` and sends everything else to `index.php`.
+- `.htaccess` denies internal paths before the static-file shortcut, serves real files, and sends the rest to `index.php`. `.uai/.htaccess`, `docs/.htaccess`, `tests/.htaccess` and `build/.htaccess` add nested `Require all denied`.
+
+## Content and rendering
+
+- `content/pages.php`: 51 page records (id, title, excerpt, plain, technical, deep, sections, components), generated from the WordPress theme data.
+- `content/page-panels.php`: per-page guidance, support panels and operating tables. `content/navigation.php`: menus. `content/search.php`: search lanes. `content/news.php`, `content/posts.php`, `content/press.php`, `content/redirects.php`.
+- `app/records.php`: page hierarchy, record codes, proof-path pages, posts. `app/content.php`: three-layer page body, `[justaniota_component id="..."]` markers, keyless-JSON companion, heading anchors, code panels. `app/render.php`: menus, breadcrumbs, section navigation, dossier, support panel, proof path, outline bar, sidebar. `app/seo.php`: titles, descriptions, canonical `/en-us/` links, Open Graph, JSON-LD. `app/machine.php`: robots, sitemap, web manifest. `app/search.php`: WordPress-style term parsing and weighted ranking.
+- `templates/`: header, footer (shows `JAI_VERSION`), home, page, press, news, single, search, 404, sidebar, searchform.
+
+## IOTA-1 files and tools
+
+- `iota-1/` is served as static files (Apache directly; `router.php` with explicit types; CORS open): `primer.txt`, `core-registry.json`, `envelope.schema.json`, `vectors.json`, `iota1.js`, `benchmark.json`, `benchmark-corpus.json`, `benchmark.mjs`, `index.json`. `/iota-1/` itself redirects to `/specification/iota-1/` (`content/redirects.php`).
+- `iota-1/iota1.js` is the reference implementation (UMD: `window.IOTA1` or `require`, plus a Node command line): parse, normalize L1, canonical line, RFC 8785 JSON, pure-JS SHA-256 digest, validate with issue codes, sessions, en-US and zh-CN gloss, glyph view, approximate English converter (`fromText`), `findConcepts`, vector runner.
+- `app/components.php` renders five consoles: JustAnIota Converter (`semantic-unit-converter`), Concept Bridge, HTML Keyless Extractor, Validator / Encoder, Registry Explorer. `tools_on_page()` records that a console was rendered; the footer then loads `iota-1/iota1.js` and `assets/js/justaniota-tools.js`, which fetches `core-registry.json` and runs every tool in the browser.
+- `app/content.php` sections support `table`, `links` and `code_lang` (language-tagged code skips the keyless-JSON companion).
+- `build/iota-1/` holds the Python generators (registry, schema, primer, vectors, spec page records); `--candidate` modes write the unpublished draft m1 to `build/iota-1/candidate/`, and `build/iota-1/m1/` holds its word list, generated vocabulary data and the TABOO-03 check.
+- `build/agent-test-kit/` (kit r2, handoff test), `build/agent-test-kit-r3/` (reasoning transfer, shipped, with frozen copies) and `build/agent-test-kit-r4/` (reasoning transfer for m1, draft) are the agent-test kits; each has a `README.md` with its packaging steps.
+
+## Not present (WordPress-era features outside the theme)
+
+`llms.txt`, `openapi.justaniota.json`, `.well-known/*.json` and the universal-semantic-representations pages lived outside the uploaded theme and were not ported. The plugin's registry, schemas, fixtures and conversion are replaced by `iota-1/`. See `docs/long-term-memory/plain-php-port.md`.
+
+## Memory and tests
+
+- `.uai/` hot memory, `docs/long-term-memory/` durable memory, `AGENTS.md` front door: all denied over HTTP.
+- `tests/run.php`: the release check suite.

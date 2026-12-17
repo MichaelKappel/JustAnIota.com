@@ -1,0 +1,25 @@
+---
+uai: "1.0"
+type: style
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Style
+
+- Follow the existing plain PHP, JavaScript and CSS style (see `.uai/coding-standards.uai`).
+- Keep memory files factual, concise and evidence-oriented.
+- Do not add marketing claims without public evidence and owner approval.
+- Do not install or trust a theme or code zip automatically; inspect source, provenance, licensing and contents first.
+
+## Visual direction
+
+- Use the official PNG-derived shield and wordmark family in `assets/brand/` (from `Just_An_Iota_Offical_Logo.png`) for branding, favicon, header, press and compact UI uses.
+- Logo images render on transparent backgrounds. No rectangular backplates behind logos.
+- The header shield must not inherit `.site-branding__mark` pseudo-frames, inset borders, colored boxes or cream, yellow or white backplates. Use the transparent PNG directly (the 256 px derivative in the header slot) and scale it to fill the slot. Keep social-card backgrounds separate from raw logo rendering.
+- The top utility strip reads like public "about us" positioning, not internal governance: `We build compact AI messaging tools.` No canonical-host bookkeeping, protocol-authority boundaries or UAIX.org ownership language there.
+- Near the logo keep the muted middle tagline `Compact AI messaging tools` (muted blue-gray title color, do not recolor) and the smaller line `Language-neutral AI messaging: registries, schemas, validation.` The small label `JustAnIota UAI tooling` and the smaller supporting line share the gold/brown accent color. The supporting line stays on one desktop line.
+- The main header bar was made shorter in 1.1.1 (129 to 74 px at 1917 px wide) without hiding anything; keep that compact height.
+- The single-character domain can be explained in text but never replaces the official logo as the live brand.
+- Blue authority-site look with the shield and circuit motif and clean public-standards presentation.

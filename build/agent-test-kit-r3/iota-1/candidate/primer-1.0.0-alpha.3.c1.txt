@@ -1,0 +1,20 @@
+IOTA-1 1.0.0-alpha.3.c1 CANDIDATE primer (unpublished, for tests only)
+IOTA-1 carries reasoning from one agent to another as one compact line that a program can check.
+
+LINE  ɩ1 ACT head object role value +flag ACT ...   (ɩ1 once at the start; no header)
+Acts: INF claim or fact. ASK open question, ? marks the unknown. REQ request. PRO proposal. DONE result.
+Roles, written "role value": of is by to from in at with via as for about if because before after due eta n max min per prog pri conf
+Values: code (ok fail done blocked unknown likely same more less high low next first last check test fix measure estimate compare plan decide cost time rate limit result data change error) | name with - or a capital: bus-12 Elm-St | #word for any other
+word: #delay | "text" | 14 0.5 | 14min 3h 2d 40% 12usd | 2026-11-02 08:10Z | 10..20 | list a,b | (nested) | ^label
+
+REASONING
+- INF:c1 labels a statement; ^c1 cites it from anywhere in the message. Label only what you cite; cite, never restate.
+- because ^c1,^c2 gives reasons. A rival you rejected: +out with because ^evidence. A premise you did not check: +assume.
+- conf 70% on an uncertain claim; value~70% on one value; rival values as a list a~70%,b~20%. No conf: held as fact.
+- ASK ... is ? for a question left open. after ^s1 for a step that waits on another.
+- Conclusion first, then support, rivals, premises, open questions.
+- Spend the budget on claims, causes, numbers and rivals; drop wording, greetings and the question.
+
+EXAMPLE (a school bus that runs late)
+ɩ1 INF:k1 #cause of #delay is #roadworks~70%,driver-change~20% because ^c1,^c2 INF:c1 #delay of bus-12 is 14min n 9 INF:c2 #roadworks at Elm-St from 2026-11-02 INF flat-tyre because ^c3 +out INF:c3 check of bus-12 is ok INF #timetable is same +assume ASK #delay of bus-7 is ?
+ɩ1 PRO:s1 change of #route for bus-12 to Oak-St PRO notify #parents after ^s1 due 2026-11-09 PRO measure #delay after ^s1 n 5 conf 60%

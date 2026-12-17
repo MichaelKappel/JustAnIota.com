@@ -1,0 +1,38 @@
+---
+uai: "1.0"
+type: memory
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Project Memory
+
+Compact routing summary. Current facts live in their owning records.
+
+## Purpose (from `.uai/totem.uai`)
+
+- The site shows the benefits of compact non-human communication (owner directive 2026-12-15).
+- IOTA-1's measure is how much of a sender's whole reasoning (claims, causes, confidence, rival explanations, assumptions, open questions) a receiver recovers per token, against English that carries the same items; neuralese is the reference point (owner directive 2026-12-16). Final-fact handoffs are a secondary test.
+- The wire form is a machine code, not a human language, and not readable by a person without a machine; models must read and write it, and programs check it (owner directive 2026-12-16, Totem "IOTA-1 Wire Form", Taboo TABOO-03). The specification, registry and decoder stay published (`.uai/decisions.uai`).
+
+## Where things live
+
+- Current state and open items: `.uai/short-term-memory.uai`
+- Recent work, focus, blockers, backlog: `.uai/progress.uai`
+- Next bounded task: `.uai/next-recursive-prompt.uai`
+- Build, deploy, verify, and what is live: `.uai/operations.uai`
+- Setup selections: `.uai/system-profile.uai`
+- Durable knowledge: `docs/long-term-memory/` through `.uai/long-term-memory.uai`
+- Evidence only: `docs/long-term-memory/history/`, `docs/long-term-memory/reports/`
+
+## Version authority
+
+- The site version is `JAI_VERSION` in `app/version.php`. It is shown in the footer and names the release zip (owner directive 2026-12-15).
+- The LIVE version is whatever the footer at https://justaniota.com/en-us/ shows, read with `php tests/run.php --live=https://justaniota.com`. It can lag the local version. The ledger in `.uai/operations.uai` records both.
+- When the project sits in the E:/Source/WP workspace, `E:/Source/WP/workspace.uai` coordinates workspace package numbers. That is a separate number from the site version.
+
+## Context boundary
+
+- Do not infer deployment, upload, cache refresh, route health or publication from local files or zips. Only a passing live check proves that a version is live.
+- Treat test reports, manifests and history as evidence, not as current authority.

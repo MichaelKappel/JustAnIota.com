@@ -1,0 +1,17 @@
+---
+uai: "1.0"
+type: stack
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Stack
+
+- Runtime: PHP 7.4 or newer (tested on PHP 8.3; no PHP 8-only syntax). Extensions: standard build with `mbstring`; `intl` optional.
+- Web server: Apache 2.4 with mod_rewrite and `AllowOverride` (`.htaccess` included), or nginx + PHP-FPM with the rules in `README.md`. Local preview: `php -S 127.0.0.1:8090 router.php`.
+- Storage: none. No database, no Composer, no build step. Content is PHP arrays under `content/`.
+- Front end: the original theme CSS (`assets/css/base.css`, `assets/css/style.css`) and vanilla JavaScript (`assets/js/navigation.js`, `assets/js/justaniota-tools.js`). No frameworks or bundler.
+- Analytics: Google Analytics 4 tag `G-5JS3QSETCK` (set in `config.php`), loaded client-side.
+- Tests: `php tests/run.php` (PHP CLI only; starts the built-in server on a free local port).
+- Agent workspace tools used during the 2026-12 port (not part of the repository): a WordPress + SQLite reference install used as an output oracle, Playwright for browser checks of the tools, and `js-tiktoken` (cl100k_base, o200k_base) for token counts.

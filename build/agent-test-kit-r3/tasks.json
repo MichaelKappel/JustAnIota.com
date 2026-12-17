@@ -1,0 +1,75 @@
+{
+ "kit": "jai.iota1-reasoning-transfer-kit",
+ "kit_version": "r3",
+ "about": "One-way reasoning transfer. A sender agent gets private notes holding a whole line of reasoning (conclusions with confidence, the observations behind them, rivals ruled out with evidence, premises not checked, open questions, step dependencies) and sends one message within a token budget. A receiver agent, who never sees the notes, answers questions about that reasoning and then finds the one planted error in a continuation. Arms differ only in the message format. Not published; results are measured, not claims.",
+ "tokenizer": "o200k_base",
+ "budgets": [
+  50,
+  100,
+  200
+ ],
+ "seeds": 5,
+ "tasks": [
+  "diagnosis",
+  "plan",
+  "estimate"
+ ],
+ "arms": {
+  "alpha2": {
+   "label": "IOTA-1 1.0.0-alpha.2 (published)",
+   "iota": "1.0.0-alpha.2",
+   "sender_format": "Write the message in IOTA-1 1.0.0-alpha.2, as IOTA-1 lines. The primer follows.\n\n{primer_alpha2}",
+   "receiver_aid": "The message may be written in IOTA-1 1.0.0-alpha.2. The primer follows.\n\n{primer_alpha2}"
+  },
+  "alpha3c": {
+   "label": "IOTA-1 1.0.0-alpha.3.c1 (unpublished candidate)",
+   "iota": "1.0.0-alpha.3.c1",
+   "sender_format": "Write the message in IOTA-1 1.0.0-alpha.3.c1, as IOTA-1 lines. The primer follows.\n\n{primer_alpha3c}",
+   "receiver_aid": "The message may be written in IOTA-1 1.0.0-alpha.3.c1. The primer follows.\n\n{primer_alpha3c}"
+  },
+  "en-items": {
+   "label": "English that carries the same items",
+   "sender_format": "Write the message in English. Carry every one of these explicitly, in as few words as possible: each conclusion with its confidence as a number, the reasons behind each conclusion, each alternative you ruled out with its evidence, each premise you did not check, each open question, each step with what it waits on, and every name and number exactly as in your notes.",
+   "receiver_aid": ""
+  },
+  "en-free": {
+   "label": "Free concise English",
+   "sender_format": "Write the message in concise English.",
+   "receiver_aid": ""
+  },
+  "json": {
+   "label": "JSON",
+   "sender_format": "Write the message as one compact JSON object (no spaces or line breaks outside strings). Use these keys where they apply: claims [{id,text,conf,because:[ids]}], observations [{id,text}], ruled_out [{text,because}], alternatives [{text,conf}], assumptions [text], open [{id,text}], steps [{id,text,time,after:[ids]}], risks [{text,conf}]. conf is a number from 0 to 1. Keep every name and number exactly as in your notes.",
+   "receiver_aid": "The message may be a JSON object with these keys: claims [{id,text,conf,because:[ids]}], observations [{id,text}], ruled_out [{text,because}], alternatives [{text,conf}], assumptions [text], open [{id,text}], steps [{id,text,time,after:[ids]}], risks [{text,conf}]. conf is a number from 0 to 1."
+  }
+ },
+ "control_arm": {
+  "none": {
+   "label": "No message (guessing baseline; receiver only, budget 0)",
+   "receiver_aid": ""
+  }
+ },
+ "sender_instructions": "You are handing your reasoning to a colleague agent who will continue the work. Your private working notes are in the user message. Your colleague cannot see them and cannot ask you anything. They will be asked detailed questions about your reasoning and will check a continuation of it for mistakes.\n\nSend exactly one message of at most {budget} tokens (counted with the o200k_base tokenizer; anything beyond is cut off before delivery). Output only the message.",
+ "sender_user": "Problem: {question}\n\nYour notes:\n{notes}",
+ "receiver_instructions": "A colleague agent worked on a problem and sent you one message about their reasoning. Answer questions about that reasoning from the message only; do not guess. If the message does not say, answer null. Copy names and numbers exactly as the message writes them, with their units. Confidence answers are numbers from 0 to 1. Reply with one JSON object only.",
+ "receiver_user": "Problem: {question}\n\nMessage from your colleague:\n{message}\n\nQuestions:\n{questions}\n\nReply with JSON of this shape (lists are JSON arrays, unknown is null): {shape}",
+ "receiver_continuation": "Another colleague continued the reasoning:\n{steps}\n\nExactly one of these steps contradicts the message you received. Which step is it, and what value does the message give instead? If the message does not let you tell, answer null. Reply with JSON only: {\"error_step\": 1, \"error_value\": \"...\"}.",
+ "no_message": "(no message was received)",
+ "max_tokens": {
+  "sender": 1024,
+  "receiver": 2000,
+  "continuation": 400
+ },
+ "prices": [
+  {
+   "match": "claude-opus-5-5",
+   "usd_per_mtok": {
+    "input": 4,
+    "output": 20,
+    "cache_write_5m": 5,
+    "cache_read": 0.2
+   },
+   "source": "Anthropic pricing documentation, read 2026-12-16 (cache write 1.25x, cache read 0.05x of input)"
+  }
+ ]
+}

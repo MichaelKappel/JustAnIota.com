@@ -1,0 +1,37 @@
+---
+uai: "1.0"
+type: long-term-memory
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+destination: "docs/long-term-memory/"
+---
+
+# Long-Term Memory Pointer Ledger
+
+Points to durable memory; holds no content of its own. Target: docs-folder (`docs/long-term-memory/`), selected 2026-12-16.
+
+## Pointers
+
+| Topic | Path | Status |
+| --- | --- | --- |
+| Index | `docs/long-term-memory/index.md` | current |
+| IOTA-1 overhaul findings, measurements and decisions; reasoning-transfer definition, candidate c1, draft m1 and its hardening | `docs/long-term-memory/iota-1-overhaul.md` | current (alpha.2 published; m1 unpublished) |
+| Reasoning-transfer kit r3 (source, frozen copies, packaging) | `build/agent-test-kit-r3/README.md` | shipped to the owner, not run |
+| Reasoning-transfer kit r4 for draft m1 (source, packaging) | `build/agent-test-kit-r4/README.md` | draft, held |
+| Plain PHP port record | `docs/long-term-memory/plain-php-port.md` | current |
+| Research briefs R01 to R10 (issued 2026-12-16) | `docs/long-term-memory/research-requests/2026-12-16/README.md` | reports received |
+| Research reports R01 to R10 and P01 to P10, with digests and dispositions | `docs/long-term-memory/reports/README.md` | retained evidence |
+| Release, deployment and the 2026-12-16 subfolder incident | `docs/long-term-memory/release-and-deploy.md` | current |
+| Retained reports (evidence) | `docs/long-term-memory/reports/README.md` | evidence |
+| WordPress-era memory (evidence) | `docs/long-term-memory/history/README.md` | evidence, not loaded by default |
+
+## Legacy source (not migrated)
+
+- https://AIWikis.org/justaniota/ held reviewed long memory, raw intake archives and manifests for May to June 2026. Unreachable on 2026-12-16; migration BLOCKED. Not retired, not authoritative for current state. When access exists, copy the useful pages into `docs/long-term-memory/` with provenance and digests, then update this ledger.
+
+## Rules
+
+- Durable pages are Markdown. Each accepted fact links to the exact report section it comes from.
+- Update `docs/long-term-memory/index.md` and this ledger in the same change.
+- Evidence folders are read only for a stated purpose and never override `.uai/` records.

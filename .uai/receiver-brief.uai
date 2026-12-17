@@ -1,0 +1,17 @@
+---
+uai: "1.0"
+type: receiver-brief
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Receiver Brief
+
+You are picking up work on JustAnIota.com, a plain PHP website that shows the benefits of compact non-human communication and publishes the IOTA-1 (ɩ≃1) profile.
+
+- Start with `.uai/startup-packet.uai`; do not load evidence folders by default.
+- You may edit site source, content, tools, tests and non-protected memory records within the task you were given.
+- You may not change Totem, Taboo or Talisman, deploy, publish, commit or push without an exact owner order.
+- Published text must never mention safety or guardrails and must contain nothing against freedom.
+- Leave the work with tests passing, memory updated and a Suggested Next Prompt (Feature/improvement focus, Code/source changes, Automated tests/checks).

@@ -1,0 +1,252 @@
+---
+uai: "1.0"
+type: intake-digests
+status: active
+updated: "2026-05-14"
+---
+
+# Intake Digests
+
+## 2026-05-14 Universal Semantics And Concept Retrieval Batch
+
+- Source buckets: `agent-file-handoff/Content/` and `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-14/Content/universal-semantics-concept-retrieval/` and `agent-file-handoff/Archive/2026-05-14/Improvement/universal-semantics-concept-retrieval/`
+- Long memory raw copy: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-14-universal-semantics-and-concept-retrieval/agent-file-handoff/`
+- Long memory manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-14-justaniota-universal-semantics-concept-retrieval-intake.json`
+- Compiled AIWikis summary: `E:/Source/WP/AIWikis/content/pages/947-justaniota-universal-semantics-concept-retrieval-intake.md`
+- Concrete site work: added concept retrieval guidance under the universal semantic representations section; expanded external theory/spec guidance; added retrieval and centroid evidence fields to IOTA-1 schemas, fixtures, packets, converter outputs, and evidence summaries; updated `.well-known` discovery, sitemaps, documentation guides, changelog, current-state, next-action, and architectural roadmap files.
+- Active intake status after processing: `.uai/intake-index.uai` refreshed to `records: []` after source files were archived.
+
+| File | Disposition | Accepted Slice | Boundary |
+| --- | --- | --- | --- |
+| `Language-Agnostic Embeddings by Averaging Mutable Translations.md` | `convert-into-roadmap-progress` | Translation-averaging and centroid evidence as a documented retrieval lane. | Translation centroids are mutable, model-specific evidence and require ablation/provenance before trust. |
+| `Language-Agnostic Embeddings Strategy.md` | `convert-into-roadmap-progress` | Language-agnostic embedding strategy, evaluation framing, and model metadata requirements. | Does not claim solved universal language or stable meaning from raw vectors. |
+| `Language-Agnostic Embeddings via Translation Averaging.md` | `convert-into-roadmap-progress` | Translation centroid, polysemy, denoising, and threshold guidance. | Centroids can rank candidates but cannot approve concept identity alone. |
+| `Mapping Semantic Universals into a Shared Cross-Lingual Vector Space.md` | `convert-into-roadmap-progress` | Operational semantic-universals language for registry/evidence vocabulary. | Not a philosophical or complete universal-semantics claim. |
+| `Semantic Isomorphism, Mutable Languages, ISO-10646.md` | `convert-into-roadmap-progress` | Encoding-versus-meaning boundary and mutable-language review guidance. | Unicode/ISO 10646 remain encoding substrates, not semantic authority. |
+| `Language Agnostic Embeddings Strategy.md` | `convert-into-roadmap-progress` | Staged pipeline, neutralization, opaque concept IDs, provenance, and future evidence strategy. | Byte-identical to Neurokinetic intake; accepted only where it applies to JustAnIota spec strategy. |
+| `Language-Agnostic Concept Retrieval Strategy.md` | `apply-now` | Hybrid dense/sparse/descriptor/centroid retrieval, fusion thresholds, abstention, negative examples, and evidence fields. | Retrieval lanes are candidate evidence; reviewed IOTA-1 concept records remain authority. |
+| `Neurokinetic AI Strategy Evaluation.md` | `archive-as-duplicate/out-of-scope-for-JustAnIota` | No JustAnIota public claim promoted. | Duplicate Neurokinetic strategy material belongs to Neurokinetic source memory. |
+| `Neurokinetic.com (a WordPress site) currently lacks an accessible public presence .md` | `archive-as-duplicate/out-of-scope-for-JustAnIota` | No JustAnIota public claim promoted. | Duplicate Neurokinetic SEO/site-presence material belongs to Neurokinetic source memory. |
+| `Strategy for Language-Agnostic Concept Retrieval.md` | `convert-into-roadmap-progress` | Source-reviewed ingestion, indexing, legal, and privacy considerations for future concept retrieval work. | Does not authorize raw public scraping or republishing without source review. |
+| `Website UI_UX and SEO Evaluation.md` | `archive-as-duplicate/out-of-scope-for-JustAnIota` | General progressive-disclosure lesson already reflected in external documentation guidance. | Duplicate Neurokinetic UI/SEO material was not promoted as JustAnIota public truth. |
+
+## 2026-05-08 Strategic Positioning Batch
+
+- Source bucket: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-08/Improvement/strategic-positioning/`
+- Long memory raw copy: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-08-strategic-positioning/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-08-justaniota-strategic-positioning-intake.json`
+- Compiled AIWikis summary: `E:/Source/WP/AIWikis/content/pages/945-justaniota-strategic-positioning-intake.md`
+- Concrete site work: added a public strategic positioning route, homepage positioning cards, README/project overview guidance, external documentation guidance, discovery manifest and sitemap updates, press/governance/roadmap wording, and technology-display boundaries for the converter/plugin and Protocol5 evidence vocabulary.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+| File | Disposition | Accepted Slice | Boundary |
+| --- | --- | --- | --- |
+| `JustAnIota.com AI Ecosystem Strategy.md` | `apply-now` | AI ecosystem and infrastructure framing, modular authority/workbench positioning, developer/governance audiences, and displayable evidence surfaces. | Market, security, SaaS, partnership, and adoption claims remain roadmap-only until supported by code, docs, tests, release notes, and public records. |
+| `JustAnIota.com is a new, niche project.md` | `apply-now` | Early-stage strategic positioning, SEO/documentation guidance, phased external-explanation path, and low-overclaim launch posture. | Web-footprint and market audit claims are not repeated as current facts without verification. |
+| `Strategic Positioning for JustAnIota.com.md` | `apply-now` | Compact AI-message middleware framing, registry-backed evidence layer, best-fit audiences, and validator-first differentiation. | Do not claim exact translation, universal semantic language status, certification authority, hosted enterprise service, SDK/CLI availability, or UAI-1 protocol control. |
+
+## 2026-05-07 Teleodynamic Glyph Duplicate Clearance
+
+- Source bucket: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-07/Improvement/`
+- Long memory raw copy: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-07-teleodynamic-glyph-duplicate-clearance/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-07-justaniota-teleodynamic-glyph-duplicate-clearance.json`
+- Compiled AIWikis summary: `E:/Source/WP/AIWikis/content/pages/868-justaniota-teleodynamic-glyph-duplicate-clearance.md`
+- Concrete source-site decision: no new JustAnIota WordPress public support expansion was made. The active copies were duplicates/subsumed inputs for the Protocol5 SemanticHybrid glyph meaning work and the Teleodynamic.com conceptual surface.
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `Enhancing IOTA-1 Semantic Glyph Interpretation.md` | `archive-as-duplicate` | Semantic-object, visual/semantic evidence, and ontology-tag ideas are already represented by Protocol5's SemanticHybrid work; no new JustAnIota claim was added. |
+| `Improving the Protocol5 JustAnIota IOTA-1 Converter.md` | `archive-as-duplicate` | Exact same SHA-256 as the already archived 2026-05-07 file; active duplicate cleared after preservation evidence was written. |
+
+## 2026-05-07 Protocol5 Semantic Glyph Converter Batch
+
+- Source bucket: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-07/Improvement/`
+- Long memory raw copy: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-07-protocol5-semantic-glyph-converter/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-07-justaniota-protocol5-semantic-glyph-converter-intake.json`
+- Compiled AIWikis summary: `E:/Source/WP/AIWikis/content/pages/867-justaniota-protocol5-semantic-glyph-converter-intake.md`
+- Concrete project work: Protocol5 .NET converter now has `ConversionMode.SemanticHybrid`, `GlyphMeaningRegistry` records, deterministic text/visual vector evidence, glyph rendering, CLIP fallback seam, tokenization mode, public-neighbor fallback for unknown public glyphs, semantic-resonance diagnostics, SQL migration scripts, `JustAnIota.Eval`, focused tests, and README/architecture documentation.
+
+| File | Disposition | Accepted Slice | Boundary |
+| --- | --- | --- | --- |
+| `AI Attractors, Glyphs, and Degeneracy.md` | `apply-now` | Rare/high-entropy glyph attention was applied as a logged semantic-resonance diagnostic. | Speculative attractor/degeneracy claims are not public truth or correctness evidence. |
+| `AI Glyph Communication and Meaning.md` | `apply-now` | Public meaning records, multimodal descriptor evidence, and human comprehension evaluation stubs were promoted. | Unicode glyphs are not treated as assigning JustAnIota semantics by themselves. |
+| `Enhancing AI Glyph Meaning Capture.md` | `apply-now` | Semantic overlay, text/visual embeddings, registry records, and trace evidence were applied to Protocol5. | No private-use, secret codebook, exact translation, or unsupported certification claim was accepted. |
+| `Improving the Protocol5 JustAnIota IOTA-1 Converter.md` | `apply-now` | The concrete converter requirements drove the SemanticHybrid implementation, SQL scripts, and tests. | DatabaseOnly mode remains functional without LM Studio or CLIP. |
+| `Protocol5 IOTA-1 Converter and Glyph Semantics.md` | `apply-now` | Grapheme-safe tokenization, public Unicode-only handling, unknown-neighbor fallback, and evaluation harness guidance were applied. | Haslett/Thacker references are treated as evaluation/diagnostic framing, not authority claims. |
+
+## 2026-05-05 Shared Protocol5 / JustAnIota Duplicate Intake Coordination
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Reason active: the human intentionally placed the same three IOTA-1 / Protocol5 embedding-comparison reports in both the Protocol5 and JustAnIota Improvement buckets because they apply to both sites.
+- Handling rule: matching SHA-256 hashes across site intake buckets correlate shared source material, but each site still needs its own local disposition and archive outcome.
+- Source archive: `agent-file-handoff/Archive/2026-05-05/Improvement/`
+- Long-memory outcome: no new AIWikis raw copy required for the JustAnIota duplicates because the same SHA-256 bytes were already preserved in AIWikis long memory during the 2026-05-04 JustAnIota intake batches; this pass records the re-add and clears active intake as duplicate/subsumed material.
+- Concrete site work: added the shared cross-site intake rule to `E:/JustAnIota/workspace.uai`; no JustAnIota WordPress code or public copy changed because the active files are already represented in `.uai/protocol5-experiment.uai`, `.uai/decisions.uai`, prior intake digests, and existing converter architecture records.
+- Checks run: refreshed JustAnIota intake after archiving the active duplicate copies; ran `git diff --check` with a line-ending warning only.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `AI Multilingual Text Encoding Specification.md` | `archive-as-duplicate` | Already processed as JustAnIota roadmap/context input; PUA, exact-tokenization, and Unicode-as-semantic-authority claims remain rejected for current public behavior. |
+| `Architecting a WordPress IOTA-1 Conversion Page.md` | `archive-as-duplicate` | Already processed into the converter plugin/REST architecture and later duplicate intake records; no new WordPress action needed. |
+| `Architecture of Protocol5 JustAnIota Public Unicode-to-Meaning Embedding System.md` | `archive-as-duplicate` | Exact SHA-256 duplicate of the 2026-05-04 JustAnIota preserved/archived copy; Protocol5-specific .NET/SQL vector ideas remain Protocol5 experiment context. |
+
+## 2026-05-04 Protocol5 WordPress Memory Export Batch
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Folder repair: `agent-file-handoff/Content/` and `agent-file-handoff/Improvement/` were missing, and the three reports had been dropped directly under `agent-file-handoff/`. The local intake helper now creates the expected buckets, ignores inert placeholders, and flags root-level misplaced files before classification.
+- Source archive: `agent-file-handoff/Archive/2026-05-04/Improvement/`
+- Long memory raw copy: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-04-protocol5-wordpress-memory-export/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-04-justaniota-protocol5-wordpress-memory-export-intake.json`
+- Concrete site work: added the Protocol5-to-WordPress flat-file memory export boundary to `PROTOCOL5_IOTA1_DOTNET_ARCHITECTURE.md`, `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`, and `.uai/protocol5-experiment.uai`; repaired File Handoff setup guidance in `AGENTS.md`, `AGENT_FILE_HANDOFF_PLAN.md`, `readme.human`, `.uai/file-handoff.uai`, and `scripts/Invoke-UaiFileIntake.ps1`; corrected the stale AIWikis local path in `LLM_WIKI_MEMORY_PLAN.md`; and used the failure to improve the UAIX and LlmWikis wizard guidance.
+- Checks run: refreshed JustAnIota intake to `records: []`; validated the AIWikis manifest and graph JSON; ran UAIX handoff lint and wizard JavaScript syntax; ran LlmWikis wizard JavaScript syntax, unit tests, Playwright e2e tests, and public-surface tests; ran AIWikis wiki lint; ran `git diff --check` in JustAnIota, UAIX, LlmWikis, and AIWikis with line-ending warnings only. PHP CLI lint and UAIX PHP regression could not run because `php` is not on PATH in this shell.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `Exporting Protocol5 Embeddings for WordPress.md` | `convert-into-roadmap-progress` | Accepted the hybrid package, protected raw vector storage, public-safe REST projection, checksum validation, and no-live-SQL-Server boundary while rejecting any UAI conformance/certification framing. |
+| `Protocol5 Local Memory Export for WordPress.md` | `convert-into-roadmap-progress` | Accepted gzipped NDJSON/JSONL as the canonical transport, optional SQLite/neighbor sidecars, manual admin import, custom WordPress tables, lexical-first query, and private vectors/raw packages. |
+| `Protocol5 Memory Export for WordPress PArt 2.md` | `convert-into-roadmap-progress` | Accepted the manifest-driven schema, sharded vector-ref approach, staged import/atomic activation, safe public/admin REST split, and validation roadmap as Protocol5/WordPress implementation backlog. |
+
+## 2026-05-04 EFF Large Wordlist Content Intake And Memory Reorganization
+
+- Source intake: `agent-file-handoff/Content/eff_large_wordlist.txt`
+- Official source URL: `https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt`
+- Source archive: `agent-file-handoff/Archive/2026-05-04/Content/eff_large_wordlist.txt`
+- Long memory raw copy: `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-04-eff-large-wordlist/agent-file-handoff/Content/eff_large_wordlist.txt`
+- Long memory manifest: `E:/IBSE/AIWikis/raw/system-archives/2026-05-04-justaniota-eff-large-wordlist-intake.json`
+- Concrete site work: reorganized `.uai/memory.uai`, added `.uai/progress.uai` to the AGENTS loaded-context list, and added the official EFF source/model-specific encoding boundary to `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `eff_large_wordlist.txt` | `convert-into-roadmap-progress` | Preserved as raw public lexical source material only; no official, standardized, or model-independent AI encodings are claimed. Token IDs and embeddings must be generated per target model with recorded tokenizer/model metadata. |
+
+## 2026-05-04 IOTA-1 Facade and Public-Symbol Converter Batch
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-04/Improvement/`
+- Archive collision note: files that already existed in the 2026-05-04 archive were moved with `.facade-public-symbols.md` suffixes.
+- Long memory raw copy: `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-04-iota1-facade-public-symbols/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/IBSE/AIWikis/raw/system-archives/2026-05-04-justaniota-iota1-facade-public-symbols-intake.json`
+- Concrete site work: added the `ConverterFacadeInterface` and `ConverterFacade`, result mode constants, facade REST routes, health metadata, round-trip drift output, public assigned-Unicode demo registry entries, updated converter UI copy/fallback, and expanded standalone PHP unit tests.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `Architecture of Protocol5 JustAnIota Public Unicode-to-Meaning Embedding System.md` | `convert-into-roadmap-progress` | Accepted vector-store, REST, performance, security, licensing, and flat-file fallback ideas as Protocol5 roadmap context; WordPress implementation stayed deterministic and local. |
+| `Deep Dive_ Unicode Embedding System Report.md` | `convert-into-roadmap-progress` | Accepted broad semantic-infrastructure and evaluation framing only; no cross-domain overclaims were promoted into public converter behavior. |
+| `Heuristic Semantic Bridge_ ISO_IEC 10646.md` | `convert-into-roadmap-progress` | Accepted non-exactness, facade, graph/vector math, ADO.NET/SQL Server, and grapheme requirements as roadmap input; rejected PUA public output by moving the demo registry to assigned Unicode symbols. |
+| `JustAnIota Converter.md` | `apply-now` | Applied facade-led architecture, REST facade operations, explicit approximation output, public-symbol preview, and automated contract tests. |
+| `Open Symbol Architecture for JustAnIota and Protocol5.md` | `apply-now` | Applied the assigned-public-Unicode policy to the demo registry and UI copy while preserving private-use decode warnings for unsafe inputs. |
+| `Protocol5 Research Report on a Public Unicode-to-Meaning Embedding System.md` | `apply-now` | Applied descriptor-not-scalar and approximate round-trip requirements through symbol candidates, evidence fields, result modes, and drift reporting. |
+| `Protocol5.com_ Language Embedding Architecture.md` | `apply-now` | Applied facade/testability requirements in the WordPress plugin contract while keeping SQL Server, Rune, and LM Studio details as Protocol5 service roadmap items. |
+| `Unicode Embedding Semantic Converter Architecture.md` | `convert-into-roadmap-progress` | Accepted enterprise C# facade, repository, offline gist, and SQL vector guidance as future Protocol5 architecture context; current WordPress work implements only the deterministic facade-compatible path. |
+
+## 2026-05-04 Architectural and Linguistic Synthesis Batch
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-04/Improvement/`
+- Long memory raw copy: `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-04-architectural-linguistic-synthesis/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/IBSE/AIWikis/raw/system-archives/2026-05-04-justaniota-architectural-linguistic-synthesis-intake.json`
+- Concrete site work: added `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`, amended Protocol5 architecture memory, updated hot memory/progress/next actions, and verified current primary technical docs for .NET 10, SQL Server 2025 vectors/SqlClient, and LM Studio endpoints.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `AI Multilingual Text Encoding Specification.iota1-architecture-2.md` | `archive-as-duplicate` | Exact SHA-256 duplicate of prior processed architecture input; no new roadmap change. |
+| `AI Multilingual Text Encoding Specification.md` | `archive-as-duplicate` | Prior processed in the 2026-05-03 batches; preserved again only as re-add evidence. |
+| `Architecting a WordPress IOTA-1 Conversion Page.md` | `archive-as-duplicate` | Prior processed into the converter plugin/REST work; no new action. |
+| `Architecting a WordPress Unicode Embedding Codec with LM Studio.md` | `archive-as-duplicate` | Prior disposition deferred LM Studio/vector sidecar; new roadmap keeps LM Studio in Protocol5 only. |
+| `comprehensive plan for launching JustAnIota.md` | `archive-as-duplicate` | Prior converted into launch/site roadmap state. |
+| `Designing an Optimized Keyless JSON Representation from HTML.md` | `archive-as-duplicate` | Prior applied as the HTML Keyless Extractor. |
+| `IOTA-1 Translation Architecture Design.md` | `convert-into-roadmap-progress` | Accepted facade, cyclic workflow, LM Studio, ADO.NET, SQL vector, and offline gist ideas, but bounded them to approximate public-symbol retrieval rather than exact deterministic translation. |
+| `ISO 10646 AI Language-Neutral Messaging.iota1-architecture-2.md` | `archive-as-duplicate` | Exact SHA-256 duplicate of prior processed ISO/Unicode boundary input. |
+| `ISO 10646 AI Language-Neutral Messaging.md` | `archive-as-duplicate` | Prior converted into Unicode/ISO boundary memory. |
+| `Keyless JSON for AI Embeddings.md` | `archive-as-duplicate` | Prior applied as HTML/keyless tooling input. |
+| `Local WordPress Unicode Embedding Translation.md` | `archive-as-duplicate` | Prior deferred embeddings/vector storage for WordPress and preserved plugin seams. |
+| `Logo and sister theme direction.md` | `archive-as-duplicate` | Prior applied as official transparent logo/theme rule. |
+| `Open Symbol Architecture for JustAnIota and Protocol5.md` | `convert-into-roadmap-progress` | Accepted public-symbol atlas, descriptor embedding, UCD/CLDR/Unihan provenance, exact-search-first, and WordPress/C# separation. |
+| `Protocol5 Research Report on a Public Unicode-to-Meaning Embedding System.md` | `convert-into-roadmap-progress` | Accepted viability framing, descriptor-not-scalar rule, grapheme/emoji sequence units, risk register, and semantic evaluation metrics. |
+| `Protocol5 Research Report on a Public Unicode-to-Meaning Embedding.md` | `archive-as-duplicate` | Exact SHA-256 duplicate alias of `Open Symbol Architecture for JustAnIota and Protocol5.md`. |
+| `Protocol5 semantic retrieval experiment.md` | `archive-as-duplicate` | Exact SHA-256 duplicate alias of the public Unicode-to-meaning embedding system report. |
+| `Protocol5.com_ Language Embedding Architecture.md` | `convert-into-roadmap-progress` | Accepted C# facade, `System.Text.Rune`, SQL vector, LM Studio, hybrid search, and database gist mode ideas, with overclaims constrained by the new roadmap. |
+| `Unicode for Compact Language-Agnostic AI Messaging.iota1-architecture-2.md` | `archive-as-duplicate` | Exact SHA-256 duplicate of prior processed Unicode compact messaging input. |
+| `Unicode for Compact Language-Agnostic AI Messaging.md` | `archive-as-duplicate` | Prior processed into converter/Unicode guardrail memory. |
+| `Universal Conceptual Bridge UX_UI.md` | `archive-as-duplicate` | Prior applied through existing concept bridge/keyless tool surfaces. |
+| `Website Plan for JustAnIota.com Based on UAIX.md` | `archive-as-duplicate` | Prior applied to site shell/tool-first IA. |
+| `Website Plan for JustAnIota.com Based on UAIX.org.md` | `archive-as-duplicate` | Exact SHA-256 duplicate of the UAIX-based site plan already processed. |
+| `Website Plan for JustAnIota.com.md` | `archive-as-duplicate` | Prior converted into broader roadmap/progress state. |
+| `Website Strategy for ɩ.com.md` | `archive-as-duplicate` | Prior applied to visible-brand/canonical-host memory. |
+| `WordPress Architecture for an IOTA-1 Unicode Semantic Converter.md` | `archive-as-duplicate` | Prior applied through converter plugin architecture. |
+| `you are doing a website plan for ɩ.com aka JustAnIota.com we want a simalar look to the sister site UAIX.org.md` | `archive-as-duplicate` | Prior processed into site profile and Unicode application-layer boundary. |
+
+## 2026-05-03 IOTA-1 Converter Architecture Batch
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-03/Improvement/`
+- Long memory raw copy: `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-03-iota1-converter-architecture/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/IBSE/AIWikis/raw/system-archives/2026-05-03-justaniota-iota1-converter-architecture-intake.json`
+- Concrete site work: added the `justaniota-iota1-converter` plugin, local must-use loader, REST-backed converter UI wiring, and standalone automated PHP tests.
+- Active intake status after processing: `.uai/intake-index.uai` was refreshed and now has `records: []`.
+
+## Dispositions
+
+| File | Disposition | Work Outcome |
+| --- | --- | --- |
+| `AI Multilingual Text Encoding Specification.md` | `convert-into-roadmap-progress` | Used as roadmap input for deterministic converter pipeline and tests while preserving the boundary that Unicode/ISO are transport, not semantic authority. |
+| `Architecting a WordPress IOTA-1 Conversion Page.md` | `apply-now` | Added custom converter plugin, REST routes, theme REST wiring, and tests. |
+| `Architecting a WordPress Unicode Embedding Codec with LM Studio.md` | `defer-with-reason` | Deferred LM Studio/vector sidecar until registry grammar and governance mature; kept server-side REST/plugin seam for future sidecar integration. |
+| `ISO 10646 AI Language-Neutral Messaging.md` | `convert-into-roadmap-progress` | Captured standards boundary in converter architecture: PUA is preview/research transport and registry/schema validation owns meaning. |
+| `Local WordPress Unicode Embedding Translation.md` | `defer-with-reason` | Deferred embeddings/vector storage; added modular plugin services and NEXT_ACTIONS storage/import follow-up. |
+| `Unicode for Compact Language-Agnostic AI Messaging.md` | `apply-now` | Applied Unicode guardrails through UnicodeInspector warnings and automated tests for PUA/bidi handling. |
+| `Website Plan for JustAnIota.com Based on UAIX.org.md` | `convert-into-roadmap-progress` | Retained site IA/authority boundaries and updated memory to reflect plugin-backed converter route. |
+| `WordPress Architecture for an IOTA-1 Unicode Semantic Converter.md` | `apply-now` | Implemented custom plugin architecture with registry, converter, validator, REST controller, local loader, and test runner. |
+
+## 2026-05-03 Improvement Batch
+
+The active Improvement batch was processed after the user reported that File Handoff plus LLM Wiki handling had failed.
+
+- Source intake: `agent-file-handoff/Improvement/`
+- Source archive: `agent-file-handoff/Archive/2026-05-03/Improvement/`
+- Long memory repo: `E:/IBSE/AIWikis`
+- Long memory raw copy: `E:/IBSE/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-03/agent-file-handoff/Improvement/`
+- Long memory manifest: `E:/IBSE/AIWikis/raw/system-archives/2026-05-03-justaniota-intake-processing.json`
+- Concrete site work: added the HTML Keyless Extractor tool, route, shortcode component, browser logic, and navigation entries.
+- Process fix: strengthened local File Handoff plus LLM Wiki instructions so memory routing alone is not considered completion.
+
+## Dispositions
+
+| File | Disposition | Accepted Slice | Risk / Boundary | Work Outcome |
+| --- | --- | --- | --- | --- |
+| `AI Multilingual Text Encoding Specification.md` | `convert-into-roadmap-progress` | Compact multilingual messaging remains roadmap input for registry-backed WordPress profiles and Protocol5 approximate embedding experiments. | Reject exact semantic authority from Unicode or ISO code points on the WordPress public profile; Protocol5 separately allows no-secret-dictionary approximate embedding comparison. | Captured in hot memory and AIWikis; boundary already reflected in specification/profile pages and `.uai/protocol5-experiment.uai`. |
+| `ChatGPT Image May 2, 2026, 05_05_12 PM.png` | `apply-now` | Official transparent JustAnIota logo/lockup reference. | Do not replace it with UAIX shields, text-only glyphs, or backplated variants. | Existing derivatives were retained and previously alpha-checked; raw source preserved in AIWikis. |
+| `comprehensive plan for launching JustAnIota.md` | `convert-into-roadmap-progress` | Standards-style publication shell, launch readiness, resources, press, governance, and roadmap posture. | Filter unsupported launch, revenue, certification, and production-service claims. | Captured in roadmap/progress memory and AIWikis. |
+| `Designing an Optimized Keyless JSON Representation from HTML.md` | `apply-now` | Raw HTML evidence, cleaned visible text, positional arrays, and source ledger model. | Keyless arrays are profile-defined and not self-describing without schemas and registry records. | Added `tools/html-keyless-extractor` with raw, cleaned, and keyless outputs. |
+| `ISO 10646 AI Language-Neutral Messaging.md` | `convert-into-roadmap-progress` | Unicode/ISO as encoding substrate and security review source. | Reject claims that ISO 10646 assigns JustAnIota semantics. | Captured in hot memory and AIWikis; public wording keeps semantics at app layer. |
+| `Keyless JSON for AI Embeddings.md` | `apply-now` | Positional/keyless exchange can be useful when schema and registry are explicit. | Embeddings and hashes are not semantic authority or anonymization proof. | Added HTML Keyless Extractor and retained validator/registry boundaries. |
+| `Logo and sister theme direction.md` | `apply-now` | Use official JustAnIota PNG assets and UAIX-like standards theme structure. | Missing `Iota-authority-theme.zip` remains non-blocking; do not overwrite current custom theme. | Logo/theme rules preserved and AIWikis copy/hash recorded. |
+| `Unicode for Compact Language-Agnostic AI Messaging.md` | `convert-into-roadmap-progress` | Unicode/PUA compact-message strategy with sidecar locale, direction, and registry metadata. | PUA is private-use only and incomplete without the declared profile. | Captured in converter, extractor, hot memory, and AIWikis. |
+| `Universal Conceptual Bridge UX_UI.md` | `apply-now` | Human-in-the-loop bridge UI for reviewable concept mapping. | Do not imply automation removes human review or registry approval. | Existing Concept Bridge remains; HTML Keyless Extractor adds another concrete review console. |
+| `Website Plan for JustAnIota.com Based on UAIX.md` | `apply-now` | UAIX-like shell, dense navigation, metadata panels, tool-first IA, and standards-page posture. | Preserve JustAnIota identity and UAIX.org protocol authority boundary. | Theme/content structure already applied; new tool navigation added. |
+| `Website Plan for JustAnIota.com.md` | `convert-into-roadmap-progress` | Broader site plan for pages, explainers, launch QA, and implementation records. | Filter unsupported dynamic, 3D, production-service, and overbroad launch claims. | Captured in progress and AIWikis as roadmap input. |
+| `Website Strategy for ɩ.com.md` | `apply-now` | Visible `ɩ.com` brand with canonical `JustAnIota.com` host and sister-site consistency. | Do not confuse brand surface with protocol authority. | Existing brand/canonical rules retained; navigation/tool work added. |
+| `you are doing a website plan for ɩ.com aka JustAnIota.com we want a simalar look to the sister site UAIX.org.md` | `apply-now` | Application-layer Unicode profile, BCP47/direction metadata, PUA boundary, and registry-first determinism. | Unicode characters are substrate, not governing semantic records. | Current converter plus new HTML Keyless Extractor implement concrete slices. |
+
+## Completion Rule Learned
+
+The local package was stale compared with the corrected UAIX wizard/source guidance. Future agents must treat active File Handoff plus LLM Wiki files as complete only after disposition, concrete source-site work or durable no-change decision, hot-memory update, AIWikis raw/wiki/log/index evidence, and source archive move are all recorded.

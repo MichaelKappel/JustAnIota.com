@@ -1,0 +1,76 @@
+{
+    "format": "jai.iota-1.index.v1",
+    "name": "IOTA-1",
+    "version": "1.0.0-alpha.2",
+    "status": "alpha",
+    "notice": "Alpha draft published by JustAnIota.com. Not an adopted standard; any part may change before 1.0.0.",
+    "marker": "ɩ1",
+    "registry": "core@1",
+    "base": "https://justaniota.com",
+    "spec": "/en-us/specification/iota-1/",
+    "artifacts": [
+        {
+            "role": "primer",
+            "path": "/iota-1/primer.txt",
+            "media_type": "text/plain; charset=UTF-8",
+            "bytes": 6590,
+            "sha256": "e129328420f25a12a8826601094dedfda2c1abbd66bf6b055b778d63386e1d08"
+        },
+        {
+            "role": "registry",
+            "path": "/iota-1/core-registry.json",
+            "media_type": "application/json",
+            "bytes": 51013,
+            "sha256": "6f6ed4e2e0f94a7fce5ad43db36865a8fbd82b6c2bc654bf2045091ea6a33ef4"
+        },
+        {
+            "role": "schema",
+            "path": "/iota-1/envelope.schema.json",
+            "media_type": "application/json",
+            "bytes": 10752,
+            "sha256": "be51b1f93fde51d91305b43775d8a5a9ad8a15a79224de34cceaf40adac9c392"
+        },
+        {
+            "role": "vectors",
+            "path": "/iota-1/vectors.json",
+            "media_type": "application/json",
+            "bytes": 27125,
+            "sha256": "82f9b12cd3969262f8dac96a37b8c75c2123ccd1268b2407b64c77331b3ad71e"
+        },
+        {
+            "role": "reference-implementation",
+            "path": "/iota-1/iota1.js",
+            "media_type": "text/javascript; charset=UTF-8",
+            "bytes": 107025,
+            "sha256": "5480f425fde7cc521701ae8d759aaacc96087e644b62916123e6b9f286b0efbc"
+        },
+        {
+            "role": "benchmark",
+            "path": "/iota-1/benchmark.json",
+            "media_type": "application/json",
+            "bytes": 28487,
+            "sha256": "26130b64cc27c1a5d4c6595d4d50805160a061b1888e0707d8b3406b104c9f1b"
+        },
+        {
+            "role": "benchmark-corpus",
+            "path": "/iota-1/benchmark-corpus.json",
+            "media_type": "application/json",
+            "bytes": 4393,
+            "sha256": "33bb633301988323c8736058a601d27c22aab10dce492671b376619e5d8e7458"
+        },
+        {
+            "role": "benchmark-script",
+            "path": "/iota-1/benchmark.mjs",
+            "media_type": "text/javascript; charset=UTF-8",
+            "bytes": 4897,
+            "sha256": "4f6b2e41228b530ae9da77524d4b30555d01f8c484da0ff82fce854ddabd2c12"
+        },
+        {
+            "role": "agent-test",
+            "path": "/iota-1/agent-test-1.json",
+            "media_type": "application/json",
+            "bytes": 57190,
+            "sha256": "316d2e8d2a45a023faee2a9f6f8b6ca3c26c0ffa30670f2ba1cca885d4583a55"
+        }
+    ]
+}

@@ -1,0 +1,176 @@
+[
+ {
+  "original": ".uai/architecture.uai",
+  "stored": "uai/architecture.uai.txt",
+  "sha256": "b6667ac389887a7644fbed662307b0e20fe5c978f2531843f958c54354beee55",
+  "bytes": 2825
+ },
+ {
+  "original": ".uai/archives/workspace-version-authority-hot-memory/memory.uai.before.uai",
+  "stored": "uai/archives/workspace-version-authority-hot-memory/memory.uai.before.uai.txt",
+  "sha256": "f96c3286ae59d3de598a21e7ab9dbe340c76277e6a941bad1fa58e1ade153ceb",
+  "bytes": 8981
+ },
+ {
+  "original": ".uai/constraints.uai",
+  "stored": "uai/constraints.uai.txt",
+  "sha256": "0fd0375e44328899ce22ebfbb442c87fcc1291deca4bf23b8351d0afe26c03bc",
+  "bytes": 2497
+ },
+ {
+  "original": ".uai/context.uai",
+  "stored": "uai/context.uai.txt",
+  "sha256": "34173f3c6626f93a511285f7739ca9afb5b24d44ae989d6f028cea3ca9561f2b",
+  "bytes": 706
+ },
+ {
+  "original": ".uai/decisions.uai",
+  "stored": "uai/decisions.uai.txt",
+  "sha256": "337eaf011bb9113a71900445f77d6fd8a3a2a6e9e8b7365dda09c4efc4fd0f53",
+  "bytes": 6438
+ },
+ {
+  "original": ".uai/file-handoff.uai",
+  "stored": "uai/file-handoff.uai.txt",
+  "sha256": "fedc5d843005bd1bfa83eb80c157d747294c80bc854b9ef2edda8e88d9ee42f1",
+  "bytes": 2733
+ },
+ {
+  "original": ".uai/intake-digests.uai",
+  "stored": "uai/intake-digests.uai.txt",
+  "sha256": "268a0d6cf399685ce93d50157e05b72be626e09cb44baf84e52c498a6fc73520",
+  "bytes": 33228
+ },
+ {
+  "original": ".uai/intake-index-2026-05-13-semantic-interlingua-cleared.uai",
+  "stored": "uai/intake-index-2026-05-13-semantic-interlingua-cleared.uai.txt",
+  "sha256": "798cb5d86b5da504ea3953f0c751cb32792a12b751b04d043a26a00d499746ce",
+  "bytes": 1151
+ },
+ {
+  "original": ".uai/intake-index.uai",
+  "stored": "uai/intake-index.uai.txt",
+  "sha256": "bad7c8c5cf8202e96b609e5875e2c0697c194d961da73b1a1cf068c7113c68cb",
+  "bytes": 3031
+ },
+ {
+  "original": ".uai/long-term-memory.uai",
+  "stored": "uai/long-term-memory.uai.txt",
+  "sha256": "772f385f5016cd69c3d516eabf570c5d40d7eca089b287f90bb44177713585af",
+  "bytes": 1743
+ },
+ {
+  "original": ".uai/memory.uai",
+  "stored": "uai/memory.uai.txt",
+  "sha256": "b0f387f9a6a98aad917efd6054e759c69181c69953f05d153679fdef3520da5c",
+  "bytes": 1847
+ },
+ {
+  "original": ".uai/operations.uai",
+  "stored": "uai/operations.uai.txt",
+  "sha256": "8611b61d8f18034ce27219ed51f573197bf8d1c218173ad6154ccbd4677cf282",
+  "bytes": 991
+ },
+ {
+  "original": ".uai/progress-2026-05-11-improvement-intake.uai",
+  "stored": "uai/progress-2026-05-11-improvement-intake.uai.txt",
+  "sha256": "23aa084480e3a873777e1ae57f6684de779821cab659b63986520c5b78c4ec84",
+  "bytes": 2021
+ },
+ {
+  "original": ".uai/progress-2026-05-13-semantic-interlingua-intake.uai",
+  "stored": "uai/progress-2026-05-13-semantic-interlingua-intake.uai.txt",
+  "sha256": "37d971bf9eaf6f5a63a650c591cac4bbd24a4fcb66ad093019fb1d3e22e9c13a",
+  "bytes": 4612
+ },
+ {
+  "original": ".uai/progress-2026-05-14-universal-semantics.uai",
+  "stored": "uai/progress-2026-05-14-universal-semantics.uai.txt",
+  "sha256": "52614946c9f509e90feee35fd165aab9d315f31b202dba0214b8328f8f14218e",
+  "bytes": 2525
+ },
+ {
+  "original": ".uai/progress.uai",
+  "stored": "uai/progress.uai.txt",
+  "sha256": "3a2e9164fa818bbde3d6e92bb0b26fbf4d84f44213729d21f823e86dab537284",
+  "bytes": 28844
+ },
+ {
+  "original": ".uai/protocol5-experiment.uai",
+  "stored": "uai/protocol5-experiment.uai.txt",
+  "sha256": "02fe63c59c00e5769f3a89a8e019be7a694b0f4aeed5e7bdf1bfb73acef1739f",
+  "bytes": 6511
+ },
+ {
+  "original": ".uai/readme.human",
+  "stored": "uai/readme.human.txt",
+  "sha256": "5a83d8dfdea590101ff30da4973cd99856a216d967955ee5cbd5500f60fd750f",
+  "bytes": 1395
+ },
+ {
+  "original": ".uai/short-term-memory.uai",
+  "stored": "uai/short-term-memory.uai.txt",
+  "sha256": "7e294230f83b644d910f98cde7a31c267bd4e6ce6539f4c3ce64514e6ee63b3d",
+  "bytes": 1774
+ },
+ {
+  "original": ".uai/stack.uai",
+  "stored": "uai/stack.uai.txt",
+  "sha256": "52c39016a370e55a4b1c87925aab646d0be60d40f66ebf5c3e0329633a427765",
+  "bytes": 464
+ },
+ {
+  "original": ".uai/style.uai",
+  "stored": "uai/style.uai.txt",
+  "sha256": "b91876957a147d8c06b80705732f32ab4fe2b2d6e3d5ac3e5e60e1eb9c2f8487",
+  "bytes": 2692
+ },
+ {
+  "original": ".uai/taboo.uai",
+  "stored": "uai/taboo.uai.txt",
+  "sha256": "780faddd62a38410eec1966175c25b1924a0291a70df0792f187433204edbbe2",
+  "bytes": 3070
+ },
+ {
+  "original": ".uai/talisman-ecosystem-routing.uai",
+  "stored": "uai/talisman-ecosystem-routing.uai.txt",
+  "sha256": "4dcde9e9394214679a324336ce7356e3369df2174efe77eace329f34aa09d7cb",
+  "bytes": 3586
+ },
+ {
+  "original": ".uai/test-plan.uai",
+  "stored": "uai/test-plan.uai.txt",
+  "sha256": "048e17abaa7e3841ed1faf6b86bbbc3bd17e19c6a052ebfd3c717b692cd7b95c",
+  "bytes": 801
+ },
+ {
+  "original": ".uai/totem.uai",
+  "stored": "uai/totem.uai.txt",
+  "sha256": "ed5327b84729e20edd00cf21e4ea0fe18b204e0139d7db8727c1c1997cac5c7c",
+  "bytes": 4473
+ },
+ {
+  "original": ".uai/wiki-wizard-alignment.uai",
+  "stored": "uai/wiki-wizard-alignment.uai.txt",
+  "sha256": "579cc3a92872b5a9574a802f17d6116e09dbf2c044c76d383f119d67e98524dd",
+  "bytes": 2783
+ },
+ {
+  "original": ".uai/workspace-guidance.uai",
+  "stored": "uai/workspace-guidance.uai.txt",
+  "sha256": "d6c56c68b3fbccfa6edadef10a0c73ac7887933fd882572153152ba5b780a861",
+  "bytes": 3954
+ },
+ {
+  "original": "docs/justaniota-implementation.md",
+  "stored": "docs/justaniota-implementation.md",
+  "sha256": "f64c52b990b1b934c3ef7e4bd4f7d61574187f67c3e557def5bcb6701557a6af",
+  "bytes": 3470
+ },
+ {
+  "original": "docs/manual-verification-checklist.md",
+  "stored": "docs/manual-verification-checklist.md",
+  "sha256": "8b6a02c37d9f4c34f5a5083b84c3cb72bcac2cc32658bcbd6d0de2e89dce7ae2",
+  "bytes": 2025
+ }
+]

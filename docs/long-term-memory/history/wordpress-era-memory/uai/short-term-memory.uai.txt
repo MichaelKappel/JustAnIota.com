@@ -1,0 +1,25 @@
+---
+uai: "1.0"
+type: short-term-memory
+project: "JustAnIota.com"
+created: "2026-05-26"
+updated: "2026-05-26"
+status: active
+---
+
+# Short-Term Memory
+
+Current working truth for JustAnIota.com belongs here. Keep it compact: current state, constraints, blockers, changed files, checks, deployment state, and next actions.
+
+If a mistaken memory folder or stray Markdown note exists, move useful current facts here or into the correct typed .uai/*.uai record, preserve durable reviewed material in long-term wiki/archive evidence, and remove or clearly retire the confusing path.
+
+<!-- BEGIN WORKSPACE-UAI-MEMORY-RULE -->
+## Workspace .uai Memory Rule
+
+This record is part of the canonical local `.uai/` suite. Do not create a separate memory directory, wiki folder, or scattered Markdown notes for default project memory.
+
+If legacy or mistakenly created memory exists, review it before broad work. Move current working facts into `.uai/short-term-memory.uai` or the correct typed `.uai/*.uai` record, preserve durable reviewed facts in the long-term wiki/AIWikis namespace or `.uai/archives/` evidence, document what moved, then remove or clearly retire the confusing path.
+<!-- END WORKSPACE-UAI-MEMORY-RULE -->
+
+
+2026-06-13 Talisman routing correction: .uai/talisman-ecosystem-routing.uai records that UAIX.org owns the official uaix-talisman-client and uaix-talisman-ecosystem-manager specs/guidance/docs/tooling; Teleodynamic.com is this ecosystem's Talisman and philosophical fulcrum that clients should point at; UAIX installs are development/dogfood only; dogfood findings flow back to UAIX tooling and, when philosophical or claim-boundary assumptions are affected, to Teleodynamic theory/public guidance review. Protected anchors remain exact-authorization-only.

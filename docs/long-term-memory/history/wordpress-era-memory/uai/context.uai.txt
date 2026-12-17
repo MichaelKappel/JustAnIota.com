@@ -1,0 +1,17 @@
+---
+uai: "1.0"
+type: context
+status: active
+---
+
+# Context
+
+- Project root: E:/Source/WP/JustAnIota
+- Site domain: JustAnIota.com
+- IDNA/ASCII domain: justaniota.com
+- Related brand/domain: ɩ.com (xn--8na.com) redirects into JustAnIota.com
+- Site type: WordPress Studio local site
+- WordPress version file reports: 6.9.4
+- Database layer: SQLite via wp-content/db.php and wp-content/mu-plugins/sqlite-database-integration/
+- Uploads path: wp-content/uploads/
+- Active public role: JustAnIota.com / ɩ.com is the IOTA-1 (ɩ≃1) conceptual/profile authority surface and WordPress reference workbench; UAIX.org remains the UAI-1 authority, and Protocol5.com carries the .NET experiment track.

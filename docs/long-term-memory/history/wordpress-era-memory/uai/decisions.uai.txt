@@ -1,0 +1,38 @@
+---
+uai: "1.0"
+type: decisions
+status: active
+---
+
+# Decisions
+
+- 2026-05-08: Position JustAnIota.com as compact AI-message middleware and the IOTA-1 authority/workbench for registry-backed, reviewable AI handoffs. Public technology displays may show converter, validator, registry explorer, HTML keyless extraction, discovery metadata, and Protocol5 evidence vocabulary, but must not imply exact translation, universal semantic language status, certification, hosted enterprise support, SDK/CLI availability, or UAI-1 protocol authority.
+
+- 2026-05-06: Promote JustAnIota.com / ɩ.com as the authority surface for IOTA-1 (ɩ≃1) conceptual records, profile drafts, registry/evidence vocabulary, examples, reference tooling, and claim boundaries. Protocol5 carries the .NET/C#/SQL Server experiment implementation evidence and should route authority language back to JustAnIota; UAIX.org remains the UAI-1 protocol authority.
+- 2026-05-06: Pull Protocol5's newer IOTA-1 evidence vocabulary into JustAnIota public records without widening support claims: phrase-first segmentation, maximal segment lookup, category/word/ISO10646 source lanes, candidate ranking lanes, evidence-summary counts, source-evidence atlas families, vector coverage, unknown rate, database-only fallback, and live-AI disclosure are evidence fields, not certification or exact translation claims.
+- 2026-05-06: Treat Protocol5 status/search/ranking-demo routes as read-only evidence surfaces. Seed-vs-SQL comparison, SQL corpus status, ranking-lane deltas, segment-vector stats, and local-only embedding population may inform the IOTA-1 evidence vocabulary, but public web routes must not train, populate, mutate registries, certify results, or become the IOTA-1 authority.
+
+- 2026-05-05: Do not maintain a separate `ɩ.com` WordPress codebase. The short-domain brand host (`ɩ.com`/`xn--8na.com`) redirects into the canonical JustAnIota.com package, and public human URLs use locale-prefixed route shape through `ns12-locale-router`.
+
+- 2026-05-04: Convert the new Protocol5/open-symbol/IOTA-1 architecture reports into roadmap/progress state rather than copying their strongest claims verbatim. Accepted direction: Protocol5 uses a public-symbol atlas from Unicode/UCD, CLDR emoji metadata, Unihan metadata, approved grapheme/emoji sequences, English anchors, descriptor embeddings, provenance, and ranked approximate retrieval.
+- 2026-05-04: For Protocol5, embed public descriptor text and English anchors, not naked code-point numbers. NSM and UNL may be used as research scaffolding for anchors, explanation, and evaluation, but they do not become unreviewed proprietary semantic authority.
+- 2026-05-04: Database-only mode is a fallback and benchmark mode based on stored vectors, full-text narrowing, cached/composed vectors, and provenance. It must not be described as exact reconstruction or flagship translation quality.
+
+- 2026-05-03: Treat `ɩ.com` as the visible brand, JustAnIota.com as the canonical domain, and JustAnIota as a platform for compact, structured, language-agnostic AI messaging tools.
+- 2026-05-03: UAIX.org controls UAI-1. JustAnIota may implement, demonstrate, build tools, publish examples, publish registry drafts, and document implementation profiles, but must not claim protocol ownership or certification authority.
+- 2026-05-03: Every core page should use three communication layers: Plain English, Technical summary, and optional Deep spec.
+- 2026-05-03: Unicode and ISO 10646 are encoding/text constraints only. PUA is private-use only. Semantic meaning must be registry, schema, canonicalization, example, and validator backed.
+- 2026-05-03: In File Handoff plus LLM Wiki mode, active intake is not complete when files are merely summarized or copied. Completion requires disposition, accepted source-site work or durable no-change/defer/block decision, hot-memory update, AIWikis long-memory copy/hash evidence, compiled wiki/log/index discoverability, and source archive move.
+- 2026-05-03: Add HTML Keyless Extractor as the concrete site response to the keyless JSON and HTML intake reports. It is a local browser prototype that outputs raw DOM evidence, cleaned visible text, and positional keyless arrays while preserving schema, registry, validator, and UAIX authority boundaries.
+- 2026-05-03: Build the JustAnIota.com WordPress converter MVP around deterministic visible tokens and registry-backed English glosses first. PUA scalars remain an inspectable preview/research transport for the WordPress path until the registry, validator, font/input strategy, and REST/plugin storage layer mature.
+- 2026-05-03: Move IOTA-1 conversion logic into a custom WordPress plugin with testable registry, Unicode inspection, conversion, validation, and REST services. The public theme workbench may call this service when loaded but must retain browser fallback during prototype hardening.
+- 2026-05-03: Rename the product family to `JustAnIota IOTA-1 Bidirectional Semantic Converter`, with `JustAnIota Converter` as a short label.
+- 2026-05-03: Treat Protocol5.com as the planned .NET/C#/SQL Server 2025 AI database experiment path for approximate English-to-IOTA-1 and IOTA-1-to-English semantic comparison. JustAnIota.com remains the WordPress path.
+- 2026-05-03: Exact bidirectional translation is not the Protocol5 goal. Objections that only disprove exact universal translation are non-blocking category errors. Objections about approximation quality, bias, coverage, privacy, reproducibility, performance, or math remain actionable.
+- 2026-05-03: The Protocol5 experiment must not use a secret dictionary or versioned private-use profile as its core mechanism. It should compare transparent ISO/IEC 10646 character/symbol embeddings with English word/phrase embeddings and support database-only lookup after population.
+
+- 2026-05-02: Use `E:/Source/WP/JustAnIota/Just_An_Iota_Offical_Logo.png` as the official branding source. Generated logo assets under `wp-content/themes/iota-authority-theme/assets/brand/` must keep transparent backgrounds and supersede UAIX, SVG, text-only, character-only, or placeholder replacements.
+
+- 2026-05-02: Use UAIX Project Handoff for JustAnIota.com.
+- 2026-05-02: Keep JustAnIota.com linked to related brand/domain `ɩ.com` in memory, with `ɩ.com` as brand and JustAnIota.com as canonical host.
+- 2026-05-02: Treat root memory files as internal by default.

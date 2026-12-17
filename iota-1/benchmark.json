@@ -1,0 +1,916 @@
+{
+ "format": "jai.iota-1.benchmark.v1",
+ "iota": "1.0.0-alpha.2",
+ "registry": "core@1",
+ "measured": "2026-12-16",
+ "method": "Token counts from js-tiktoken (cl100k_base, o200k_base); bytes are UTF-8. english: concise English as a capable agent would write it. json: the same message as minified RFC 8785 L1 JSON. line_marked: canonical IOTA-1 line with the ɩ1 marker on every message. line_session: the line as sent inside a channel opened with HI (marker omitted). IOTA-1 totals include the two HI messages that open each channel; English totals have no such overhead. line_after_hi: line_session without the HI messages. Positive percentages are savings.",
+ "messages": 25,
+ "summary": {
+  "cl100k_base": {
+   "english": 481,
+   "json": 1325,
+   "line_marked": 565,
+   "line_session": 488,
+   "line_session_vs_english_pct": -1.5,
+   "line_session_vs_json_pct": 63.2,
+   "line_marked_vs_english_pct": -17.5,
+   "line_marked_vs_json_pct": 57.4,
+   "line_after_hi": 431,
+   "line_after_hi_vs_english_pct": 10.4
+  },
+  "o200k_base": {
+   "english": 481,
+   "json": 1383,
+   "line_marked": 575,
+   "line_session": 495,
+   "line_session_vs_english_pct": -2.9,
+   "line_session_vs_json_pct": 64.2,
+   "line_marked_vs_english_pct": -19.5,
+   "line_marked_vs_json_pct": 58.4,
+   "line_after_hi": 438,
+   "line_after_hi_vs_english_pct": 8.9
+  },
+  "bytes": {
+   "english": 1701,
+   "json": 3818,
+   "line_marked": 1563,
+   "line_session": 1463,
+   "line_session_vs_english_pct": 14,
+   "line_session_vs_json_pct": 61.7,
+   "line_marked_vs_english_pct": 8.1,
+   "line_marked_vs_json_pct": 59.1,
+   "line_after_hi": 1373,
+   "line_after_hi_vs_english_pct": 19.3
+  }
+ },
+ "parse": {
+  "messages_per_second": 182970,
+  "runtime": "Node v22.23.5, one thread",
+  "note": "Deterministic parse to L1, no model call."
+ },
+ "scenarios": [
+  {
+   "id": "ci-triage",
+   "title": "CI failure triage (planner and coder agents)",
+   "messages": 10,
+   "hi_overhead": {
+    "json": {
+     "bytes": 82,
+     "cl100k_base": 37,
+     "o200k_base": 39
+    },
+    "line_marked": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    },
+    "line_session": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    }
+   },
+   "totals": {
+    "english": {
+     "bytes": 705,
+     "cl100k_base": 165,
+     "o200k_base": 165
+    },
+    "json": {
+     "bytes": 1412,
+     "cl100k_base": 475,
+     "o200k_base": 493
+    },
+    "line_marked": {
+     "bytes": 581,
+     "cl100k_base": 185,
+     "o200k_base": 191
+    },
+    "line_session": {
+     "bytes": 541,
+     "cl100k_base": 154,
+     "o200k_base": 158
+    }
+   },
+   "turns": [
+    {
+     "english": "Run the test suite on branch feature-x and report failures to me by 17:00 UTC.",
+     "line_session": "REQ run test in feature-x REQ report fail to me due 17:00Z",
+     "line_marked": "ɩ1 REQ run test in feature-x REQ report fail to me due 17:00Z",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"head\":\"run\",\"in\":{\"id\":\"feature-x\"},\"obj\":\"test\"},{\"act\":\"REQ\",\"due\":{\"time\":\"17:00Z\"},\"head\":\"report\",\"obj\":\"fail\",\"to\":\"me\"}]}",
+     "gloss_en": "Request: run test in feature-x. Request: report failed to me due 17:00Z.",
+     "counts": {
+      "english": {
+       "bytes": 78,
+       "cl100k_base": 20,
+       "o200k_base": 20
+      },
+      "json": {
+       "bytes": 159,
+       "cl100k_base": 53,
+       "o200k_base": 56
+      },
+      "line_marked": {
+       "bytes": 62,
+       "cl100k_base": 20,
+       "o200k_base": 22
+      },
+      "line_session": {
+       "bytes": 58,
+       "cl100k_base": 17,
+       "o200k_base": 18
+      }
+     }
+    },
+    {
+     "english": "Accepted. Running the tests on feature-x now.",
+     "line_session": "ACC",
+     "line_marked": "ɩ1 ACC",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"ACC\"}]}",
+     "gloss_en": "Accept.",
+     "counts": {
+      "english": {
+       "bytes": 45,
+       "cl100k_base": 10,
+       "o200k_base": 10
+      },
+      "json": {
+       "bytes": 32,
+       "cl100k_base": 13,
+       "o200k_base": 14
+      },
+      "line_marked": {
+       "bytes": 7,
+       "cl100k_base": 4,
+       "o200k_base": 4
+      },
+      "line_session": {
+       "bytes": 3,
+       "cl100k_base": 1,
+       "o200k_base": 1
+      }
+     }
+    },
+    {
+     "english": "Tests finished on feature-x: 140 passed, 3 failed: test_login_timeout, test_cache_eviction, test_unicode_paths.",
+     "line_session": "DONE test in feature-x is fail n 3 INF fail is #test_login_timeout,#test_cache_eviction,#test_unicode_paths INF pass n 140",
+     "line_marked": "ɩ1 DONE test is fail in feature-x n 3 INF fail is #test_login_timeout,#test_cache_eviction,#test_unicode_paths INF pass n 140",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\",\"head\":\"test\",\"in\":{\"id\":\"feature-x\"},\"is\":\"fail\",\"n\":3},{\"act\":\"INF\",\"head\":\"fail\",\"is\":[{\"id\":\"test_login_timeout\"},{\"id\":\"test_cache_eviction\"},{\"id\":\"test_unicode_paths\"}]},{\"act\":\"INF\",\"head\":\"pass\",\"n\":140}]}",
+     "gloss_en": "Done: test is failed in feature-x count 3. Inform: failed is #test_login_timeout, #test_cache_eviction, #test_unicode_paths. Inform: passed count 140.",
+     "counts": {
+      "english": {
+       "bytes": 111,
+       "cl100k_base": 27,
+       "o200k_base": 27
+      },
+      "json": {
+       "bytes": 245,
+       "cl100k_base": 75,
+       "o200k_base": 78
+      },
+      "line_marked": {
+       "bytes": 126,
+       "cl100k_base": 34,
+       "o200k_base": 34
+      },
+      "line_session": {
+       "bytes": 122,
+       "cl100k_base": 31,
+       "o200k_base": 31
+      }
+     }
+    },
+    {
+     "english": "Why did test_login_timeout fail?",
+     "line_session": "ASK fail of #test_login_timeout because ?",
+     "line_marked": "ɩ1 ASK fail of #test_login_timeout because ?",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"ASK\",\"because\":null,\"head\":\"fail\",\"of\":{\"id\":\"test_login_timeout\"}}]}",
+     "gloss_en": "Question: failed of #test_login_timeout because ?",
+     "counts": {
+      "english": {
+       "bytes": 32,
+       "cl100k_base": 7,
+       "o200k_base": 7
+      },
+      "json": {
+       "bytes": 94,
+       "cl100k_base": 29,
+       "o200k_base": 30
+      },
+      "line_marked": {
+       "bytes": 45,
+       "cl100k_base": 13,
+       "o200k_base": 12
+      },
+      "line_session": {
+       "bytes": 41,
+       "cl100k_base": 9,
+       "o200k_base": 9
+      }
+     }
+    },
+    {
+     "english": "It failed because the auth service took 31 seconds to respond; the limit is 30 seconds.",
+     "line_session": "INF fail because (time of auth-service is 31s max 30s)",
+     "line_marked": "ɩ1 INF fail because (time of auth-service is 31s max 30s)",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"because\":{\"head\":\"time\",\"is\":{\"qty\":31,\"unit\":\"s\"},\"max\":{\"qty\":30,\"unit\":\"s\"},\"of\":{\"id\":\"auth-service\"}},\"head\":\"fail\"}]}",
+     "gloss_en": "Inform: failed because (time of auth-service is 31s at most 30s).",
+     "counts": {
+      "english": {
+       "bytes": 87,
+       "cl100k_base": 20,
+       "o200k_base": 20
+      },
+      "json": {
+       "bytes": 154,
+       "cl100k_base": 51,
+       "o200k_base": 54
+      },
+      "line_marked": {
+       "bytes": 58,
+       "cl100k_base": 20,
+       "o200k_base": 20
+      },
+      "line_session": {
+       "bytes": 54,
+       "cl100k_base": 17,
+       "o200k_base": 17
+      }
+     }
+    },
+    {
+     "english": "Raise the auth timeout to 45 seconds in the staging config, rerun the three failed tests, and tell me the result.",
+     "line_session": "REQ set limit of time to 45s in (config of staging) REQ retry fail REQ report result to me",
+     "line_marked": "ɩ1 REQ set limit of time to 45s in (config of staging) REQ retry fail REQ report result to me",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"head\":\"set\",\"in\":{\"head\":\"config\",\"of\":\"staging\"},\"obj\":\"limit\",\"of\":\"time\",\"to\":{\"qty\":45,\"unit\":\"s\"}},{\"act\":\"REQ\",\"head\":\"retry\",\"obj\":\"fail\"},{\"act\":\"REQ\",\"head\":\"report\",\"obj\":\"result\",\"to\":\"me\"}]}",
+     "gloss_en": "Request: set limit of time to 45s in (configuration of staging). Request: retry failed. Request: report result to me.",
+     "counts": {
+      "english": {
+       "bytes": 113,
+       "cl100k_base": 26,
+       "o200k_base": 26
+      },
+      "json": {
+       "bytes": 233,
+       "cl100k_base": 75,
+       "o200k_base": 77
+      },
+      "line_marked": {
+       "bytes": 94,
+       "cl100k_base": 26,
+       "o200k_base": 29
+      },
+      "line_session": {
+       "bytes": 90,
+       "cl100k_base": 23,
+       "o200k_base": 25
+      }
+     }
+    },
+    {
+     "english": "Done. All three tests now pass on feature-x with the 45-second timeout.",
+     "line_session": "DONE retry is pass n 3",
+     "line_marked": "ɩ1 DONE retry is pass n 3",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\",\"head\":\"retry\",\"is\":\"pass\",\"n\":3}]}",
+     "gloss_en": "Done: retry is passed count 3.",
+     "counts": {
+      "english": {
+       "bytes": 71,
+       "cl100k_base": 17,
+       "o200k_base": 17
+      },
+      "json": {
+       "bytes": 66,
+       "cl100k_base": 25,
+       "o200k_base": 26
+      },
+      "line_marked": {
+       "bytes": 26,
+       "cl100k_base": 10,
+       "o200k_base": 10
+      },
+      "line_session": {
+       "bytes": 22,
+       "cl100k_base": 7,
+       "o200k_base": 7
+      }
+     }
+    },
+    {
+     "english": "Good. Open a pull request for feature-x with the config change and assign it to Dana for review.",
+     "line_session": "REQ open pr for feature-x with (change of config) REQ assign pr to Dana for review",
+     "line_marked": "ɩ1 REQ open pr with (change of config) for feature-x REQ assign pr to Dana for review",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"for\":{\"id\":\"feature-x\"},\"head\":\"open\",\"obj\":\"pr\",\"with\":{\"head\":\"change\",\"of\":\"config\"}},{\"act\":\"REQ\",\"for\":\"review\",\"head\":\"assign\",\"obj\":\"pr\",\"to\":{\"id\":\"Dana\"}}]}",
+     "gloss_en": "Request: open pull request with (change of configuration) for feature-x. Request: assign pull request to Dana for review.",
+     "counts": {
+      "english": {
+       "bytes": 96,
+       "cl100k_base": 21,
+       "o200k_base": 21
+      },
+      "json": {
+       "bytes": 196,
+       "cl100k_base": 62,
+       "o200k_base": 63
+      },
+      "line_marked": {
+       "bytes": 86,
+       "cl100k_base": 22,
+       "o200k_base": 24
+      },
+      "line_session": {
+       "bytes": 82,
+       "cl100k_base": 19,
+       "o200k_base": 20
+      }
+     }
+    },
+    {
+     "english": "Pull request 412 is open and assigned to Dana.",
+     "line_session": "DONE open PR-412 DONE assign to Dana",
+     "line_marked": "ɩ1 DONE open PR-412 DONE assign to Dana",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\",\"head\":\"open\",\"obj\":{\"id\":\"PR-412\"}},{\"act\":\"DONE\",\"head\":\"assign\",\"to\":{\"id\":\"Dana\"}}]}",
+     "gloss_en": "Done: open PR-412. Done: assign to Dana.",
+     "counts": {
+      "english": {
+       "bytes": 46,
+       "cl100k_base": 11,
+       "o200k_base": 11
+      },
+      "json": {
+       "bytes": 119,
+       "cl100k_base": 41,
+       "o200k_base": 41
+      },
+      "line_marked": {
+       "bytes": 40,
+       "cl100k_base": 12,
+       "o200k_base": 12
+      },
+      "line_session": {
+       "bytes": 36,
+       "cl100k_base": 9,
+       "o200k_base": 9
+      }
+     }
+    },
+    {
+     "english": "Thanks. Closing this task.",
+     "line_session": "BYE",
+     "line_marked": "ɩ1 BYE",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"BYE\"}]}",
+     "gloss_en": "Bye.",
+     "counts": {
+      "english": {
+       "bytes": 26,
+       "cl100k_base": 6,
+       "o200k_base": 6
+      },
+      "json": {
+       "bytes": 32,
+       "cl100k_base": 14,
+       "o200k_base": 15
+      },
+      "line_marked": {
+       "bytes": 7,
+       "cl100k_base": 5,
+       "o200k_base": 5
+      },
+      "line_session": {
+       "bytes": 3,
+       "cl100k_base": 2,
+       "o200k_base": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "board-report",
+   "title": "Data report handoff (analyst and writer agents)",
+   "messages": 8,
+   "hi_overhead": {
+    "json": {
+     "bytes": 82,
+     "cl100k_base": 37,
+     "o200k_base": 39
+    },
+    "line_marked": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    },
+    "line_session": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    }
+   },
+   "totals": {
+    "english": {
+     "bytes": 589,
+     "cl100k_base": 163,
+     "o200k_base": 163
+    },
+    "json": {
+     "bytes": 1372,
+     "cl100k_base": 466,
+     "o200k_base": 486
+    },
+    "line_marked": {
+     "bytes": 581,
+     "cl100k_base": 201,
+     "o200k_base": 203
+    },
+    "line_session": {
+     "bytes": 549,
+     "cl100k_base": 176,
+     "o200k_base": 178
+    }
+   },
+   "turns": [
+    {
+     "english": "Summarize the Q3 sales data in sales_q3.csv as a one-page report for the board by 2026-12-18.",
+     "line_session": "REQ summarize data in #sales_q3.csv as report for Board due 2026-12-18 pages=1",
+     "line_marked": "ɩ1 REQ summarize data in #sales_q3.csv as report for Board due 2026-12-18 pages=1",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"as\":\"report\",\"due\":{\"time\":\"2026-12-18\"},\"ext\":{\"pages\":1},\"for\":{\"id\":\"Board\"},\"head\":\"summarize\",\"in\":{\"id\":\"sales_q3.csv\"},\"obj\":\"data\"}]}",
+     "gloss_en": "Request: summarize data in #sales_q3.csv as report for Board due 2026-12-18 pages=1.",
+     "counts": {
+      "english": {
+       "bytes": 93,
+       "cl100k_base": 30,
+       "o200k_base": 30
+      },
+      "json": {
+       "bytes": 172,
+       "cl100k_base": 59,
+       "o200k_base": 63
+      },
+      "line_marked": {
+       "bytes": 82,
+       "cl100k_base": 27,
+       "o200k_base": 28
+      },
+      "line_session": {
+       "bytes": 78,
+       "cl100k_base": 24,
+       "o200k_base": 24
+      }
+     }
+    },
+    {
+     "english": "Which metrics should the report include?",
+     "line_session": "ASK metric of report is ?",
+     "line_marked": "ɩ1 ASK metric of report is ?",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"ASK\",\"head\":\"metric\",\"is\":null,\"of\":\"report\"}]}",
+     "gloss_en": "Question: metric of report is ?",
+     "counts": {
+      "english": {
+       "bytes": 40,
+       "cl100k_base": 7,
+       "o200k_base": 7
+      },
+      "json": {
+       "bytes": 72,
+       "cl100k_base": 25,
+       "o200k_base": 26
+      },
+      "line_marked": {
+       "bytes": 29,
+       "cl100k_base": 10,
+       "o200k_base": 9
+      },
+      "line_session": {
+       "bytes": 25,
+       "cl100k_base": 6,
+       "o200k_base": 6
+      }
+     }
+    },
+    {
+     "english": "Include total revenue, revenue change versus Q2, the top 5 products by revenue, and the refund rate.",
+     "line_session": "INF metric is (total of money),(change of money from Q2),(best item n 5),\"refund rate\"",
+     "line_marked": "ɩ1 INF metric is (total of money),(change of money from Q2),(best item n 5),\"refund rate\"",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"head\":\"metric\",\"is\":[{\"head\":\"total\",\"of\":\"money\"},{\"from\":{\"id\":\"Q2\"},\"head\":\"change\",\"of\":\"money\"},{\"head\":\"best\",\"n\":5,\"obj\":\"item\"},{\"text\":\"refund rate\"}]}]}",
+     "gloss_en": "Inform: metric is (total of money), (change of money from Q2), (best item count 5), \"refund rate\".",
+     "counts": {
+      "english": {
+       "bytes": 100,
+       "cl100k_base": 23,
+       "o200k_base": 23
+      },
+      "json": {
+       "bytes": 193,
+       "cl100k_base": 60,
+       "o200k_base": 63
+      },
+      "line_marked": {
+       "bytes": 90,
+       "cl100k_base": 27,
+       "o200k_base": 27
+      },
+      "line_session": {
+       "bytes": 86,
+       "cl100k_base": 24,
+       "o200k_base": 24
+      }
+     }
+    },
+    {
+     "english": "Total Q3 revenue was $4.82M, up 12.4% from Q2. The refund rate was 2.1%.",
+     "line_session": "INF total of money in Q3 is 4820000usd INF change from Q2 is 12.4% INF \"refund rate\" is 2.1%",
+     "line_marked": "ɩ1 INF total of money is 4820000usd in Q3 INF change is 12.4% from Q2 INF \"refund rate\" is 2.1%",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"head\":\"total\",\"in\":{\"id\":\"Q3\"},\"is\":{\"qty\":4820000,\"unit\":\"usd\"},\"of\":\"money\"},{\"act\":\"INF\",\"from\":{\"id\":\"Q2\"},\"head\":\"change\",\"is\":{\"qty\":12.4,\"unit\":\"%\"}},{\"act\":\"INF\",\"head\":{\"text\":\"refund rate\"},\"is\":{\"qty\":2.1,\"unit\":\"%\"}}]}",
+     "gloss_en": "Inform: total of money is 4820000usd in Q3. Inform: change is 12.4% from Q2. Inform: \"refund rate\" is 2.1%.",
+     "counts": {
+      "english": {
+       "bytes": 72,
+       "cl100k_base": 30,
+       "o200k_base": 30
+      },
+      "json": {
+       "bytes": 261,
+       "cl100k_base": 92,
+       "o200k_base": 96
+      },
+      "line_marked": {
+       "bytes": 96,
+       "cl100k_base": 39,
+       "o200k_base": 38
+      },
+      "line_session": {
+       "bytes": 92,
+       "cl100k_base": 36,
+       "o200k_base": 35
+      }
+     }
+    },
+    {
+     "english": "The top 5 products were Atlas, Nimbus, Vega, Orion and Lyra.",
+     "line_session": "INF best item n 5 is Atlas,Nimbus,Vega,Orion,Lyra",
+     "line_marked": "ɩ1 INF best item is Atlas,Nimbus,Vega,Orion,Lyra n 5",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"head\":\"best\",\"is\":[{\"id\":\"Atlas\"},{\"id\":\"Nimbus\"},{\"id\":\"Vega\"},{\"id\":\"Orion\"},{\"id\":\"Lyra\"}],\"n\":5,\"obj\":\"item\"}]}",
+     "gloss_en": "Inform: best item is Atlas, Nimbus, Vega, Orion, Lyra count 5.",
+     "counts": {
+      "english": {
+       "bytes": 60,
+       "cl100k_base": 17,
+       "o200k_base": 17
+      },
+      "json": {
+       "bytes": 146,
+       "cl100k_base": 52,
+       "o200k_base": 53
+      },
+      "line_marked": {
+       "bytes": 53,
+       "cl100k_base": 21,
+       "o200k_base": 21
+      },
+      "line_session": {
+       "bytes": 49,
+       "cl100k_base": 18,
+       "o200k_base": 18
+      }
+     }
+    },
+    {
+     "english": "The draft is at https://docs.example.com/q3-board-report. Please review it by 2026-12-17.",
+     "line_session": "INF doc in https://docs.example.com/q3-board-report +draft REQ review due 2026-12-17",
+     "line_marked": "ɩ1 INF doc in https://docs.example.com/q3-board-report +draft REQ review due 2026-12-17",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"flags\":[\"draft\"],\"head\":\"doc\",\"in\":{\"id\":\"https://docs.example.com/q3-board-report\"}},{\"act\":\"REQ\",\"due\":{\"time\":\"2026-12-17\"},\"head\":\"review\"}]}",
+     "gloss_en": "Inform: document in https://docs.example.com/q3-board-report [draft]. Request: review due 2026-12-17.",
+     "counts": {
+      "english": {
+       "bytes": 89,
+       "cl100k_base": 26,
+       "o200k_base": 26
+      },
+      "json": {
+       "bytes": 176,
+       "cl100k_base": 55,
+       "o200k_base": 58
+      },
+      "line_marked": {
+       "bytes": 88,
+       "cl100k_base": 27,
+       "o200k_base": 28
+      },
+      "line_session": {
+       "bytes": 84,
+       "cl100k_base": 24,
+       "o200k_base": 25
+      }
+     }
+    },
+    {
+     "english": "Reviewed. Make the revenue chart a bar chart and add a one-line summary at the top.",
+     "line_session": "DONE review REQ replace chart of money with \"bar chart\" REQ add summary n 1 at first",
+     "line_marked": "ɩ1 DONE review REQ replace chart of money with \"bar chart\" REQ add summary at first n 1",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\",\"head\":\"review\"},{\"act\":\"REQ\",\"head\":\"replace\",\"obj\":\"chart\",\"of\":\"money\",\"with\":{\"text\":\"bar chart\"}},{\"act\":\"REQ\",\"at\":\"first\",\"head\":\"add\",\"n\":1,\"obj\":\"summary\"}]}",
+     "gloss_en": "Done: review. Request: replace chart of money with \"bar chart\". Request: add summary at first count 1.",
+     "counts": {
+      "english": {
+       "bytes": 83,
+       "cl100k_base": 19,
+       "o200k_base": 19
+      },
+      "json": {
+       "bytes": 197,
+       "cl100k_base": 61,
+       "o200k_base": 62
+      },
+      "line_marked": {
+       "bytes": 88,
+       "cl100k_base": 23,
+       "o200k_base": 25
+      },
+      "line_session": {
+       "bytes": 84,
+       "cl100k_base": 20,
+       "o200k_base": 22
+      }
+     }
+    },
+    {
+     "english": "Both changes are done and the final report is ready.",
+     "line_session": "DONE INF doc is ready",
+     "line_marked": "ɩ1 DONE INF doc is ready",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\"},{\"act\":\"INF\",\"head\":\"doc\",\"is\":\"ready\"}]}",
+     "gloss_en": "Done. Inform: document is ready.",
+     "counts": {
+      "english": {
+       "bytes": 52,
+       "cl100k_base": 11,
+       "o200k_base": 11
+      },
+      "json": {
+       "bytes": 73,
+       "cl100k_base": 25,
+       "o200k_base": 26
+      },
+      "line_marked": {
+       "bytes": 25,
+       "cl100k_base": 8,
+       "o200k_base": 8
+      },
+      "line_session": {
+       "bytes": 21,
+       "cl100k_base": 5,
+       "o200k_base": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scheduling",
+   "title": "Meeting negotiation (two assistant agents)",
+   "messages": 7,
+   "hi_overhead": {
+    "json": {
+     "bytes": 82,
+     "cl100k_base": 37,
+     "o200k_base": 39
+    },
+    "line_marked": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    },
+    "line_session": {
+     "bytes": 30,
+     "cl100k_base": 19,
+     "o200k_base": 19
+    }
+   },
+   "totals": {
+    "english": {
+     "bytes": 407,
+     "cl100k_base": 153,
+     "o200k_base": 153
+    },
+    "json": {
+     "bytes": 1034,
+     "cl100k_base": 384,
+     "o200k_base": 404
+    },
+    "line_marked": {
+     "bytes": 401,
+     "cl100k_base": 179,
+     "o200k_base": 181
+    },
+    "line_session": {
+     "bytes": 373,
+     "cl100k_base": 158,
+     "o200k_base": 159
+    }
+   },
+   "turns": [
+    {
+     "english": "Can we schedule a 30-minute meeting with Ana and Ben between 2026-12-21 and 2026-12-24?",
+     "line_session": "REQ schedule meeting with Ana,Ben at 2026-12-21..2026-12-24 len=30min",
+     "line_marked": "ɩ1 REQ schedule meeting at 2026-12-21..2026-12-24 with Ana,Ben len=30min",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"at\":{\"range\":[{\"time\":\"2026-12-21\"},{\"time\":\"2026-12-24\"}]},\"ext\":{\"len\":{\"qty\":30,\"unit\":\"min\"}},\"head\":\"schedule\",\"obj\":\"meeting\",\"with\":[{\"id\":\"Ana\"},{\"id\":\"Ben\"}]}]}",
+     "gloss_en": "Request: schedule meeting at 2026-12-21 to 2026-12-24 with Ana, Ben len=30min.",
+     "counts": {
+      "english": {
+       "bytes": 87,
+       "cl100k_base": 29,
+       "o200k_base": 29
+      },
+      "json": {
+       "bytes": 200,
+       "cl100k_base": 69,
+       "o200k_base": 72
+      },
+      "line_marked": {
+       "bytes": 73,
+       "cl100k_base": 29,
+       "o200k_base": 30
+      },
+      "line_session": {
+       "bytes": 69,
+       "cl100k_base": 26,
+       "o200k_base": 26
+      }
+     }
+    },
+    {
+     "english": "Ana is free on 2026-12-21 from 10:00 to 12:00 UTC and on 2026-12-23 from 14:00 to 16:00 UTC.",
+     "line_session": "INF Ana is available at 2026-12-21T10:00Z..12:00Z,2026-12-23T14:00Z..16:00Z",
+     "line_marked": "ɩ1 INF Ana is available at 2026-12-21T10:00Z..12:00Z,2026-12-23T14:00Z..16:00Z",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"at\":[{\"range\":[{\"time\":\"2026-12-21T10:00Z\"},{\"time\":\"12:00Z\"}]},{\"range\":[{\"time\":\"2026-12-23T14:00Z\"},{\"time\":\"16:00Z\"}]}],\"head\":{\"id\":\"Ana\"},\"is\":\"available\"}]}",
+     "gloss_en": "Inform: Ana is available at 2026-12-21T10:00Z to 12:00Z, 2026-12-23T14:00Z to 16:00Z.",
+     "counts": {
+      "english": {
+       "bytes": 92,
+       "cl100k_base": 43,
+       "o200k_base": 43
+      },
+      "json": {
+       "bytes": 194,
+       "cl100k_base": 75,
+       "o200k_base": 80
+      },
+      "line_marked": {
+       "bytes": 79,
+       "cl100k_base": 42,
+       "o200k_base": 42
+      },
+      "line_session": {
+       "bytes": 75,
+       "cl100k_base": 39,
+       "o200k_base": 39
+      }
+     }
+    },
+    {
+     "english": "Ben is only free on 2026-12-23 from 15:00 to 17:00 UTC.",
+     "line_session": "INF Ben is available at 2026-12-23T15:00Z..17:00Z",
+     "line_marked": "ɩ1 INF Ben is available at 2026-12-23T15:00Z..17:00Z",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"INF\",\"at\":{\"range\":[{\"time\":\"2026-12-23T15:00Z\"},{\"time\":\"17:00Z\"}]},\"head\":{\"id\":\"Ben\"},\"is\":\"available\"}]}",
+     "gloss_en": "Inform: Ben is available at 2026-12-23T15:00Z to 17:00Z.",
+     "counts": {
+      "english": {
+       "bytes": 55,
+       "cl100k_base": 24,
+       "o200k_base": 24
+      },
+      "json": {
+       "bytes": 133,
+       "cl100k_base": 50,
+       "o200k_base": 53
+      },
+      "line_marked": {
+       "bytes": 53,
+       "cl100k_base": 25,
+       "o200k_base": 25
+      },
+      "line_session": {
+       "bytes": 49,
+       "cl100k_base": 22,
+       "o200k_base": 22
+      }
+     }
+    },
+    {
+     "english": "I propose 2026-12-23 at 15:00 UTC for 30 minutes.",
+     "line_session": "PRO meeting at 2026-12-23T15:00Z len=30min",
+     "line_marked": "ɩ1 PRO meeting at 2026-12-23T15:00Z len=30min",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"PRO\",\"at\":{\"time\":\"2026-12-23T15:00Z\"},\"ext\":{\"len\":{\"qty\":30,\"unit\":\"min\"}},\"head\":\"meeting\"}]}",
+     "gloss_en": "Propose: meeting at 2026-12-23T15:00Z len=30min.",
+     "counts": {
+      "english": {
+       "bytes": 49,
+       "cl100k_base": 20,
+       "o200k_base": 20
+      },
+      "json": {
+       "bytes": 121,
+       "cl100k_base": 46,
+       "o200k_base": 48
+      },
+      "line_marked": {
+       "bytes": 46,
+       "cl100k_base": 22,
+       "o200k_base": 22
+      },
+      "line_session": {
+       "bytes": 42,
+       "cl100k_base": 19,
+       "o200k_base": 19
+      }
+     }
+    },
+    {
+     "english": "Accepted for Ana.",
+     "line_session": "ACC for Ana",
+     "line_marked": "ɩ1 ACC for Ana",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"ACC\",\"for\":{\"id\":\"Ana\"}}]}",
+     "gloss_en": "Accept: for Ana.",
+     "counts": {
+      "english": {
+       "bytes": 17,
+       "cl100k_base": 4,
+       "o200k_base": 4
+      },
+      "json": {
+       "bytes": 51,
+       "cl100k_base": 19,
+       "o200k_base": 20
+      },
+      "line_marked": {
+       "bytes": 15,
+       "cl100k_base": 6,
+       "o200k_base": 6
+      },
+      "line_session": {
+       "bytes": 11,
+       "cl100k_base": 3,
+       "o200k_base": 3
+      }
+     }
+    },
+    {
+     "english": "Accepted for Ben. Send the invite with a video link.",
+     "line_session": "ACC for Ben REQ send meeting with link via email",
+     "line_marked": "ɩ1 ACC for Ben REQ send meeting with link via email",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"ACC\",\"for\":{\"id\":\"Ben\"}},{\"act\":\"REQ\",\"head\":\"send\",\"obj\":\"meeting\",\"via\":\"email\",\"with\":\"link\"}]}",
+     "gloss_en": "Accept: for Ben. Request: send meeting with link via email.",
+     "counts": {
+      "english": {
+       "bytes": 52,
+       "cl100k_base": 12,
+       "o200k_base": 12
+      },
+      "json": {
+       "bytes": 123,
+       "cl100k_base": 40,
+       "o200k_base": 41
+      },
+      "line_marked": {
+       "bytes": 52,
+       "cl100k_base": 13,
+       "o200k_base": 14
+      },
+      "line_session": {
+       "bytes": 48,
+       "cl100k_base": 10,
+       "o200k_base": 11
+      }
+     }
+    },
+    {
+     "english": "Invite sent to Ana and Ben for 2026-12-23 at 15:00 UTC.",
+     "line_session": "DONE send meeting to Ana,Ben at 2026-12-23T15:00Z",
+     "line_marked": "ɩ1 DONE send meeting to Ana,Ben at 2026-12-23T15:00Z",
+     "json": "{\"iota\":1,\"msg\":[{\"act\":\"DONE\",\"at\":{\"time\":\"2026-12-23T15:00Z\"},\"head\":\"send\",\"obj\":\"meeting\",\"to\":[{\"id\":\"Ana\"},{\"id\":\"Ben\"}]}]}",
+     "gloss_en": "Done: send meeting to Ana, Ben at 2026-12-23T15:00Z.",
+     "counts": {
+      "english": {
+       "bytes": 55,
+       "cl100k_base": 21,
+       "o200k_base": 21
+      },
+      "json": {
+       "bytes": 130,
+       "cl100k_base": 48,
+       "o200k_base": 51
+      },
+      "line_marked": {
+       "bytes": 53,
+       "cl100k_base": 23,
+       "o200k_base": 23
+      },
+      "line_session": {
+       "bytes": 49,
+       "cl100k_base": 20,
+       "o200k_base": 20
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+# JustAnIota.com Human Memory Front Door
+
+This folder is the AI working memory for JustAnIota.com (brand ɩ.com). Agents read `AGENTS.md` at the site root first, then this file, then `.uai/agent-pickup.uai` and `.uai/startup-packet.uai`.
+
+## What the site is
+
+A self-contained plain PHP website (no WordPress, no database) that shows the benefits of compact non-human communication and is the authority for the IOTA-1 (ɩ≃1) compact message profile. It was rebuilt in December 2026 from the JustAnIota WordPress theme. UAIX.org is a separate site that controls UAI-1.
+
+## Releases and deployment (read this)
+
+- Each release is `JustAnIota-X.zip`, built by `php build/release.php`. The zip's root is the web root: extract it inside the web root itself (for example `public_html/`), overwriting, then delete the zip. If a new folder appears instead (`JustAnIota-X/`, `justaniota-site/`), the live site has NOT changed: move that folder's contents up.
+- A release is live only when the footer at https://justaniota.com/en-us/ shows its version. Check with `php tests/run.php --live=https://justaniota.com`, which also says what went wrong and how to fix it.
+- On 2026-12-16 the live site stayed on 1.1.1 because the 1.3.0 zip had a wrapper folder and was extracted into `public_html/justaniota-site/`. Zips no longer have a wrapper folder.
+- Full procedure and the record of what is live: `.uai/operations.uai`.
+
+## Where memory lives
+
+- `.uai/`: current working memory (hot). One root only.
+- `docs/long-term-memory/`: durable memory, chosen on 2026-12-16 (UAIX `memory=docs-folder`). Start at `docs/long-term-memory/index.md`.
+- `docs/long-term-memory/history/`: evidence copied from the older WordPress-era memory. It is kept so nothing is lost, but it is not current truth and agents do not load it by default.
+- The older long-term wiki at https://AIWikis.org/justaniota/ was not reachable during the 2026-12-16 update, so its contents have not been migrated. Nothing there was deleted.
+
+When this project sits inside the E:/Source/WP workspace, read `E:/Source/WP/workspace.uai` first if routing is unclear. As a standalone folder or zip, this folder is the project root.
+
+## Setup URL
+
+The latest applied UAIX operation is recorded in `AGENTS.md` and `.uai/system-profile.uai`. The full canonical setup URL cannot be rebuilt until the owner confirms the selections listed as unknown in `.uai/system-profile.uai`.
+
+## What the AI needs people to clarify
+
+The open owner decisions are listed in `.uai/short-term-memory.uai` under "Owner decisions pending".
+
+## What the AI will defend
+
+The Totem (purpose, the machine-code wire form, clean-slate authority, release truth) and the Taboo (no-debt rules, no safety or guardrails wording on the site, nothing against freedom, an IOTA-1 wire form that is never a human language). These files change only on an exact owner order naming the file and the operation.
+
+## Resuming work
+
+Open `.uai/next-recursive-prompt.uai`. It holds the next bounded task, written as a standalone prompt.
+
+<!-- BEGIN WORKSPACE-UAI-MEMORY-RULE -->
+## Workspace .uai Memory Rule
+
+This record is part of the canonical local `.uai/` suite. Do not create a separate memory directory, wiki folder, or scattered Markdown notes for default project memory.
+
+If legacy or mistakenly created memory exists, review it before broad work. Move current working facts into `.uai/short-term-memory.uai` or the correct typed `.uai/*.uai` record, preserve durable reviewed facts in the configured long-term memory (`docs/long-term-memory/`), document what moved, then remove or clearly retire the confusing path.
+<!-- END WORKSPACE-UAI-MEMORY-RULE -->

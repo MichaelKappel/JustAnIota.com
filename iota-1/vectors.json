@@ -1,0 +1,1253 @@
+{
+ "format": "jai.iota-1.vectors.v1",
+ "iota": "1.0.0-alpha.2",
+ "registry": "core@1",
+ "about": "Conformance vectors for IOTA-1 1.0.0-alpha.2. Kinds: parse (line to L1, canonical line, digest, gloss), json (L1 to line), error (first error code), validate (issue codes), session (issue codes per message). Digests are SHA-256 of the RFC 8785 form of the L1 envelope.",
+ "vectors": [
+  {
+   "id": "P01",
+   "kind": "parse",
+   "input": "ɩ1 REQ review result by human before release",
+   "line": "ɩ1 REQ review result by human before release",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "review",
+      "obj": "result",
+      "by": "human",
+      "before": "release"
+     }
+    ]
+   },
+   "digest": "sha256:09ead65f7ea00bc697e01883da38adbde9598b56f86d3e1da4abefdc1eba3c35",
+   "gloss_en": "Request: review result by human before release.",
+   "gloss_zh": "请求：审查结果，由人类，在发布之前。",
+   "note": "Head, object, two roles."
+  },
+  {
+   "id": "P02",
+   "kind": "parse",
+   "input": "ɩ1 ASK status of job-4821 is ? | id=m2",
+   "line": "ɩ1 ASK status of job-4821 is ? | id=m2",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "ASK",
+      "head": "status",
+      "of": {
+       "id": "job-4821"
+      },
+      "is": null
+     }
+    ],
+    "id": "m2"
+   },
+   "digest": "sha256:5e700042d85360ac17e679e3d7c15e2e78ddb02d7e3187f5625120569c63d96f",
+   "gloss_en": "Question: status of job-4821 is ? (id m2)",
+   "gloss_zh": "询问：状态，属于job-4821，是？（编号m2）",
+   "note": "? marks the asked slot; L1 writes it as null."
+  },
+  {
+   "id": "P03",
+   "kind": "parse",
+   "input": "ɩ1 INF job-4821 is running eta 17:30Z prog 62% | re=m2",
+   "line": "ɩ1 INF job-4821 is running eta 17:30Z prog 62% | re=m2",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": {
+       "id": "job-4821"
+      },
+      "is": "running",
+      "eta": {
+       "time": "17:30Z"
+      },
+      "prog": {
+       "qty": 62,
+       "unit": "%"
+      }
+     }
+    ],
+    "re": "m2"
+   },
+   "digest": "sha256:3582d955d56892c867269e02944c054db6ef44f67b33b2e523c6990d36ef2bee",
+   "gloss_en": "Inform: job-4821 is running expected 17:30Z progress 62%. (reply to m2)",
+   "note": "Identifier head (no # needed: it contains a hyphen), time and quantity literals."
+  },
+  {
+   "id": "P04",
+   "kind": "parse",
+   "input": "ɩ1 REQ run test in feature-x REQ report fail to me due 17:00Z | id=m1",
+   "line": "ɩ1 REQ run test in feature-x REQ report fail to me due 17:00Z | id=m1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "run",
+      "obj": "test",
+      "in": {
+       "id": "feature-x"
+      }
+     },
+     {
+      "act": "REQ",
+      "head": "report",
+      "obj": "fail",
+      "to": "me",
+      "due": {
+       "time": "17:00Z"
+      }
+     }
+    ],
+    "id": "m1"
+   },
+   "digest": "sha256:f22cbb64d91dc8ddf110a6b3b346c0d2694e1a95a9d174ded237fafb34033d5b",
+   "gloss_en": "Request: run test in feature-x. Request: report failed to me due 17:00Z. (id m1)",
+   "note": "Two statements: each act word starts a new statement."
+  },
+  {
+   "id": "P05",
+   "kind": "parse",
+   "input": "ɩ1 DONE test is fail n 3 INF fail of test is #test_login_timeout,#test_cache_eviction | re=m1",
+   "line": "ɩ1 DONE test is fail n 3 INF fail of test is #test_login_timeout,#test_cache_eviction | re=m1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "DONE",
+      "head": "test",
+      "is": "fail",
+      "n": 3
+     },
+     {
+      "act": "INF",
+      "head": "fail",
+      "of": "test",
+      "is": [
+       {
+        "id": "test_login_timeout"
+       },
+       {
+        "id": "test_cache_eviction"
+       }
+      ]
+     }
+    ],
+    "re": "m1"
+   },
+   "digest": "sha256:a2d4b38826f988f1081804ad63580db185bc78e4c01e4d735d51a44175ed1b03",
+   "note": "Identifiers shaped like registry codes keep the #."
+  },
+  {
+   "id": "P06",
+   "kind": "parse",
+   "input": "ɩ1 INF note is \"Grüße, \\\"quoted\\\"\\n两行\" | id=n1",
+   "line": "ɩ1 INF note is \"Grüße, \\\"quoted\\\"\\n两行\" | id=n1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "note",
+      "is": {
+       "text": "Grüße, \"quoted\"\n两行"
+      }
+     }
+    ],
+    "id": "n1"
+   },
+   "digest": "sha256:aa79f018553b7a0a23da697d93c14a2b3fc5970a2bd54361fef6bd3e5d7df45b",
+   "note": "Text literals use JSON string rules and keep any Unicode."
+  },
+  {
+   "id": "P07",
+   "kind": "parse",
+   "input": "ɩ1 REQ !deploy prod before 2026-12-20 cost=12.5usd +urgent | id=d1",
+   "line": "ɩ1 REQ !deploy prod before 2026-12-20 cost=12.5usd +urgent | id=d1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "deploy",
+      "neg": true,
+      "obj": "prod",
+      "before": {
+       "time": "2026-12-20"
+      },
+      "ext": {
+       "cost": {
+        "qty": 12.5,
+        "unit": "usd"
+       }
+      },
+      "flags": [
+       "urgent"
+      ]
+     }
+    ],
+    "id": "d1"
+   },
+   "digest": "sha256:b4df9e7d36d5aa60e3b3ee13bc87bcbe6b1fe8649132e18c33af8715530c0cf2",
+   "gloss_en": "Request: not deploy production before 2026-12-20 cost=12.5usd [urgent]. (id d1)",
+   "note": "Negation, date, extension key, flag."
+  },
+  {
+   "id": "P08",
+   "kind": "parse",
+   "input": "ɩ1 REQ review (result of check) by human",
+   "line": "ɩ1 REQ review (result of check) by human",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "review",
+      "obj": {
+       "head": "result",
+       "of": "check"
+      },
+      "by": "human"
+     }
+    ]
+   },
+   "digest": "sha256:282bae10e02ec3c9ee6fcb77b75a5df0a190fb52aa72cea5056cf7aa82260512",
+   "gloss_en": "Request: review (result of check) by human.",
+   "note": "Nested frame."
+  },
+  {
+   "id": "P09",
+   "kind": "parse",
+   "input": "ɩ1 DEF $j job-4821 DEF x.triage \"sort issues by urgency\"",
+   "line": "ɩ1 DEF $j job-4821 DEF x.triage \"sort issues by urgency\"",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "DEF",
+      "head": {
+       "alias": "j"
+      },
+      "obj": {
+       "id": "job-4821"
+      }
+     },
+     {
+      "act": "DEF",
+      "head": "x.triage",
+      "obj": {
+       "text": "sort issues by urgency"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:fdb4d9ed92b4e84ee5d33d96bb13833ff25420dde44592c50a6dc02398c36ea8",
+   "note": "Session alias and session concept."
+  },
+  {
+   "id": "P10",
+   "kind": "parse",
+   "input": "ɩ1 HI | id=h1 from=agent-a to=agent-b v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text tp=00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01 hop=0",
+   "line": "ɩ1 HI | id=h1 from=agent-a to=agent-b v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text tp=00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01 hop=0",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "HI"
+     }
+    ],
+    "id": "h1",
+    "from": "agent-a",
+    "to": "agent-b",
+    "v": "1.0.0-alpha.2",
+    "reg": [
+     "core@1"
+    ],
+    "lvl": [
+     "line",
+     "json",
+     "text"
+    ],
+    "tp": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+    "hop": 0
+   },
+   "digest": "sha256:aa9a2de2adcecb7149a4ad35499a5d6792efc6a8c287068b301ed0e413044ffc",
+   "note": "HI with every header field type."
+  },
+  {
+   "id": "P11",
+   "kind": "parse",
+   "input": "ɩ1 ERR unknown_concept is \"triage\" | re=m4",
+   "line": "ɩ1 ERR unknown_concept is \"triage\" | re=m4",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "ERR",
+      "head": "unknown_concept",
+      "is": {
+       "text": "triage"
+      }
+     }
+    ],
+    "re": "m4"
+   },
+   "digest": "sha256:23c0a2264b261c7bc3a962138c38237852216c3d1b32fe76180f0858618e034e",
+   "gloss_en": "Error: unknown concept is \"triage\". (reply to m4)",
+   "gloss_zh": "错误：未知概念，是\"triage\"。（回复m4）"
+  },
+  {
+   "id": "P12",
+   "kind": "parse",
+   "input": "ɩ1 INF check is true conf 0.92 | id=c1",
+   "line": "ɩ1 INF check is true conf 0.92 | id=c1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "check",
+      "is": true,
+      "conf": 0.92
+     }
+    ],
+    "id": "c1"
+   },
+   "digest": "sha256:732edd0e79641fe3f9047cf955694fd303540469ad2aab2ae13fda4fabeac6dc"
+  },
+  {
+   "id": "P13",
+   "kind": "parse",
+   "input": "ɩ1 ASK done ^m2",
+   "line": "ɩ1 ASK done ^m2",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "ASK",
+      "head": "done",
+      "obj": {
+       "ref": "m2"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:b9c933a8d53f01956561259bd550de497f9a1500c86e77b535625e69d181b617",
+   "gloss_en": "Question: done ^m2?",
+   "note": "Yes/no question: no slot."
+  },
+  {
+   "id": "P14",
+   "kind": "parse",
+   "input": "REQ test",
+   "line": "ɩ1 REQ test",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "test"
+     }
+    ]
+   },
+   "digest": "sha256:781b7cf651e2e2001a2ce82be5e36d553364855da62b4b9a813e5001055094dc",
+   "note": "The marker may be omitted in a negotiated channel; the canonical form always has it."
+  },
+  {
+   "id": "P15",
+   "kind": "parse",
+   "input": "ɩ1 PRO option is \"a\",\"b\" ACC ^m3 | re=m3",
+   "line": "ɩ1 PRO option is \"a\",\"b\" ACC ^m3 | re=m3",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "PRO",
+      "head": "option",
+      "is": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "b"
+       }
+      ]
+     },
+     {
+      "act": "ACC",
+      "head": {
+       "ref": "m3"
+      }
+     }
+    ],
+    "re": "m3"
+   },
+   "digest": "sha256:aec4d71e1acffae0230860b44977719c6e02a7d55bbc5f0e2380dba93c1cc693"
+  },
+  {
+   "id": "P16",
+   "kind": "parse",
+   "input": "ɩ1 BYE",
+   "line": "ɩ1 BYE",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "BYE"
+     }
+    ]
+   },
+   "digest": "sha256:627a63bf3a7d8c193cb83d0fd414dbbecfbc801b4ef19b035992500c9cae8a1c",
+   "gloss_en": "Bye.",
+   "gloss_zh": "再见。"
+  },
+  {
+   "id": "P17",
+   "kind": "parse",
+   "input": "ɩ1 INF Ana is available at 2026-12-21T10:00Z..12:00Z,2026-12-23T14:00Z..16:00Z",
+   "line": "ɩ1 INF Ana is available at 2026-12-21T10:00Z..12:00Z,2026-12-23T14:00Z..16:00Z",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": {
+       "id": "Ana"
+      },
+      "is": "available",
+      "at": [
+       {
+        "range": [
+         {
+          "time": "2026-12-21T10:00Z"
+         },
+         {
+          "time": "12:00Z"
+         }
+        ]
+       },
+       {
+        "range": [
+         {
+          "time": "2026-12-23T14:00Z"
+         },
+         {
+          "time": "16:00Z"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:7fee06a900c0e6ea1d8662be2f48a9326e324aad7a1f8840bf40be76d5cbb482",
+   "gloss_en": "Inform: Ana is available at 2026-12-21T10:00Z to 12:00Z, 2026-12-23T14:00Z to 16:00Z.",
+   "note": "Ranges; a date-time range may end at a time on the same day. Capitalized names need no #."
+  },
+  {
+   "id": "P18",
+   "kind": "parse",
+   "input": "ɩ1 REQ schedule meeting with Ana,Ben at 2026-12-21..2026-12-24 len=30min n 1..2",
+   "line": "ɩ1 REQ schedule meeting at 2026-12-21..2026-12-24 with Ana,Ben n 1..2 len=30min",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "schedule",
+      "obj": "meeting",
+      "with": [
+       {
+        "id": "Ana"
+       },
+       {
+        "id": "Ben"
+       }
+      ],
+      "at": {
+       "range": [
+        {
+         "time": "2026-12-21"
+        },
+        {
+         "time": "2026-12-24"
+        }
+       ]
+      },
+      "n": {
+       "range": [
+        1,
+        2
+       ]
+      },
+      "ext": {
+       "len": {
+        "qty": 30,
+        "unit": "min"
+       }
+      }
+     }
+    ]
+   },
+   "digest": "sha256:4a9eb20c607375e852d09842530293cc9869c7ef859f81b47dda7c9a001ac02c",
+   "note": "Date and number ranges."
+  },
+  {
+   "id": "P19",
+   "kind": "parse",
+   "input": "ɩ1 INF doc in https://docs.example.com/q3-board-report +draft REQ review due 2026-12-17",
+   "line": "ɩ1 INF doc in https://docs.example.com/q3-board-report +draft REQ review due 2026-12-17",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "doc",
+      "in": {
+       "id": "https://docs.example.com/q3-board-report"
+      },
+      "flags": [
+       "draft"
+      ]
+     },
+     {
+      "act": "REQ",
+      "head": "review",
+      "due": {
+       "time": "2026-12-17"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:d845a249e28b88641f53c626fd899ab80f89e870b854df472353b1fb9e439338",
+   "note": "A plain URL is an identifier; URLs with ? & = % need a text literal."
+  },
+  {
+   "id": "P20",
+   "kind": "parse",
+   "input": "ɩ1 INF check is NaN",
+   "line": "ɩ1 INF check is NaN",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "check",
+      "is": {
+       "id": "NaN"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:36c4617e908de2c0fb5d07bfdbab8929905620487c149ed2a9ed45bd83ca4e5d",
+   "note": "There is no NaN or Infinity number in IOTA-1; as bare words they are identifiers."
+  },
+  {
+   "id": "C01",
+   "kind": "parse",
+   "input": "ɩ1   REQ  review result before release by human",
+   "line": "ɩ1 REQ review result by human before release",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "review",
+      "obj": "result",
+      "by": "human",
+      "before": "release"
+     }
+    ]
+   },
+   "digest": "sha256:09ead65f7ea00bc697e01883da38adbde9598b56f86d3e1da4abefdc1eba3c35",
+   "note": "Roles are written in registry order; extra spaces collapse."
+  },
+  {
+   "id": "C02",
+   "kind": "parse",
+   "input": "ɩ1 REQ deploy +urgent zeta=1 alpha=2 +async",
+   "line": "ɩ1 REQ deploy alpha=2 zeta=1 +async +urgent",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "deploy",
+      "ext": {
+       "alpha": 2,
+       "zeta": 1
+      },
+      "flags": [
+       "async",
+       "urgent"
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:dc15960cdfb143bddba78e0af395adf14b05df83a9a918d77971e97dd678b74c",
+   "note": "Extension keys and flags sort."
+  },
+  {
+   "id": "C03",
+   "kind": "parse",
+   "input": "ɩ1 INF ok | re=m1 id=m2",
+   "line": "ɩ1 INF ok | id=m2 re=m1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "ok"
+     }
+    ],
+    "id": "m2",
+    "re": "m1"
+   },
+   "digest": "sha256:73a5a80e161a38c5f2bc55d8d52795cb819c8244f5092a4b8478a679ce58226c",
+   "note": "Header fields in fixed order."
+  },
+  {
+   "id": "C04",
+   "kind": "parse",
+   "input": "REQ test REQ build|id=m1",
+   "line": "ɩ1 REQ test REQ build | id=m1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "test"
+     },
+     {
+      "act": "REQ",
+      "head": "build"
+     }
+    ],
+    "id": "m1"
+   },
+   "digest": "sha256:2986764025c08274ead315013966c78677bba9f928dda421533514e7c701624f"
+  },
+  {
+   "id": "C05",
+   "kind": "parse",
+   "input": "ɩ1 INF note is \"café\"",
+   "line": "ɩ1 INF note is \"café\"",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "note",
+      "is": {
+       "text": "café"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:136c6907a201bb639074dbebfdabe8fec60c6a5a1b9f4ab17474d932c625a88a",
+   "warnings": [
+    "not_nfc"
+   ],
+   "note": "Lines are NFC; the canonical form normalizes."
+  },
+  {
+   "id": "C06",
+   "kind": "parse",
+   "input": "ɩ1\tREQ\ttest\tby agent",
+   "line": "ɩ1 REQ test by agent",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "test",
+      "by": "agent"
+     }
+    ]
+   },
+   "digest": "sha256:3e85425bcbe0b6bd9eb2419922a282b0b8a67a2f112d851f5324dd59e2a23a2c",
+   "note": "Tabs count as spaces."
+  },
+  {
+   "id": "C07",
+   "kind": "parse",
+   "input": "ɩ1 INF #feature-x is #2026 by #Dana",
+   "line": "ɩ1 INF feature-x is #2026 by Dana",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": {
+       "id": "feature-x"
+      },
+      "is": {
+       "id": "2026"
+      },
+      "by": {
+       "id": "Dana"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:09b45fc3cfab92c47457166ac8f5690019e344ae2cb88fe6b534a7936b23295e",
+   "note": "# is dropped where the bare word can only be an identifier, and kept where it could be read as something else."
+  },
+  {
+   "id": "J01",
+   "kind": "json",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": {
+       "id": "job-4821"
+      },
+      "is": "running",
+      "prog": {
+       "qty": 62,
+       "unit": "%"
+      },
+      "eta": {
+       "time": "17:30Z"
+      }
+     }
+    ],
+    "re": "m2"
+   },
+   "line": "ɩ1 INF job-4821 is running eta 17:30Z prog 62% | re=m2",
+   "note": "Key order in L1 does not matter."
+  },
+  {
+   "id": "J02",
+   "kind": "json",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "flags": [
+       "urgent",
+       "async"
+      ],
+      "head": "review",
+      "obj": {
+       "head": "result",
+       "of": "check"
+      },
+      "by": [
+       "human",
+       "agent"
+      ]
+     }
+    ],
+    "id": "q1"
+   },
+   "line": "ɩ1 REQ review (result of check) by human,agent +async +urgent | id=q1"
+  },
+  {
+   "id": "J03",
+   "kind": "json",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "ASK",
+      "head": "cost",
+      "of": {
+       "alias": "j"
+      },
+      "is": null
+     }
+    ],
+    "hop": 2
+   },
+   "line": "ɩ1 ASK cost of $j is ? | hop=2"
+  },
+  {
+   "id": "E01",
+   "kind": "error",
+   "input": "ɩ1 REQ test n 1.50",
+   "error": "bad_number",
+   "note": "No trailing zeros."
+  },
+  {
+   "id": "E02",
+   "kind": "error",
+   "input": "ɩ1 REQ test n 01",
+   "error": "bad_number",
+   "note": "No leading zeros."
+  },
+  {
+   "id": "E03",
+   "kind": "error",
+   "input": "ɩ1 REQ test n 1e5",
+   "error": "bad_number",
+   "note": "No exponents."
+  },
+  {
+   "id": "E04",
+   "kind": "error",
+   "input": "ɩ1 REQ test by=human",
+   "error": "reserved_key",
+   "note": "Role words are never key=value."
+  },
+  {
+   "id": "E05",
+   "kind": "error",
+   "input": "IOTA1 REQ test",
+   "error": "bad_syntax",
+   "note": "The only marker is ɩ1."
+  },
+  {
+   "id": "E06",
+   "kind": "error",
+   "input": "ɩ1 FOO test",
+   "error": "unknown_act"
+  },
+  {
+   "id": "E07",
+   "kind": "error",
+   "input": "ɩ1 REQ review result test",
+   "error": "bad_syntax",
+   "note": "Only one positional object."
+  },
+  {
+   "id": "E08",
+   "kind": "error",
+   "input": "ɩ1 REQ test by human by agent",
+   "error": "duplicate_key",
+   "note": "Use a list: by human,agent."
+  },
+  {
+   "id": "E09",
+   "kind": "error",
+   "input": "ɩ1 REQ test | foo=1",
+   "error": "bad_meta"
+  },
+  {
+   "id": "E10",
+   "kind": "error",
+   "input": "ɩ1 REQ \"unterminated",
+   "error": "bad_literal"
+  },
+  {
+   "id": "E11",
+   "kind": "error",
+   "input": "ɩ1 REQ (result of check",
+   "error": "bad_syntax"
+  },
+  {
+   "id": "E12",
+   "kind": "error",
+   "input": "ɩ1 REQ test due 2026-02-30",
+   "error": "bad_literal",
+   "note": "Dates must exist."
+  },
+  {
+   "id": "E13",
+   "kind": "error",
+   "input": "ɩ1 REQ review frobnicate",
+   "error": "unknown_concept",
+   "note": "Never guess an unknown concept."
+  },
+  {
+   "id": "E14",
+   "kind": "error",
+   "input": "ɩ1 REQ test max 5parsecs",
+   "error": "unknown_unit"
+  },
+  {
+   "id": "E15",
+   "kind": "error",
+   "input": "ɩ1 INF test is ?",
+   "error": "bad_literal",
+   "note": "? only in ASK."
+  },
+  {
+   "id": "E16",
+   "kind": "error",
+   "input": "ɩ1 ERR test",
+   "error": "missing_part",
+   "note": "ERR needs an error code."
+  },
+  {
+   "id": "E17",
+   "kind": "error",
+   "input": "ɩ1 REQ $j",
+   "error": "unknown_alias"
+  },
+  {
+   "id": "E18",
+   "kind": "error",
+   "input": "ɩ1 REQ test | t=2026-12-15T10:00",
+   "error": "bad_meta",
+   "note": "t= needs a zone."
+  },
+  {
+   "id": "E19",
+   "kind": "error",
+   "input": "ɩ1 ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK ACK",
+   "error": "too_big"
+  },
+  {
+   "id": "E20",
+   "kind": "error",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "hello world"
+     }
+    ]
+   },
+   "error": "bad_literal",
+   "note": "Plain strings in L1 are registry codes."
+  },
+  {
+   "id": "E21",
+   "kind": "error",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "test",
+      "n": 1e+21
+     }
+    ]
+   },
+   "error": "bad_number",
+   "note": "Numbers must be plain decimals."
+  },
+  {
+   "id": "E22",
+   "kind": "error",
+   "input": {
+    "iota": 2,
+    "msg": [
+     {
+      "act": "REQ",
+      "head": "test"
+     }
+    ]
+   },
+   "error": "bad_syntax"
+  },
+  {
+   "id": "E24",
+   "kind": "error",
+   "input": "ɩ1 REQ",
+   "error": "missing_part"
+  },
+  {
+   "id": "E26",
+   "kind": "error",
+   "input": "ɩ1 REQ test | hop=256",
+   "error": "bad_meta"
+  },
+  {
+   "id": "E27",
+   "kind": "error",
+   "input": "ɩ1 REQ test n -0",
+   "error": "bad_number"
+  },
+  {
+   "id": "E29",
+   "kind": "error",
+   "input": "ɩ1 REQ test ; REQ build",
+   "error": "bad_syntax",
+   "note": "Act words separate statements; there is no ;."
+  },
+  {
+   "id": "E30",
+   "kind": "error",
+   "input": "ɩ1 REQ test max 5GB",
+   "error": "bad_literal",
+   "note": "Units are lowercase registry codes."
+  },
+  {
+   "id": "E31",
+   "kind": "error",
+   "input": "ɩ1 REQ test n 5..2",
+   "error": "bad_literal",
+   "note": "A range starts before it ends."
+  },
+  {
+   "id": "E32",
+   "kind": "error",
+   "input": "ɩ1 REQ review sales_q3.csv",
+   "error": "unknown_concept",
+   "note": "Lowercase a.b reads as a namespaced code; write #sales_q3.csv."
+  },
+  {
+   "id": "E33",
+   "kind": "error",
+   "input": "ɩ1 REQ meeting at 2026-12-21..12:00Z",
+   "error": "bad_literal",
+   "note": "Only a date-time may end at a time."
+  },
+  {
+   "id": "E28",
+   "kind": "error",
+   "input": "ɩ1 REQ test n 9007199254740993",
+   "error": "bad_number",
+   "note": "Integers beyond 2^53 lose precision; use text."
+  },
+  {
+   "id": "V01",
+   "kind": "validate",
+   "input": "ɩ1 REQ test due 17:00",
+   "issues": [
+    "no_tz"
+   ],
+   "ok": true
+  },
+  {
+   "id": "V02",
+   "kind": "validate",
+   "input": "ɩ1 INF note is \"a‮b\"",
+   "issues": [
+    "hidden_chars"
+   ],
+   "ok": true
+  },
+  {
+   "id": "V03",
+   "kind": "validate",
+   "input": "ɩ1 INF note is \"\"",
+   "issues": [
+    "pua_text"
+   ],
+   "ok": true
+  },
+  {
+   "id": "V04",
+   "kind": "validate",
+   "input": "ɩ1 INF \"free text summary\"",
+   "issues": [
+    "text_head"
+   ],
+   "ok": true
+  },
+  {
+   "id": "V05",
+   "kind": "validate",
+   "input": "ɩ1 REQ acme.rotate key | reg=core@1,acme@2",
+   "issues": [],
+   "ok": true,
+   "note": "Codes from a declared registry are accepted."
+  },
+  {
+   "id": "V06",
+   "kind": "validate",
+   "input": "ɩ1 REQ acme.rotate key",
+   "issues": [
+    "unknown_concept"
+   ],
+   "ok": false
+  },
+  {
+   "id": "V07",
+   "kind": "validate",
+   "input": "ɩ1 REQ +review test",
+   "issues": [
+    "unknown_concept"
+   ],
+   "ok": false,
+   "note": "Flags must be flag concepts."
+  },
+  {
+   "id": "V09",
+   "kind": "validate",
+   "input": "ɩ1 REQ Review result",
+   "issues": [
+    "case_mismatch"
+   ],
+   "ok": true,
+   "note": "Review is an identifier, not the code review."
+  },
+  {
+   "id": "V08",
+   "kind": "validate",
+   "input": "ɩ1 INF test | v=1.0.0-alpha.2",
+   "issues": [
+    "bad_meta"
+   ],
+   "ok": false,
+   "note": "v= only on HI."
+  },
+  {
+   "id": "S01",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 from=planner to=coder v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text",
+    "ɩ1 HI | id=h2 re=h1 from=coder to=planner v=1.0.0-alpha.2 reg=core@1 lvl=line,json",
+    "DEF $b feature-x DEF x.triage \"sort new issues by urgency\" | id=m1",
+    "REQ run test in $b REQ report fail to me due 17:00Z | id=m2",
+    "ACC ^m2 | id=m3 re=m2",
+    "{\"iota\": 1, \"msg\": [{\"act\": \"DONE\", \"head\": \"test\", \"is\": \"fail\", \"n\": 3}], \"id\": \"m4\", \"re\": \"m2\"}",
+    "{\"iota\": 1, \"msg\": [{\"act\": \"DONE\", \"head\": \"test\", \"is\": \"fail\", \"n\": 3}], \"id\": \"m5\", \"re\": \"m2\", \"dg\": \"cannot\"}",
+    "REQ x.triage issue | id=m6",
+    "REQ x.other issue | id=m7",
+    "ASK status of ^m99 is ? | id=m8",
+    "BYE | id=m9"
+   ],
+   "issues": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "silent_downgrade"
+    ],
+    [],
+    [],
+    [
+     "unknown_concept"
+    ],
+    [
+     "unknown_ref"
+    ],
+    []
+   ],
+   "note": "Negotiation, aliases, session concepts, stated downgrade, references, BYE."
+  },
+  {
+   "id": "S02",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 from=planner to=coder v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text",
+    "ɩ1 HI | id=h2 re=h1 from=coder to=planner v=1.0.0-alpha.2 reg=core@1 lvl=line,json",
+    "DEF $b feature-x | id=m1"
+   ],
+   "issues": [
+    [],
+    [],
+    []
+   ],
+   "level": "line",
+   "resolve": "REQ run test in $b",
+   "resolved": "ɩ1 REQ run test in feature-x",
+   "note": "Resolving aliases for archives."
+  },
+  {
+   "id": "S03",
+   "kind": "session",
+   "input": [
+    "REQ test"
+   ],
+   "issues": [
+    [
+     "no_marker"
+    ]
+   ],
+   "note": "Unmarked lines belong to channels opened with HI."
+  },
+  {
+   "id": "S04",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 from=planner to=coder v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text",
+    "ɩ1 HI | id=h2 re=h1 v=1.0.0-alpha.1 lvl=line"
+   ],
+   "issues": [
+    [],
+    [
+     "bad_version"
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 v=1.0.0-alpha.2 lvl=json",
+    "ɩ1 HI | id=h2 re=h1 v=1.0.0-alpha.2 lvl=line"
+   ],
+   "issues": [
+    [],
+    [
+     "bad_level"
+    ]
+   ]
+  },
+  {
+   "id": "S06",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 from=planner to=coder v=1.0.0-alpha.2 reg=core@1 lvl=line,json,text",
+    "ɩ1 HI | id=h2 re=h1 from=coder to=planner v=1.0.0-alpha.2 reg=core@1 lvl=line,json",
+    "ɩ1 INF ok | id=m1",
+    "ɩ1 INF ok | id=m1"
+   ],
+   "issues": [
+    [],
+    [],
+    [],
+    [
+     "conflict"
+    ]
+   ],
+   "note": "Message ids are unique in a session."
+  },
+  {
+   "id": "S08",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | v=1.0.0-alpha.2",
+    "HI",
+    "REQ run test in feature-x",
+    "ACC"
+   ],
+   "issues": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "level": "line",
+   "note": "Short form: the opener states the version; a bare HI accepts it with the default levels line,json."
+  },
+  {
+   "id": "S09",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI"
+   ],
+   "issues": [
+    [
+     "missing_part"
+    ]
+   ],
+   "note": "The HI that opens a session carries v=."
+  },
+  {
+   "id": "S07",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 v=1.0.0-alpha.2 lvl=line,json",
+    "ɩ1 HI | id=h2 re=h1 v=1.0.0-alpha.2 lvl=json",
+    "ɩ1 INF ok | id=m1"
+   ],
+   "issues": [
+    [],
+    [],
+    [
+     "bad_level"
+    ]
+   ],
+   "level": "json",
+   "note": "A peer that agreed to JSON only gets JSON."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+---
+uai: "1.0"
+type: test-plan
+status: active
+---
+
+# Test Plan
+
+- For changed PHP files, run php -l on the changed file set.
+- For IOTA-1 converter core changes, run `php wp-content/plugins/justaniota-iota1-converter/tests/run-tests.php`.
+- For WordPress behavior changes, use studio wp eval or studio wp commands when Studio CLI is available.
+- For frontend/theme changes, perform a browser smoke check against the Studio local URL after retrieving it from Studio.
+- For converter REST changes, smoke check registry, convert, decode, and validate endpoints through the running Studio URL when available.
+- For memory-file changes, validate JSON files and confirm expected UAI files are present.
+- Full release checks: not available - no deployment or release path has been documented.

@@ -1,0 +1,3101 @@
+{
+ "registry": "core",
+ "version": 1,
+ "id": "core@1",
+ "spec": "1.0.0-alpha.2",
+ "status": "alpha",
+ "rules": [
+  "Codes are never reused with a different meaning.",
+  "New versions only add codes; a message valid under core@N is valid under core@N+1.",
+  "Retired codes stay listed with status deprecated.",
+  "Glyphs are assigned Unicode code points used for display only; the line form always uses codes."
+ ],
+ "acts": [
+  {
+   "code": "HI",
+   "en": "Hello",
+   "zh": "你好",
+   "gloss": "Open a session and state version, registries and levels."
+  },
+  {
+   "code": "ASK",
+   "en": "Question",
+   "zh": "询问",
+   "gloss": "Ask for information. A ? value marks the slot to fill; no slot means a yes/no question."
+  },
+  {
+   "code": "REQ",
+   "en": "Request",
+   "zh": "请求",
+   "gloss": "Ask the receiver to do something."
+  },
+  {
+   "code": "INF",
+   "en": "Inform",
+   "zh": "告知",
+   "gloss": "State a fact or status."
+  },
+  {
+   "code": "PRO",
+   "en": "Propose",
+   "zh": "提议",
+   "gloss": "Offer a plan, value, or option for acceptance."
+  },
+  {
+   "code": "ACC",
+   "en": "Accept",
+   "zh": "接受",
+   "gloss": "Accept a request or proposal and commit to it."
+  },
+  {
+   "code": "REJ",
+   "en": "Reject",
+   "zh": "拒绝",
+   "gloss": "Decline a request or proposal, usually with because."
+  },
+  {
+   "code": "ACK",
+   "en": "Received",
+   "zh": "已收到",
+   "gloss": "Confirm receipt only; no commitment."
+  },
+  {
+   "code": "DONE",
+   "en": "Done",
+   "zh": "完成",
+   "gloss": "Report that a request was carried out, with results."
+  },
+  {
+   "code": "ERR",
+   "en": "Error",
+   "zh": "错误",
+   "gloss": "Report a protocol error or a failure; the head is an error code."
+  },
+  {
+   "code": "CAN",
+   "en": "Cancel",
+   "zh": "取消",
+   "gloss": "Withdraw an earlier request or proposal."
+  },
+  {
+   "code": "DEF",
+   "en": "Define",
+   "zh": "定义",
+   "gloss": "Define a session alias ($name) or a session concept (x.name)."
+  },
+  {
+   "code": "BYE",
+   "en": "Bye",
+   "zh": "再见",
+   "gloss": "Close the session; aliases and session concepts end."
+  }
+ ],
+ "roles": [
+  {
+   "code": "of",
+   "en": "of",
+   "zh": "属于",
+   "en_t": "of {}",
+   "zh_t": "属于{}",
+   "gloss": "The thing that the head or object belongs to or is a part or attribute of.",
+   "order": 1
+  },
+  {
+   "code": "is",
+   "en": "is",
+   "zh": "是",
+   "en_t": "is {}",
+   "zh_t": "是{}",
+   "gloss": "The value, state, or answer for the frame.",
+   "order": 2
+  },
+  {
+   "code": "by",
+   "en": "by",
+   "zh": "由",
+   "en_t": "by {}",
+   "zh_t": "由{}",
+   "gloss": "The party that does the action.",
+   "order": 3
+  },
+  {
+   "code": "to",
+   "en": "to",
+   "zh": "到",
+   "en_t": "to {}",
+   "zh_t": "到{}",
+   "gloss": "Recipient, destination, or new value.",
+   "order": 4
+  },
+  {
+   "code": "from",
+   "en": "from",
+   "zh": "从",
+   "en_t": "from {}",
+   "zh_t": "从{}",
+   "gloss": "Source, origin, or previous value.",
+   "order": 5
+  },
+  {
+   "code": "in",
+   "en": "in",
+   "zh": "在",
+   "en_t": "in {}",
+   "zh_t": "在{}中",
+   "gloss": "Location, container, scope, or environment.",
+   "order": 6
+  },
+  {
+   "code": "at",
+   "en": "at",
+   "zh": "于",
+   "en_t": "at {}",
+   "zh_t": "于{}",
+   "gloss": "A point in time or a position.",
+   "order": 7
+  },
+  {
+   "code": "with",
+   "en": "with",
+   "zh": "用",
+   "en_t": "with {}",
+   "zh_t": "用{}",
+   "gloss": "Instrument, attachment, or co-participant.",
+   "order": 8
+  },
+  {
+   "code": "via",
+   "en": "via",
+   "zh": "经由",
+   "en_t": "via {}",
+   "zh_t": "经由{}",
+   "gloss": "Channel or route.",
+   "order": 9
+  },
+  {
+   "code": "as",
+   "en": "as",
+   "zh": "作为",
+   "en_t": "as {}",
+   "zh_t": "作为{}",
+   "gloss": "Format, type, or capacity.",
+   "order": 10
+  },
+  {
+   "code": "for",
+   "en": "for",
+   "zh": "为了",
+   "en_t": "for {}",
+   "zh_t": "为了{}",
+   "gloss": "Beneficiary or purpose.",
+   "order": 11
+  },
+  {
+   "code": "about",
+   "en": "about",
+   "zh": "关于",
+   "en_t": "about {}",
+   "zh_t": "关于{}",
+   "gloss": "Topic.",
+   "order": 12
+  },
+  {
+   "code": "if",
+   "en": "if",
+   "zh": "如果",
+   "en_t": "if {}",
+   "zh_t": "如果{}",
+   "gloss": "Condition that must hold.",
+   "order": 13
+  },
+  {
+   "code": "because",
+   "en": "because",
+   "zh": "因为",
+   "en_t": "because {}",
+   "zh_t": "因为{}",
+   "gloss": "Reason.",
+   "order": 14
+  },
+  {
+   "code": "before",
+   "en": "before",
+   "zh": "之前",
+   "en_t": "before {}",
+   "zh_t": "在{}之前",
+   "gloss": "Must happen before this event or time.",
+   "order": 15
+  },
+  {
+   "code": "after",
+   "en": "after",
+   "zh": "之后",
+   "en_t": "after {}",
+   "zh_t": "在{}之后",
+   "gloss": "Must happen after this event or time.",
+   "order": 16
+  },
+  {
+   "code": "due",
+   "en": "due",
+   "zh": "截止",
+   "en_t": "due {}",
+   "zh_t": "截止{}",
+   "gloss": "Deadline.",
+   "order": 17
+  },
+  {
+   "code": "eta",
+   "en": "expected",
+   "zh": "预计",
+   "en_t": "expected {}",
+   "zh_t": "预计{}",
+   "gloss": "Expected time of completion or arrival.",
+   "order": 18
+  },
+  {
+   "code": "n",
+   "en": "count",
+   "zh": "数量",
+   "en_t": "count {}",
+   "zh_t": "数量{}",
+   "gloss": "Count.",
+   "order": 19
+  },
+  {
+   "code": "max",
+   "en": "at most",
+   "zh": "最多",
+   "en_t": "at most {}",
+   "zh_t": "最多{}",
+   "gloss": "Upper limit.",
+   "order": 20
+  },
+  {
+   "code": "min",
+   "en": "at least",
+   "zh": "至少",
+   "en_t": "at least {}",
+   "zh_t": "至少{}",
+   "gloss": "Lower limit.",
+   "order": 21
+  },
+  {
+   "code": "per",
+   "en": "per",
+   "zh": "每",
+   "en_t": "per {}",
+   "zh_t": "每{}",
+   "gloss": "Rate or distribution unit.",
+   "order": 22
+  },
+  {
+   "code": "prog",
+   "en": "progress",
+   "zh": "进度",
+   "en_t": "progress {}",
+   "zh_t": "进度{}",
+   "gloss": "Progress, as a percentage or fraction.",
+   "order": 23
+  },
+  {
+   "code": "pri",
+   "en": "priority",
+   "zh": "优先级",
+   "en_t": "priority {}",
+   "zh_t": "优先级{}",
+   "gloss": "Priority.",
+   "order": 24
+  },
+  {
+   "code": "conf",
+   "en": "confidence",
+   "zh": "置信度",
+   "en_t": "confidence {}",
+   "zh_t": "置信度{}",
+   "gloss": "Confidence from 0 to 1.",
+   "order": 25
+  }
+ ],
+ "units": [
+  {
+   "code": "ms",
+   "en": "milliseconds",
+   "zh": "毫秒"
+  },
+  {
+   "code": "s",
+   "en": "seconds",
+   "zh": "秒"
+  },
+  {
+   "code": "min",
+   "en": "minutes",
+   "zh": "分钟"
+  },
+  {
+   "code": "h",
+   "en": "hours",
+   "zh": "小时"
+  },
+  {
+   "code": "d",
+   "en": "days",
+   "zh": "天"
+  },
+  {
+   "code": "wk",
+   "en": "weeks",
+   "zh": "周"
+  },
+  {
+   "code": "mo",
+   "en": "months",
+   "zh": "月"
+  },
+  {
+   "code": "y",
+   "en": "years",
+   "zh": "年"
+  },
+  {
+   "code": "b",
+   "en": "bytes",
+   "zh": "字节"
+  },
+  {
+   "code": "kb",
+   "en": "kilobytes",
+   "zh": "千字节"
+  },
+  {
+   "code": "mb",
+   "en": "megabytes",
+   "zh": "兆字节"
+  },
+  {
+   "code": "gb",
+   "en": "gigabytes",
+   "zh": "吉字节"
+  },
+  {
+   "code": "tb",
+   "en": "terabytes",
+   "zh": "太字节"
+  },
+  {
+   "code": "%",
+   "en": "percent",
+   "zh": "百分比"
+  },
+  {
+   "code": "x",
+   "en": "times",
+   "zh": "倍"
+  },
+  {
+   "code": "tok",
+   "en": "tokens",
+   "zh": "词元"
+  },
+  {
+   "code": "usd",
+   "en": "US dollars",
+   "zh": "美元"
+  },
+  {
+   "code": "eur",
+   "en": "euros",
+   "zh": "欧元"
+  },
+  {
+   "code": "px",
+   "en": "pixels",
+   "zh": "像素"
+  }
+ ],
+ "concepts": [
+  {
+   "code": "me",
+   "kind": "party",
+   "en": "me",
+   "zh": "我",
+   "gloss": "The sender of this message."
+  },
+  {
+   "code": "you",
+   "kind": "party",
+   "en": "you",
+   "zh": "你",
+   "gloss": "The receiver of this message."
+  },
+  {
+   "code": "human",
+   "kind": "party",
+   "en": "human",
+   "zh": "人类",
+   "gloss": "A human person.",
+   "glyph": "U+1F464",
+   "syn": [
+    "person",
+    "people",
+    "operator"
+   ]
+  },
+  {
+   "code": "user",
+   "kind": "party",
+   "en": "user",
+   "zh": "用户",
+   "gloss": "The end user the work is for.",
+   "syn": [
+    "customer",
+    "end user"
+   ]
+  },
+  {
+   "code": "agent",
+   "kind": "party",
+   "en": "agent",
+   "zh": "智能体",
+   "gloss": "An AI agent.",
+   "glyph": "U+1F916",
+   "syn": [
+    "bot",
+    "assistant",
+    "ai",
+    "model agent"
+   ]
+  },
+  {
+   "code": "team",
+   "kind": "party",
+   "en": "team",
+   "zh": "团队",
+   "gloss": "A group of humans or agents.",
+   "glyph": "U+1F465",
+   "syn": [
+    "group",
+    "crew"
+   ]
+  },
+  {
+   "code": "owner",
+   "kind": "party",
+   "en": "owner",
+   "zh": "负责人",
+   "gloss": "The party responsible for a thing.",
+   "syn": [
+    "maintainer",
+    "lead"
+   ]
+  },
+  {
+   "code": "reviewer",
+   "kind": "party",
+   "en": "reviewer",
+   "zh": "审阅者",
+   "gloss": "The party who reviews.",
+   "syn": [
+    "approver"
+   ]
+  },
+  {
+   "code": "system",
+   "kind": "party",
+   "en": "system",
+   "zh": "系统",
+   "gloss": "The surrounding software system.",
+   "syn": [
+    "platform",
+    "service host"
+   ]
+  },
+  {
+   "code": "run",
+   "kind": "action",
+   "en": "run",
+   "zh": "运行",
+   "gloss": "Run or execute something.",
+   "glyph": "U+25B6",
+   "syn": [
+    "execute",
+    "launch",
+    "start up"
+   ]
+  },
+  {
+   "code": "stop",
+   "kind": "action",
+   "en": "stop",
+   "zh": "停止",
+   "gloss": "Stop something that is running.",
+   "glyph": "U+23F9",
+   "syn": [
+    "halt",
+    "kill",
+    "terminate"
+   ]
+  },
+  {
+   "code": "pause",
+   "kind": "action",
+   "en": "pause",
+   "zh": "暂停",
+   "gloss": "Pause something.",
+   "glyph": "U+23F8",
+   "syn": [
+    "suspend",
+    "hold"
+   ]
+  },
+  {
+   "code": "resume",
+   "kind": "action",
+   "en": "resume",
+   "zh": "继续",
+   "gloss": "Resume something paused.",
+   "glyph": "U+23EF",
+   "syn": [
+    "continue",
+    "unpause"
+   ]
+  },
+  {
+   "code": "retry",
+   "kind": "action",
+   "en": "retry",
+   "zh": "重试",
+   "gloss": "Try again.",
+   "glyph": "U+1F501",
+   "syn": [
+    "rerun",
+    "try again"
+   ]
+  },
+  {
+   "code": "wait",
+   "kind": "action",
+   "en": "wait",
+   "zh": "等待",
+   "gloss": "Wait.",
+   "glyph": "U+23F3",
+   "syn": [
+    "hold on"
+   ]
+  },
+  {
+   "code": "start",
+   "kind": "action",
+   "en": "start",
+   "zh": "开始",
+   "gloss": "Begin something.",
+   "syn": [
+    "begin",
+    "kick off"
+   ]
+  },
+  {
+   "code": "finish",
+   "kind": "action",
+   "en": "finish",
+   "zh": "结束",
+   "gloss": "Finish something.",
+   "glyph": "U+1F3C1",
+   "syn": [
+    "complete",
+    "wrap up"
+   ]
+  },
+  {
+   "code": "skip",
+   "kind": "action",
+   "en": "skip",
+   "zh": "跳过",
+   "gloss": "Skip something.",
+   "syn": [
+    "bypass",
+    "ignore"
+   ]
+  },
+  {
+   "code": "check",
+   "kind": "action",
+   "en": "check",
+   "zh": "检查",
+   "gloss": "Check that something meets expectations.",
+   "glyph": "U+2705",
+   "syn": [
+    "verify",
+    "validate",
+    "confirm",
+    "validator",
+    "validation"
+   ]
+  },
+  {
+   "code": "test",
+   "kind": "action",
+   "en": "test",
+   "zh": "测试",
+   "gloss": "Test, or the tests.",
+   "glyph": "U+1F9EA",
+   "syn": [
+    "tests",
+    "test suite",
+    "unit tests"
+   ]
+  },
+  {
+   "code": "review",
+   "kind": "action",
+   "en": "review",
+   "zh": "审查",
+   "gloss": "Review something.",
+   "glyph": "U+1F50D",
+   "syn": [
+    "inspect",
+    "look over",
+    "audit"
+   ]
+  },
+  {
+   "code": "approve",
+   "kind": "action",
+   "en": "approve",
+   "zh": "批准",
+   "gloss": "Approve something.",
+   "glyph": "U+1F44D",
+   "syn": [
+    "sign off",
+    "okay"
+   ]
+  },
+  {
+   "code": "fix",
+   "kind": "action",
+   "en": "fix",
+   "zh": "修复",
+   "gloss": "Fix a problem.",
+   "glyph": "U+1F527",
+   "syn": [
+    "repair",
+    "patch up",
+    "resolve"
+   ]
+  },
+  {
+   "code": "build",
+   "kind": "action",
+   "en": "build",
+   "zh": "构建",
+   "gloss": "Build something.",
+   "glyph": "U+1F3D7",
+   "syn": [
+    "compile"
+   ]
+  },
+  {
+   "code": "deploy",
+   "kind": "action",
+   "en": "deploy",
+   "zh": "部署",
+   "gloss": "Deploy something.",
+   "glyph": "U+1F680",
+   "syn": [
+    "ship",
+    "roll out"
+   ]
+  },
+  {
+   "code": "release",
+   "kind": "action",
+   "en": "release",
+   "zh": "发布",
+   "gloss": "Release or publish something.",
+   "glyph": "U+1F4E6",
+   "syn": [
+    "publish",
+    "launch"
+   ]
+  },
+  {
+   "code": "rollback",
+   "kind": "action",
+   "en": "roll back",
+   "zh": "回滚",
+   "gloss": "Return to a previous version.",
+   "glyph": "U+21A9",
+   "syn": [
+    "revert",
+    "undo"
+   ]
+  },
+  {
+   "code": "create",
+   "kind": "action",
+   "en": "create",
+   "zh": "创建",
+   "gloss": "Create something.",
+   "glyph": "U+2728",
+   "syn": [
+    "make",
+    "generate",
+    "add new"
+   ]
+  },
+  {
+   "code": "read",
+   "kind": "action",
+   "en": "read",
+   "zh": "读取",
+   "gloss": "Read something.",
+   "syn": [
+    "open and read",
+    "load"
+   ]
+  },
+  {
+   "code": "update",
+   "kind": "action",
+   "en": "update",
+   "zh": "更新",
+   "gloss": "Update something.",
+   "glyph": "U+1F504",
+   "syn": [
+    "modify",
+    "change"
+   ]
+  },
+  {
+   "code": "delete",
+   "kind": "action",
+   "en": "delete",
+   "zh": "删除",
+   "gloss": "Delete something.",
+   "glyph": "U+1F5D1",
+   "syn": [
+    "remove permanently",
+    "erase"
+   ]
+  },
+  {
+   "code": "write",
+   "kind": "action",
+   "en": "write",
+   "zh": "编写",
+   "gloss": "Write something.",
+   "glyph": "U+270D",
+   "syn": [
+    "draft",
+    "compose"
+   ]
+  },
+  {
+   "code": "edit",
+   "kind": "action",
+   "en": "edit",
+   "zh": "编辑",
+   "gloss": "Edit something.",
+   "glyph": "U+270F",
+   "syn": [
+    "revise",
+    "amend"
+   ]
+  },
+  {
+   "code": "copy",
+   "kind": "action",
+   "en": "copy",
+   "zh": "复制",
+   "gloss": "Copy something.",
+   "syn": [
+    "duplicate"
+   ]
+  },
+  {
+   "code": "move",
+   "kind": "action",
+   "en": "move",
+   "zh": "移动",
+   "gloss": "Move something.",
+   "syn": [
+    "relocate"
+   ]
+  },
+  {
+   "code": "rename",
+   "kind": "action",
+   "en": "rename",
+   "zh": "重命名",
+   "gloss": "Rename something."
+  },
+  {
+   "code": "merge",
+   "kind": "action",
+   "en": "merge",
+   "zh": "合并",
+   "gloss": "Merge things.",
+   "glyph": "U+1F500",
+   "syn": [
+    "combine"
+   ]
+  },
+  {
+   "code": "split",
+   "kind": "action",
+   "en": "split",
+   "zh": "拆分",
+   "gloss": "Split something.",
+   "syn": [
+    "divide"
+   ]
+  },
+  {
+   "code": "send",
+   "kind": "action",
+   "en": "send",
+   "zh": "发送",
+   "gloss": "Send something.",
+   "glyph": "U+1F4E4",
+   "syn": [
+    "deliver",
+    "forward",
+    "submit"
+   ]
+  },
+  {
+   "code": "get",
+   "kind": "action",
+   "en": "get",
+   "zh": "获取",
+   "gloss": "Get or fetch something.",
+   "glyph": "U+1F4E5",
+   "syn": [
+    "fetch",
+    "retrieve",
+    "download",
+    "obtain"
+   ]
+  },
+  {
+   "code": "save",
+   "kind": "action",
+   "en": "save",
+   "zh": "保存",
+   "gloss": "Save or store something.",
+   "glyph": "U+1F4BE",
+   "syn": [
+    "store",
+    "persist"
+   ]
+  },
+  {
+   "code": "find",
+   "kind": "action",
+   "en": "find",
+   "zh": "查找",
+   "gloss": "Find something.",
+   "glyph": "U+1F50E",
+   "syn": [
+    "search",
+    "look up",
+    "locate"
+   ]
+  },
+  {
+   "code": "list",
+   "kind": "action",
+   "en": "list",
+   "zh": "列出",
+   "gloss": "List things.",
+   "glyph": "U+1F4CB",
+   "syn": [
+    "enumerate"
+   ]
+  },
+  {
+   "code": "count",
+   "kind": "action",
+   "en": "count",
+   "zh": "计数",
+   "gloss": "Count things.",
+   "glyph": "U+1F522",
+   "syn": [
+    "tally"
+   ]
+  },
+  {
+   "code": "sort",
+   "kind": "action",
+   "en": "sort",
+   "zh": "排序",
+   "gloss": "Sort things.",
+   "syn": [
+    "order",
+    "rank by"
+   ]
+  },
+  {
+   "code": "filter",
+   "kind": "action",
+   "en": "filter",
+   "zh": "筛选",
+   "gloss": "Filter things.",
+   "syn": [
+    "narrow down"
+   ]
+  },
+  {
+   "code": "compare",
+   "kind": "action",
+   "en": "compare",
+   "zh": "比较",
+   "gloss": "Compare things.",
+   "glyph": "U+2696",
+   "syn": [
+    "diff against",
+    "contrast"
+   ]
+  },
+  {
+   "code": "choose",
+   "kind": "action",
+   "en": "choose",
+   "zh": "选择",
+   "gloss": "Choose among options.",
+   "syn": [
+    "select",
+    "pick"
+   ]
+  },
+  {
+   "code": "summarize",
+   "kind": "action",
+   "en": "summarize",
+   "zh": "总结",
+   "gloss": "Summarize something.",
+   "glyph": "U+1F4DD",
+   "syn": [
+    "sum up",
+    "recap",
+    "tl;dr"
+   ]
+  },
+  {
+   "code": "explain",
+   "kind": "action",
+   "en": "explain",
+   "zh": "解释",
+   "gloss": "Explain something.",
+   "syn": [
+    "clarify",
+    "describe"
+   ]
+  },
+  {
+   "code": "translate",
+   "kind": "action",
+   "en": "translate",
+   "zh": "翻译",
+   "gloss": "Translate something.",
+   "glyph": "U+1F310",
+   "syn": [
+    "localize"
+   ]
+  },
+  {
+   "code": "convert",
+   "kind": "action",
+   "en": "convert",
+   "zh": "转换",
+   "gloss": "Convert something to another form.",
+   "syn": [
+    "transform"
+   ]
+  },
+  {
+   "code": "plan",
+   "kind": "action",
+   "en": "plan",
+   "zh": "计划",
+   "gloss": "Plan, or a plan.",
+   "glyph": "U+1F5FA",
+   "syn": [
+    "outline steps"
+   ]
+  },
+  {
+   "code": "decide",
+   "kind": "action",
+   "en": "decide",
+   "zh": "决定",
+   "gloss": "Decide something.",
+   "syn": [
+    "determine"
+   ]
+  },
+  {
+   "code": "estimate",
+   "kind": "action",
+   "en": "estimate",
+   "zh": "估计",
+   "gloss": "Estimate something.",
+   "syn": [
+    "guess",
+    "forecast"
+   ]
+  },
+  {
+   "code": "measure",
+   "kind": "action",
+   "en": "measure",
+   "zh": "测量",
+   "gloss": "Measure something.",
+   "glyph": "U+1F4CF",
+   "syn": [
+    "benchmark",
+    "time it"
+   ]
+  },
+  {
+   "code": "compute",
+   "kind": "action",
+   "en": "compute",
+   "zh": "计算",
+   "gloss": "Compute something.",
+   "glyph": "U+1F9EE",
+   "syn": [
+    "calculate"
+   ]
+  },
+  {
+   "code": "analyze",
+   "kind": "action",
+   "en": "analyze",
+   "zh": "分析",
+   "gloss": "Analyze something.",
+   "glyph": "U+1F4CA",
+   "syn": [
+    "analyse",
+    "investigate",
+    "study"
+   ]
+  },
+  {
+   "code": "report",
+   "kind": "action",
+   "en": "report",
+   "zh": "报告",
+   "gloss": "Report, or a report.",
+   "syn": [
+    "report on",
+    "write up"
+   ]
+  },
+  {
+   "code": "notify",
+   "kind": "action",
+   "en": "notify",
+   "zh": "通知",
+   "gloss": "Notify a party.",
+   "glyph": "U+1F514",
+   "syn": [
+    "alert",
+    "ping",
+    "tell"
+   ]
+  },
+  {
+   "code": "assign",
+   "kind": "action",
+   "en": "assign",
+   "zh": "分配",
+   "gloss": "Assign work to a party.",
+   "syn": [
+    "delegate"
+   ]
+  },
+  {
+   "code": "handoff",
+   "kind": "action",
+   "en": "hand off",
+   "zh": "移交",
+   "gloss": "Transfer a task to another party.",
+   "syn": [
+    "hand over",
+    "transfer"
+   ]
+  },
+  {
+   "code": "escalate",
+   "kind": "action",
+   "en": "escalate",
+   "zh": "上报",
+   "gloss": "Escalate to a higher party.",
+   "syn": [
+    "raise to"
+   ]
+  },
+  {
+   "code": "schedule",
+   "kind": "action",
+   "en": "schedule",
+   "zh": "安排",
+   "gloss": "Schedule something.",
+   "glyph": "U+1F4C5",
+   "syn": [
+    "book",
+    "plan for"
+   ]
+  },
+  {
+   "code": "remind",
+   "kind": "action",
+   "en": "remind",
+   "zh": "提醒",
+   "gloss": "Remind a party.",
+   "glyph": "U+23F0",
+   "syn": [
+    "nudge"
+   ]
+  },
+  {
+   "code": "track",
+   "kind": "action",
+   "en": "track",
+   "zh": "跟踪",
+   "gloss": "Track something over time.",
+   "syn": [
+    "follow"
+   ]
+  },
+  {
+   "code": "monitor",
+   "kind": "action",
+   "en": "monitor",
+   "zh": "监控",
+   "gloss": "Monitor something.",
+   "syn": [
+    "watch"
+   ]
+  },
+  {
+   "code": "log",
+   "kind": "action",
+   "en": "log",
+   "zh": "记录",
+   "gloss": "Log, or a log.",
+   "syn": [
+    "record",
+    "note down"
+   ]
+  },
+  {
+   "code": "install",
+   "kind": "action",
+   "en": "install",
+   "zh": "安装",
+   "gloss": "Install something."
+  },
+  {
+   "code": "configure",
+   "kind": "action",
+   "en": "configure",
+   "zh": "配置",
+   "gloss": "Configure something.",
+   "glyph": "U+2699",
+   "syn": [
+    "set up",
+    "setup"
+   ]
+  },
+  {
+   "code": "upgrade",
+   "kind": "action",
+   "en": "upgrade",
+   "zh": "升级",
+   "gloss": "Upgrade something.",
+   "glyph": "U+2B06",
+   "syn": [
+    "bump"
+   ]
+  },
+  {
+   "code": "backup",
+   "kind": "action",
+   "en": "back up",
+   "zh": "备份",
+   "gloss": "Back something up.",
+   "syn": [
+    "snapshot"
+   ]
+  },
+  {
+   "code": "restore",
+   "kind": "action",
+   "en": "restore",
+   "zh": "恢复",
+   "gloss": "Restore something.",
+   "syn": [
+    "recover"
+   ]
+  },
+  {
+   "code": "sync",
+   "kind": "action",
+   "en": "sync",
+   "zh": "同步",
+   "gloss": "Synchronize things.",
+   "syn": [
+    "synchronize"
+   ]
+  },
+  {
+   "code": "open",
+   "kind": "action",
+   "en": "open",
+   "zh": "打开",
+   "gloss": "Open something."
+  },
+  {
+   "code": "close",
+   "kind": "action",
+   "en": "close",
+   "zh": "关闭",
+   "gloss": "Close something."
+  },
+  {
+   "code": "lock",
+   "kind": "action",
+   "en": "lock",
+   "zh": "锁定",
+   "gloss": "Lock something.",
+   "glyph": "U+1F512",
+   "syn": [
+    "freeze"
+   ]
+  },
+  {
+   "code": "unlock",
+   "kind": "action",
+   "en": "unlock",
+   "zh": "解锁",
+   "gloss": "Unlock something.",
+   "glyph": "U+1F513",
+   "syn": [
+    "unfreeze"
+   ]
+  },
+  {
+   "code": "remember",
+   "kind": "action",
+   "en": "remember",
+   "zh": "记住",
+   "gloss": "Store in memory.",
+   "glyph": "U+1F9E0",
+   "syn": [
+    "memorize",
+    "keep in mind"
+   ]
+  },
+  {
+   "code": "forget",
+   "kind": "action",
+   "en": "forget",
+   "zh": "忘记",
+   "gloss": "Remove from memory.",
+   "syn": [
+    "drop from memory"
+   ]
+  },
+  {
+   "code": "use",
+   "kind": "action",
+   "en": "use",
+   "zh": "使用",
+   "gloss": "Use something.",
+   "syn": [
+    "apply",
+    "utilize"
+   ]
+  },
+  {
+   "code": "need",
+   "kind": "action",
+   "en": "need",
+   "zh": "需要",
+   "gloss": "Need something.",
+   "syn": [
+    "require",
+    "depend on"
+   ]
+  },
+  {
+   "code": "set",
+   "kind": "action",
+   "en": "set",
+   "zh": "设置",
+   "gloss": "Set a value.",
+   "syn": [
+    "set to"
+   ]
+  },
+  {
+   "code": "reset",
+   "kind": "action",
+   "en": "reset",
+   "zh": "重置",
+   "gloss": "Reset to the default."
+  },
+  {
+   "code": "add",
+   "kind": "action",
+   "en": "add",
+   "zh": "添加",
+   "gloss": "Add something.",
+   "syn": [
+    "append",
+    "include"
+   ]
+  },
+  {
+   "code": "remove",
+   "kind": "action",
+   "en": "remove",
+   "zh": "移除",
+   "gloss": "Remove something.",
+   "syn": [
+    "take out",
+    "exclude"
+   ]
+  },
+  {
+   "code": "replace",
+   "kind": "action",
+   "en": "replace",
+   "zh": "替换",
+   "gloss": "Replace something.",
+   "syn": [
+    "swap"
+   ]
+  },
+  {
+   "code": "keep",
+   "kind": "action",
+   "en": "keep",
+   "zh": "保留",
+   "gloss": "Keep something.",
+   "syn": [
+    "retain",
+    "preserve"
+   ]
+  },
+  {
+   "code": "call",
+   "kind": "action",
+   "en": "call",
+   "zh": "调用",
+   "gloss": "Call a tool, API, or function.",
+   "syn": [
+    "invoke"
+   ]
+  },
+  {
+   "code": "query",
+   "kind": "action",
+   "en": "query",
+   "zh": "查询",
+   "gloss": "Query data."
+  },
+  {
+   "code": "parse",
+   "kind": "action",
+   "en": "parse",
+   "zh": "解析",
+   "gloss": "Parse something."
+  },
+  {
+   "code": "format",
+   "kind": "action",
+   "en": "format",
+   "zh": "格式化",
+   "gloss": "Format, or a format."
+  },
+  {
+   "code": "help",
+   "kind": "action",
+   "en": "help",
+   "zh": "帮助",
+   "gloss": "Help.",
+   "glyph": "U+1F64B",
+   "syn": [
+    "assist",
+    "support"
+   ]
+  },
+  {
+   "code": "answer",
+   "kind": "action",
+   "en": "answer",
+   "zh": "回答",
+   "gloss": "Answer, or an answer.",
+   "syn": [
+    "reply",
+    "respond"
+   ]
+  },
+  {
+   "code": "task",
+   "kind": "thing",
+   "en": "task",
+   "zh": "任务",
+   "gloss": "A unit of work.",
+   "syn": [
+    "todo",
+    "ticket",
+    "work item"
+   ]
+  },
+  {
+   "code": "job",
+   "kind": "thing",
+   "en": "job",
+   "zh": "作业",
+   "gloss": "A running or scheduled job.",
+   "syn": [
+    "batch job",
+    "pipeline run"
+   ]
+  },
+  {
+   "code": "step",
+   "kind": "thing",
+   "en": "step",
+   "zh": "步骤",
+   "gloss": "A step in a plan or process.",
+   "syn": [
+    "stage"
+   ]
+  },
+  {
+   "code": "goal",
+   "kind": "thing",
+   "en": "goal",
+   "zh": "目标",
+   "gloss": "A goal.",
+   "glyph": "U+1F3AF",
+   "syn": [
+    "objective",
+    "target"
+   ]
+  },
+  {
+   "code": "result",
+   "kind": "thing",
+   "en": "result",
+   "zh": "结果",
+   "gloss": "A result.",
+   "syn": [
+    "outcome"
+   ]
+  },
+  {
+   "code": "output",
+   "kind": "thing",
+   "en": "output",
+   "zh": "输出",
+   "gloss": "Output."
+  },
+  {
+   "code": "input",
+   "kind": "thing",
+   "en": "input",
+   "zh": "输入",
+   "gloss": "Input."
+  },
+  {
+   "code": "data",
+   "kind": "thing",
+   "en": "data",
+   "zh": "数据",
+   "gloss": "Data.",
+   "syn": [
+    "dataset"
+   ]
+  },
+  {
+   "code": "file",
+   "kind": "thing",
+   "en": "file",
+   "zh": "文件",
+   "gloss": "A file.",
+   "glyph": "U+1F4C4",
+   "syn": [
+    "files"
+   ]
+  },
+  {
+   "code": "doc",
+   "kind": "thing",
+   "en": "document",
+   "zh": "文档",
+   "gloss": "A document.",
+   "glyph": "U+1F4C3",
+   "syn": [
+    "document",
+    "docs",
+    "documentation"
+   ]
+  },
+  {
+   "code": "page",
+   "kind": "thing",
+   "en": "page",
+   "zh": "页面",
+   "gloss": "A page.",
+   "syn": [
+    "web page"
+   ]
+  },
+  {
+   "code": "code",
+   "kind": "thing",
+   "en": "code",
+   "zh": "代码",
+   "gloss": "Source code.",
+   "glyph": "U+1F4BB",
+   "syn": [
+    "source code",
+    "source"
+   ]
+  },
+  {
+   "code": "bug",
+   "kind": "thing",
+   "en": "bug",
+   "zh": "缺陷",
+   "gloss": "A bug.",
+   "glyph": "U+1F41B",
+   "syn": [
+    "defect"
+   ]
+  },
+  {
+   "code": "issue",
+   "kind": "thing",
+   "en": "issue",
+   "zh": "问题",
+   "gloss": "An issue or problem.",
+   "syn": [
+    "problem"
+   ]
+  },
+  {
+   "code": "error",
+   "kind": "thing",
+   "en": "error",
+   "zh": "错误",
+   "gloss": "An error.",
+   "syn": [
+    "exception",
+    "failure message"
+   ]
+  },
+  {
+   "code": "warning",
+   "kind": "thing",
+   "en": "warning",
+   "zh": "警告",
+   "gloss": "A warning.",
+   "glyph": "U+26A0",
+   "syn": [
+    "warn"
+   ]
+  },
+  {
+   "code": "branch",
+   "kind": "thing",
+   "en": "branch",
+   "zh": "分支",
+   "gloss": "A version-control branch.",
+   "glyph": "U+1F33F",
+   "syn": [
+    "git branch"
+   ]
+  },
+  {
+   "code": "commit",
+   "kind": "thing",
+   "en": "commit",
+   "zh": "提交",
+   "gloss": "A version-control commit."
+  },
+  {
+   "code": "pr",
+   "kind": "thing",
+   "en": "pull request",
+   "zh": "合并请求",
+   "gloss": "A pull or merge request.",
+   "syn": [
+    "pull request",
+    "merge request"
+   ]
+  },
+  {
+   "code": "repo",
+   "kind": "thing",
+   "en": "repository",
+   "zh": "代码库",
+   "gloss": "A code repository.",
+   "syn": [
+    "repository",
+    "repo"
+   ]
+  },
+  {
+   "code": "api",
+   "kind": "thing",
+   "en": "API",
+   "zh": "接口",
+   "gloss": "An API.",
+   "syn": [
+    "endpoint",
+    "api endpoint"
+   ]
+  },
+  {
+   "code": "db",
+   "kind": "thing",
+   "en": "database",
+   "zh": "数据库",
+   "gloss": "A database.",
+   "glyph": "U+1F5C4",
+   "syn": [
+    "database"
+   ]
+  },
+  {
+   "code": "table",
+   "kind": "thing",
+   "en": "table",
+   "zh": "表",
+   "gloss": "A table."
+  },
+  {
+   "code": "record",
+   "kind": "thing",
+   "en": "record",
+   "zh": "记录项",
+   "gloss": "A record.",
+   "syn": [
+    "row",
+    "entry"
+   ]
+  },
+  {
+   "code": "field",
+   "kind": "thing",
+   "en": "field",
+   "zh": "字段",
+   "gloss": "A field.",
+   "syn": [
+    "column",
+    "attribute"
+   ]
+  },
+  {
+   "code": "schema",
+   "kind": "thing",
+   "en": "schema",
+   "zh": "模式",
+   "gloss": "A schema."
+  },
+  {
+   "code": "registry",
+   "kind": "thing",
+   "en": "registry",
+   "zh": "注册表",
+   "gloss": "A registry."
+  },
+  {
+   "code": "message",
+   "kind": "thing",
+   "en": "message",
+   "zh": "消息",
+   "gloss": "A message.",
+   "glyph": "U+1F4AC",
+   "syn": [
+    "msg",
+    "chat message"
+   ]
+  },
+  {
+   "code": "metric",
+   "kind": "thing",
+   "en": "metric",
+   "zh": "指标",
+   "gloss": "A metric.",
+   "glyph": "U+1F4C8",
+   "syn": [
+    "kpi",
+    "measurement"
+   ]
+  },
+  {
+   "code": "config",
+   "kind": "thing",
+   "en": "configuration",
+   "zh": "配置项",
+   "gloss": "Configuration.",
+   "syn": [
+    "settings",
+    "config"
+   ]
+  },
+  {
+   "code": "env",
+   "kind": "thing",
+   "en": "environment",
+   "zh": "环境",
+   "gloss": "An environment.",
+   "syn": [
+    "environment"
+   ]
+  },
+  {
+   "code": "server",
+   "kind": "thing",
+   "en": "server",
+   "zh": "服务器",
+   "gloss": "A server.",
+   "syn": [
+    "host",
+    "machine"
+   ]
+  },
+  {
+   "code": "service",
+   "kind": "thing",
+   "en": "service",
+   "zh": "服务",
+   "gloss": "A service."
+  },
+  {
+   "code": "model",
+   "kind": "thing",
+   "en": "model",
+   "zh": "模型",
+   "gloss": "A model.",
+   "syn": [
+    "llm"
+   ]
+  },
+  {
+   "code": "prompt",
+   "kind": "thing",
+   "en": "prompt",
+   "zh": "提示词",
+   "gloss": "A prompt."
+  },
+  {
+   "code": "context",
+   "kind": "thing",
+   "en": "context",
+   "zh": "上下文",
+   "gloss": "Context.",
+   "syn": [
+    "context window"
+   ]
+  },
+  {
+   "code": "memory",
+   "kind": "thing",
+   "en": "memory",
+   "zh": "记忆",
+   "gloss": "Memory.",
+   "syn": [
+    "notes"
+   ]
+  },
+  {
+   "code": "tool",
+   "kind": "thing",
+   "en": "tool",
+   "zh": "工具",
+   "gloss": "A tool.",
+   "glyph": "U+1F6E0",
+   "syn": [
+    "function"
+   ]
+  },
+  {
+   "code": "key",
+   "kind": "thing",
+   "en": "key",
+   "zh": "密钥",
+   "gloss": "A key.",
+   "glyph": "U+1F511",
+   "syn": [
+    "api key",
+    "token"
+   ]
+  },
+  {
+   "code": "access",
+   "kind": "thing",
+   "en": "access",
+   "zh": "访问权",
+   "gloss": "Access or permission.",
+   "syn": [
+    "permission",
+    "rights"
+   ]
+  },
+  {
+   "code": "account",
+   "kind": "thing",
+   "en": "account",
+   "zh": "账户",
+   "gloss": "An account."
+  },
+  {
+   "code": "email",
+   "kind": "thing",
+   "en": "email",
+   "zh": "电子邮件",
+   "gloss": "An email.",
+   "glyph": "U+2709",
+   "syn": [
+    "mail"
+   ]
+  },
+  {
+   "code": "link",
+   "kind": "thing",
+   "en": "link",
+   "zh": "链接",
+   "gloss": "A link.",
+   "glyph": "U+1F517",
+   "syn": [
+    "url",
+    "hyperlink"
+   ]
+  },
+  {
+   "code": "image",
+   "kind": "thing",
+   "en": "image",
+   "zh": "图像",
+   "gloss": "An image.",
+   "glyph": "U+1F5BC",
+   "syn": [
+    "picture",
+    "photo"
+   ]
+  },
+  {
+   "code": "audio",
+   "kind": "thing",
+   "en": "audio",
+   "zh": "音频",
+   "gloss": "Audio."
+  },
+  {
+   "code": "video",
+   "kind": "thing",
+   "en": "video",
+   "zh": "视频",
+   "gloss": "Video."
+  },
+  {
+   "code": "text",
+   "kind": "thing",
+   "en": "text",
+   "zh": "文本",
+   "gloss": "Text."
+  },
+  {
+   "code": "summary",
+   "kind": "thing",
+   "en": "summary",
+   "zh": "摘要",
+   "gloss": "A summary."
+  },
+  {
+   "code": "question",
+   "kind": "thing",
+   "en": "question",
+   "zh": "问题项",
+   "gloss": "A question.",
+   "glyph": "U+2753"
+  },
+  {
+   "code": "idea",
+   "kind": "thing",
+   "en": "idea",
+   "zh": "想法",
+   "gloss": "An idea.",
+   "glyph": "U+1F4A1",
+   "syn": [
+    "suggestion"
+   ]
+  },
+  {
+   "code": "option",
+   "kind": "thing",
+   "en": "option",
+   "zh": "选项",
+   "gloss": "An option.",
+   "syn": [
+    "alternative"
+   ]
+  },
+  {
+   "code": "decision",
+   "kind": "thing",
+   "en": "decision",
+   "zh": "决定项",
+   "gloss": "A decision."
+  },
+  {
+   "code": "cost",
+   "kind": "thing",
+   "en": "cost",
+   "zh": "成本",
+   "gloss": "Cost.",
+   "glyph": "U+1F4B2",
+   "syn": [
+    "price",
+    "spend"
+   ]
+  },
+  {
+   "code": "budget",
+   "kind": "thing",
+   "en": "budget",
+   "zh": "预算",
+   "gloss": "A budget."
+  },
+  {
+   "code": "money",
+   "kind": "thing",
+   "en": "money",
+   "zh": "资金",
+   "gloss": "Money.",
+   "glyph": "U+1F4B0",
+   "syn": [
+    "funds"
+   ]
+  },
+  {
+   "code": "time",
+   "kind": "thing",
+   "en": "time",
+   "zh": "时间",
+   "gloss": "Time.",
+   "glyph": "U+23F1",
+   "syn": [
+    "duration",
+    "latency"
+   ]
+  },
+  {
+   "code": "version",
+   "kind": "thing",
+   "en": "version",
+   "zh": "版本",
+   "gloss": "A version.",
+   "syn": [
+    "release number"
+   ]
+  },
+  {
+   "code": "change",
+   "kind": "thing",
+   "en": "change",
+   "zh": "变更",
+   "gloss": "A change.",
+   "syn": [
+    "modification"
+   ]
+  },
+  {
+   "code": "diff",
+   "kind": "thing",
+   "en": "diff",
+   "zh": "差异",
+   "gloss": "A difference between versions."
+  },
+  {
+   "code": "feature",
+   "kind": "thing",
+   "en": "feature",
+   "zh": "功能",
+   "gloss": "A feature.",
+   "glyph": "U+1F9E9",
+   "syn": [
+    "capability"
+   ]
+  },
+  {
+   "code": "spec",
+   "kind": "thing",
+   "en": "specification",
+   "zh": "规范",
+   "gloss": "A specification.",
+   "syn": [
+    "specification",
+    "requirements"
+   ]
+  },
+  {
+   "code": "rule",
+   "kind": "thing",
+   "en": "rule",
+   "zh": "规则",
+   "gloss": "A rule.",
+   "syn": [
+    "constraint"
+   ]
+  },
+  {
+   "code": "limit",
+   "kind": "thing",
+   "en": "limit",
+   "zh": "限制",
+   "gloss": "A limit.",
+   "syn": [
+    "quota",
+    "cap"
+   ]
+  },
+  {
+   "code": "rate",
+   "kind": "thing",
+   "en": "rate",
+   "zh": "速率",
+   "gloss": "A rate.",
+   "syn": [
+    "throughput",
+    "speed"
+   ]
+  },
+  {
+   "code": "token",
+   "kind": "thing",
+   "en": "tokens",
+   "zh": "词元",
+   "gloss": "Model tokens.",
+   "syn": [
+    "tokens"
+   ]
+  },
+  {
+   "code": "meeting",
+   "kind": "thing",
+   "en": "meeting",
+   "zh": "会议",
+   "gloss": "A meeting.",
+   "syn": [
+    "call",
+    "sync meeting"
+   ]
+  },
+  {
+   "code": "item",
+   "kind": "thing",
+   "en": "item",
+   "zh": "条目",
+   "gloss": "An item."
+  },
+  {
+   "code": "status",
+   "kind": "thing",
+   "en": "status",
+   "zh": "状态",
+   "gloss": "The current state of something.",
+   "syn": [
+    "state of",
+    "current state"
+   ]
+  },
+  {
+   "code": "event",
+   "kind": "thing",
+   "en": "event",
+   "zh": "事件",
+   "gloss": "An event.",
+   "syn": [
+    "incident",
+    "occurrence"
+   ]
+  },
+  {
+   "code": "note",
+   "kind": "thing",
+   "en": "note",
+   "zh": "备注",
+   "gloss": "A note.",
+   "syn": [
+    "remark",
+    "annotation"
+   ]
+  },
+  {
+   "code": "source",
+   "kind": "thing",
+   "en": "source",
+   "zh": "来源",
+   "gloss": "A source.",
+   "syn": [
+    "origin data",
+    "provenance"
+   ]
+  },
+  {
+   "code": "chart",
+   "kind": "thing",
+   "en": "chart",
+   "zh": "图表",
+   "gloss": "A chart.",
+   "syn": [
+    "graph",
+    "plot"
+   ]
+  },
+  {
+   "code": "total",
+   "kind": "quality",
+   "en": "total",
+   "zh": "总计",
+   "gloss": "Total.",
+   "syn": [
+    "sum",
+    "overall"
+   ]
+  },
+  {
+   "code": "average",
+   "kind": "quality",
+   "en": "average",
+   "zh": "平均",
+   "gloss": "Average.",
+   "syn": [
+    "mean"
+   ]
+  },
+  {
+   "code": "trend",
+   "kind": "thing",
+   "en": "trend",
+   "zh": "趋势",
+   "gloss": "A trend over time."
+  },
+  {
+   "code": "increase",
+   "kind": "action",
+   "en": "increase",
+   "zh": "增加",
+   "gloss": "Increase something.",
+   "syn": [
+    "raise",
+    "grow"
+   ]
+  },
+  {
+   "code": "decrease",
+   "kind": "action",
+   "en": "decrease",
+   "zh": "减少",
+   "gloss": "Decrease something.",
+   "syn": [
+    "lower",
+    "reduce",
+    "cut"
+   ]
+  },
+  {
+   "code": "comment",
+   "kind": "thing",
+   "en": "comment",
+   "zh": "评论",
+   "gloss": "A comment."
+  },
+  {
+   "code": "feedback",
+   "kind": "thing",
+   "en": "feedback",
+   "zh": "反馈",
+   "gloss": "Feedback."
+  },
+  {
+   "code": "prod",
+   "kind": "thing",
+   "en": "production",
+   "zh": "生产环境",
+   "gloss": "The production environment.",
+   "syn": [
+    "production",
+    "live"
+   ]
+  },
+  {
+   "code": "staging",
+   "kind": "thing",
+   "en": "staging",
+   "zh": "预发布环境",
+   "gloss": "The staging environment.",
+   "syn": [
+    "stage environment"
+   ]
+  },
+  {
+   "code": "cpu",
+   "kind": "thing",
+   "en": "CPU",
+   "zh": "处理器",
+   "gloss": "CPU.",
+   "syn": [
+    "processor"
+   ]
+  },
+  {
+   "code": "disk",
+   "kind": "thing",
+   "en": "disk",
+   "zh": "磁盘",
+   "gloss": "Disk storage.",
+   "syn": [
+    "storage",
+    "drive"
+   ]
+  },
+  {
+   "code": "network",
+   "kind": "thing",
+   "en": "network",
+   "zh": "网络",
+   "gloss": "Network."
+  },
+  {
+   "code": "cache",
+   "kind": "thing",
+   "en": "cache",
+   "zh": "缓存",
+   "gloss": "A cache."
+  },
+  {
+   "code": "queue",
+   "kind": "thing",
+   "en": "queue",
+   "zh": "队列",
+   "gloss": "A queue."
+  },
+  {
+   "code": "ok",
+   "kind": "state",
+   "en": "OK",
+   "zh": "正常",
+   "gloss": "Working as expected.",
+   "glyph": "U+1F7E2",
+   "syn": [
+    "okay",
+    "fine",
+    "healthy"
+   ]
+  },
+  {
+   "code": "fail",
+   "kind": "state",
+   "en": "failed",
+   "zh": "失败",
+   "gloss": "Failed.",
+   "glyph": "U+274C",
+   "syn": [
+    "failed",
+    "failing",
+    "broken",
+    "failure",
+    "failures"
+   ]
+  },
+  {
+   "code": "pass",
+   "kind": "state",
+   "en": "passed",
+   "zh": "通过",
+   "gloss": "Passed.",
+   "syn": [
+    "passed",
+    "passing",
+    "green"
+   ]
+  },
+  {
+   "code": "pending",
+   "kind": "state",
+   "en": "pending",
+   "zh": "待定",
+   "gloss": "Not started or awaiting action.",
+   "glyph": "U+1F7E1",
+   "syn": [
+    "queued"
+   ]
+  },
+  {
+   "code": "running",
+   "kind": "state",
+   "en": "running",
+   "zh": "运行中",
+   "gloss": "In progress.",
+   "syn": [
+    "in progress",
+    "ongoing"
+   ]
+  },
+  {
+   "code": "done",
+   "kind": "state",
+   "en": "done",
+   "zh": "已完成",
+   "gloss": "Completed.",
+   "glyph": "U+2714",
+   "syn": [
+    "completed",
+    "finished"
+   ]
+  },
+  {
+   "code": "blocked",
+   "kind": "state",
+   "en": "blocked",
+   "zh": "受阻",
+   "gloss": "Cannot proceed.",
+   "glyph": "U+26D4",
+   "syn": [
+    "stuck"
+   ]
+  },
+  {
+   "code": "ready",
+   "kind": "state",
+   "en": "ready",
+   "zh": "就绪",
+   "gloss": "Ready.",
+   "syn": [
+    "prepared"
+   ]
+  },
+  {
+   "code": "partial",
+   "kind": "state",
+   "en": "partial",
+   "zh": "部分",
+   "gloss": "Partly complete.",
+   "syn": [
+    "incomplete"
+   ]
+  },
+  {
+   "code": "unknown",
+   "kind": "state",
+   "en": "unknown",
+   "zh": "未知",
+   "gloss": "Not known.",
+   "syn": [
+    "unclear"
+   ]
+  },
+  {
+   "code": "valid",
+   "kind": "state",
+   "en": "valid",
+   "zh": "有效",
+   "gloss": "Valid."
+  },
+  {
+   "code": "invalid",
+   "kind": "state",
+   "en": "invalid",
+   "zh": "无效",
+   "gloss": "Invalid."
+  },
+  {
+   "code": "new",
+   "kind": "state",
+   "en": "new",
+   "zh": "新的",
+   "gloss": "New.",
+   "glyph": "U+1F195",
+   "syn": [
+    "fresh"
+   ]
+  },
+  {
+   "code": "stale",
+   "kind": "state",
+   "en": "stale",
+   "zh": "过时",
+   "gloss": "Out of date.",
+   "syn": [
+    "outdated",
+    "old"
+   ]
+  },
+  {
+   "code": "busy",
+   "kind": "state",
+   "en": "busy",
+   "zh": "忙碌",
+   "gloss": "Occupied."
+  },
+  {
+   "code": "idle",
+   "kind": "state",
+   "en": "idle",
+   "zh": "空闲",
+   "gloss": "Not busy."
+  },
+  {
+   "code": "late",
+   "kind": "state",
+   "en": "late",
+   "zh": "延迟",
+   "gloss": "Late.",
+   "syn": [
+    "overdue",
+    "delayed"
+   ]
+  },
+  {
+   "code": "available",
+   "kind": "state",
+   "en": "available",
+   "zh": "可用",
+   "gloss": "Available."
+  },
+  {
+   "code": "high",
+   "kind": "quality",
+   "en": "high",
+   "zh": "高",
+   "gloss": "High."
+  },
+  {
+   "code": "medium",
+   "kind": "quality",
+   "en": "medium",
+   "zh": "中",
+   "gloss": "Medium."
+  },
+  {
+   "code": "low",
+   "kind": "quality",
+   "en": "low",
+   "zh": "低",
+   "gloss": "Low."
+  },
+  {
+   "code": "more",
+   "kind": "quality",
+   "en": "more",
+   "zh": "更多",
+   "gloss": "More."
+  },
+  {
+   "code": "less",
+   "kind": "quality",
+   "en": "less",
+   "zh": "更少",
+   "gloss": "Less."
+  },
+  {
+   "code": "same",
+   "kind": "quality",
+   "en": "same",
+   "zh": "相同",
+   "gloss": "Same."
+  },
+  {
+   "code": "different",
+   "kind": "quality",
+   "en": "different",
+   "zh": "不同",
+   "gloss": "Different."
+  },
+  {
+   "code": "best",
+   "kind": "quality",
+   "en": "best",
+   "zh": "最佳",
+   "gloss": "Best."
+  },
+  {
+   "code": "first",
+   "kind": "quality",
+   "en": "first",
+   "zh": "第一",
+   "gloss": "First."
+  },
+  {
+   "code": "last",
+   "kind": "quality",
+   "en": "last",
+   "zh": "最后",
+   "gloss": "Last."
+  },
+  {
+   "code": "next",
+   "kind": "quality",
+   "en": "next",
+   "zh": "下一个",
+   "gloss": "Next."
+  },
+  {
+   "code": "prev",
+   "kind": "quality",
+   "en": "previous",
+   "zh": "上一个",
+   "gloss": "Previous.",
+   "syn": [
+    "previous",
+    "prior"
+   ]
+  },
+  {
+   "code": "fast",
+   "kind": "quality",
+   "en": "fast",
+   "zh": "快",
+   "gloss": "Fast."
+  },
+  {
+   "code": "slow",
+   "kind": "quality",
+   "en": "slow",
+   "zh": "慢",
+   "gloss": "Slow."
+  },
+  {
+   "code": "big",
+   "kind": "quality",
+   "en": "large",
+   "zh": "大",
+   "gloss": "Large.",
+   "syn": [
+    "large"
+   ]
+  },
+  {
+   "code": "small",
+   "kind": "quality",
+   "en": "small",
+   "zh": "小",
+   "gloss": "Small."
+  },
+  {
+   "code": "exact",
+   "kind": "quality",
+   "en": "exact",
+   "zh": "精确",
+   "gloss": "Exact."
+  },
+  {
+   "code": "approx",
+   "kind": "quality",
+   "en": "approximate",
+   "zh": "近似",
+   "gloss": "Approximate.",
+   "syn": [
+    "approximate",
+    "rough"
+   ]
+  },
+  {
+   "code": "likely",
+   "kind": "quality",
+   "en": "likely",
+   "zh": "可能",
+   "gloss": "Likely."
+  },
+  {
+   "code": "required",
+   "kind": "quality",
+   "en": "required",
+   "zh": "必需",
+   "gloss": "Required.",
+   "syn": [
+    "mandatory"
+   ]
+  },
+  {
+   "code": "optional",
+   "kind": "quality",
+   "en": "optional",
+   "zh": "可选",
+   "gloss": "Optional."
+  },
+  {
+   "code": "none",
+   "kind": "quality",
+   "en": "none",
+   "zh": "无",
+   "gloss": "None."
+  },
+  {
+   "code": "some",
+   "kind": "quality",
+   "en": "some",
+   "zh": "一些",
+   "gloss": "Some."
+  },
+  {
+   "code": "now",
+   "kind": "time",
+   "en": "now",
+   "zh": "现在",
+   "gloss": "Now.",
+   "syn": [
+    "right now",
+    "immediately"
+   ]
+  },
+  {
+   "code": "today",
+   "kind": "time",
+   "en": "today",
+   "zh": "今天",
+   "gloss": "Today."
+  },
+  {
+   "code": "tomorrow",
+   "kind": "time",
+   "en": "tomorrow",
+   "zh": "明天",
+   "gloss": "Tomorrow."
+  },
+  {
+   "code": "yesterday",
+   "kind": "time",
+   "en": "yesterday",
+   "zh": "昨天",
+   "gloss": "Yesterday."
+  },
+  {
+   "code": "asap",
+   "kind": "time",
+   "en": "as soon as possible",
+   "zh": "尽快",
+   "gloss": "As soon as possible.",
+   "syn": [
+    "as soon as possible"
+   ]
+  },
+  {
+   "code": "soon",
+   "kind": "time",
+   "en": "soon",
+   "zh": "很快",
+   "gloss": "Soon."
+  },
+  {
+   "code": "later",
+   "kind": "time",
+   "en": "later",
+   "zh": "稍后",
+   "gloss": "Later."
+  },
+  {
+   "code": "eod",
+   "kind": "time",
+   "en": "end of day",
+   "zh": "今日结束前",
+   "gloss": "End of the current day.",
+   "syn": [
+    "end of day"
+   ]
+  },
+  {
+   "code": "eow",
+   "kind": "time",
+   "en": "end of week",
+   "zh": "本周结束前",
+   "gloss": "End of the current week.",
+   "syn": [
+    "end of week"
+   ]
+  },
+  {
+   "code": "never",
+   "kind": "time",
+   "en": "never",
+   "zh": "从不",
+   "gloss": "Never."
+  },
+  {
+   "code": "urgent",
+   "kind": "flag",
+   "en": "urgent",
+   "zh": "紧急",
+   "gloss": "Treat as urgent.",
+   "glyph": "U+2757",
+   "syn": [
+    "asap priority"
+   ]
+  },
+  {
+   "code": "all",
+   "kind": "flag",
+   "en": "all",
+   "zh": "全部",
+   "gloss": "Applies to all items."
+  },
+  {
+   "code": "again",
+   "kind": "flag",
+   "en": "again",
+   "zh": "再次",
+   "gloss": "Repeat."
+  },
+  {
+   "code": "dry",
+   "kind": "flag",
+   "en": "dry run",
+   "zh": "试运行",
+   "gloss": "Dry run: report what would happen without doing it.",
+   "syn": [
+    "dry run",
+    "simulate"
+   ]
+  },
+  {
+   "code": "quiet",
+   "kind": "flag",
+   "en": "quiet",
+   "zh": "静默",
+   "gloss": "No progress messages; report only the result."
+  },
+  {
+   "code": "verbose",
+   "kind": "flag",
+   "en": "verbose",
+   "zh": "详细",
+   "gloss": "Include details."
+  },
+  {
+   "code": "force",
+   "kind": "flag",
+   "en": "force",
+   "zh": "强制",
+   "gloss": "Proceed even if checks fail."
+  },
+  {
+   "code": "draft",
+   "kind": "flag",
+   "en": "draft",
+   "zh": "草稿",
+   "gloss": "Draft, not final."
+  },
+  {
+   "code": "async",
+   "kind": "flag",
+   "en": "async",
+   "zh": "异步",
+   "gloss": "Do not wait; report later."
+  },
+  {
+   "code": "private",
+   "kind": "flag",
+   "en": "private",
+   "zh": "私密",
+   "gloss": "Do not share beyond the parties."
+  },
+  {
+   "code": "bad_syntax",
+   "kind": "error",
+   "en": "bad syntax",
+   "zh": "语法错误",
+   "gloss": "The message could not be parsed."
+  },
+  {
+   "code": "unknown_act",
+   "kind": "error",
+   "en": "unknown act",
+   "zh": "未知动作",
+   "gloss": "The act is not in the spec."
+  },
+  {
+   "code": "unknown_concept",
+   "kind": "error",
+   "en": "unknown concept",
+   "zh": "未知概念",
+   "gloss": "A concept code is not in the declared registries or session."
+  },
+  {
+   "code": "bad_literal",
+   "kind": "error",
+   "en": "bad literal",
+   "zh": "字面值错误",
+   "gloss": "A literal is malformed."
+  },
+  {
+   "code": "bad_number",
+   "kind": "error",
+   "en": "bad number",
+   "zh": "数字错误",
+   "gloss": "A number is not in canonical form or out of range."
+  },
+  {
+   "code": "unknown_unit",
+   "kind": "error",
+   "en": "unknown unit",
+   "zh": "未知单位",
+   "gloss": "A quantity uses a unit that is not in the registry."
+  },
+  {
+   "code": "unknown_alias",
+   "kind": "error",
+   "en": "unknown alias",
+   "zh": "未知别名",
+   "gloss": "An alias was used before DEF."
+  },
+  {
+   "code": "unknown_ref",
+   "kind": "error",
+   "en": "unknown reference",
+   "zh": "未知引用",
+   "gloss": "A message reference does not match a known message id."
+  },
+  {
+   "code": "reserved_key",
+   "kind": "error",
+   "en": "reserved key",
+   "zh": "保留键",
+   "gloss": "An extension key uses a reserved word."
+  },
+  {
+   "code": "duplicate_key",
+   "kind": "error",
+   "en": "duplicate key",
+   "zh": "重复键",
+   "gloss": "A role or key appears twice in one frame."
+  },
+  {
+   "code": "bad_meta",
+   "kind": "error",
+   "en": "bad meta",
+   "zh": "元数据错误",
+   "gloss": "A meta field is malformed."
+  },
+  {
+   "code": "missing_part",
+   "kind": "error",
+   "en": "missing part",
+   "zh": "缺少部分",
+   "gloss": "A statement lacks a part its act requires."
+  },
+  {
+   "code": "bad_level",
+   "kind": "error",
+   "en": "unsupported level",
+   "zh": "不支持的级别",
+   "gloss": "The receiver cannot use this level."
+  },
+  {
+   "code": "silent_downgrade",
+   "kind": "error",
+   "en": "silent downgrade",
+   "zh": "静默降级",
+   "gloss": "A message used a lower level than negotiated without a dg reason."
+  },
+  {
+   "code": "bad_version",
+   "kind": "error",
+   "en": "version mismatch",
+   "zh": "版本不匹配",
+   "gloss": "The peers do not share the same IOTA-1 version."
+  },
+  {
+   "code": "registry_mismatch",
+   "kind": "error",
+   "en": "registry mismatch",
+   "zh": "注册表不匹配",
+   "gloss": "The receiver does not have the declared registry version."
+  },
+  {
+   "code": "too_big",
+   "kind": "error",
+   "en": "too big",
+   "zh": "过大",
+   "gloss": "A limit was exceeded."
+  },
+  {
+   "code": "cannot",
+   "kind": "error",
+   "en": "cannot do",
+   "zh": "无法执行",
+   "gloss": "The receiver cannot carry out the request."
+  },
+  {
+   "code": "not_found",
+   "kind": "error",
+   "en": "not found",
+   "zh": "未找到",
+   "gloss": "The target does not exist."
+  },
+  {
+   "code": "denied",
+   "kind": "error",
+   "en": "denied",
+   "zh": "被拒绝访问",
+   "gloss": "The receiver lacks access."
+  },
+  {
+   "code": "timeout",
+   "kind": "error",
+   "en": "timed out",
+   "zh": "超时",
+   "gloss": "The operation took too long."
+  },
+  {
+   "code": "conflict",
+   "kind": "error",
+   "en": "conflict",
+   "zh": "冲突",
+   "gloss": "The request conflicts with current state."
+  }
+ ],
+ "meta": [
+  {
+   "code": "id",
+   "gloss": "Message id, unique within the session.",
+   "en": "id",
+   "zh": "编号"
+  },
+  {
+   "code": "re",
+   "gloss": "Id of the message this one answers.",
+   "en": "reply to",
+   "zh": "回复"
+  },
+  {
+   "code": "from",
+   "gloss": "Sender.",
+   "en": "from",
+   "zh": "来自"
+  },
+  {
+   "code": "to",
+   "gloss": "Receiver.",
+   "en": "to",
+   "zh": "发给"
+  },
+  {
+   "code": "t",
+   "gloss": "Send time, RFC 3339 with zone.",
+   "en": "time",
+   "zh": "时间"
+  },
+  {
+   "code": "v",
+   "gloss": "IOTA-1 version (HI only).",
+   "en": "version",
+   "zh": "版本"
+  },
+  {
+   "code": "reg",
+   "gloss": "Registries in use, as name@version, comma separated.",
+   "en": "registries",
+   "zh": "注册表"
+  },
+  {
+   "code": "lvl",
+   "gloss": "Levels the sender accepts (HI), or the level of a downgraded message.",
+   "en": "levels",
+   "zh": "级别"
+  },
+  {
+   "code": "dg",
+   "gloss": "Reason code for a downgrade below the negotiated level.",
+   "en": "downgraded because",
+   "zh": "降级原因"
+  },
+  {
+   "code": "tp",
+   "gloss": "W3C traceparent for tracing across agents.",
+   "en": "trace",
+   "zh": "追踪"
+  },
+  {
+   "code": "hop",
+   "gloss": "Relay hop count, 0 to 255.",
+   "en": "hop",
+   "zh": "跳数"
+  }
+ ],
+ "levels": [
+  {
+   "code": "line",
+   "gloss": "L0: the compact line.",
+   "en": "line",
+   "zh": "行"
+  },
+  {
+   "code": "json",
+   "gloss": "L1: the JSON envelope.",
+   "en": "JSON",
+   "zh": "JSON"
+  },
+  {
+   "code": "text",
+   "gloss": "L2: the natural-language gloss, for peers that read no IOTA-1.",
+   "en": "text",
+   "zh": "文本"
+  }
+ ],
+ "warnings": [
+  {
+   "code": "not_nfc",
+   "gloss": "The line is not in Unicode NFC; the canonical form normalizes it.",
+   "en": "not NFC",
+   "zh": "非NFC"
+  },
+  {
+   "code": "hidden_chars",
+   "gloss": "A text literal contains bidirectional controls or invisible format characters.",
+   "en": "hidden characters",
+   "zh": "隐藏字符"
+  },
+  {
+   "code": "pua_text",
+   "gloss": "A text literal contains private-use characters, which carry no public meaning.",
+   "en": "private-use text",
+   "zh": "私用区文本"
+  },
+  {
+   "code": "no_tz",
+   "gloss": "A date-time or time has no zone.",
+   "en": "no time zone",
+   "zh": "无时区"
+  },
+  {
+   "code": "text_head",
+   "gloss": "A head is a text literal, not a registry concept.",
+   "en": "text head",
+   "zh": "文本主项"
+  },
+  {
+   "code": "no_marker",
+   "gloss": "A line without the marker before any HI.",
+   "en": "no marker",
+   "zh": "无标记"
+  }
+ ],
+ "limits": {
+  "line_bytes": 4096,
+  "statements": 32,
+  "depth": 4,
+  "list_items": 256
+ }
+}

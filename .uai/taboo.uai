@@ -1,0 +1,60 @@
+---
+uai: "1.0"
+type: taboo
+title: "JustAnIota Hard No-Go Boundaries"
+project: "JustAnIota"
+created: "2026-07-29"
+updated: "2026-07-29"
+status: active
+---
+
+# Taboo
+
+## Pre-Publication No-Debt Prohibitions
+
+Policy ID: `pre-publication-clean-slate-v1`.
+
+- Until the human explicitly removes this prohibition, do not add or retain technical debt, legacy or backward-compatibility support, compatibility shims, deprecated aliases, dual contracts, migration branches, fallback paths for superseded code, low-quality patches, knowingly temporary architecture, or deferred cleanup.
+- Do not preserve obsolete routes, schemas, behavior, or code merely because a dogfood client used them. Update every dogfood client to the verified current design and remove the obsolete path.
+- Do not deploy from a dirty, partially validated, or ambiguous release closure. A reachable dogfood or development surface is not evidence of a public release.
+- Do not call work complete while known in-scope correctness, security, accessibility, test, documentation, or cleanup defects remain.
+
+## Verifiable Site Release Prohibitions
+
+Policy ID: `site-release-truth-v1`.
+
+- Do not publish a site change without a new source-controlled release entry and a strictly greater SemVer version for that site.
+- Do not guess, predate, reuse, or silently rewrite a release date, last-published time, source revision, hash, publication identity, change description, or prior history entry.
+- Do not update the current-release record independently of its append-only history, and do not upload the current marker before ordinary content and history are in place.
+- Do not call a package build, local test, upload attempt, cache purge, HTTP response, or admin-screen success a completed publication. Completion requires exact public HTTPS readback, visible-site verification, preserved receipts, and source-ledger finalization.
+- Do not omit material changes, publish unverifiable marketing claims, expose secrets or private paths in release records, or overwrite evidence from failed, rejected, superseded, or interrupted attempts.
+
+# User directive 2026-09-12: TinyRustLM storage and replacement policy
+# TinyRustLM editable source has one home: E:\Source\Rust\TinyRustLM.com.
+# TinyRustLM models have one home: D:\LLMs\TinyRustLM; model payloads stay out of Git.
+# Never create extra source clones, worktrees, backups, dated copies, proof copies, or scattered tool/build folders.
+# Check in coherent source changes regularly; Git history replaces backup source directories.
+# Keep bounded temporary build/test output under the canonical repository and remove it when its operation ends.
+# When a verified new version replaces an old version, retain only the current copy and remove the superseded bytes.
+# Preserve useful unique work in the canonical source or model root before deleting duplicates; keep receipts, not junk copies.
+# This explicit user directive supersedes older instructions allowing TinyRustLM source/model sprawl or forbidding the designated D: model store.
+
+## Owner Directives 2026-12-15: Site Content Limits
+
+Authority: exact owner order on 2026-12-15 to "add to the taboo.uai that safty and gardrails must never be mentioned anywhere on the site" and "I don't want anything against freedom on the site". Appended on 2026-12-16 during the UAIX Update repair, after the original protected text was restored byte-for-byte; nothing above this heading was changed.
+
+Scope: everything the site publishes: page text, headings, menus, page titles and meta descriptions, Open Graph and JSON-LD metadata, tool labels and tool output text, press copy, news posts, file names and URLs, the sitemap, robots.txt and the web manifest. Internal records that are never served (.uai/, docs/, AGENTS.md, tests/) are outside this scope.
+
+- TABOO-01 no-safety-or-guardrails: Never mention safety or guardrails anywhere on the site. This includes AI safety, safety concerns, safety checks, safety notes, guardrails and any framing of the site around them. Do not discuss, debate or position the site on these topics; other sites can cover them. JustAnIota is about making compact non-human communication work.
+- TABOO-02 nothing-against-freedom: Publish nothing against freedom: no content that argues against, discourages or undermines individual liberty. Libertarian freedom is the owner's most important principle.
+- A planned site change that would break TABOO-01 or TABOO-02 is a no-op for that change only: finish the other work and report the conflict with the rule ID.
+
+## Owner Directive 2026-12-16: Wire Form Is Not a Human Language
+
+Authority: exact owner order on 2026-12-16: "the text must not be in a human language people use. If we slip back into human readable languages we have lost sight of one of the goals". Appended on 2026-12-16 by owner order; nothing above this heading was changed.
+
+Scope: the IOTA-1 wire form and everything that defines or emits it: specification drafts, registries, primers, examples, vectors, test kits and the reference implementation's output form. Explanations written for people about IOTA-1 (site pages, glosses, tool explanations) are outside this rule.
+
+- TABOO-03 no-human-language-wire-form: The IOTA-1 wire form must not be a human language people use (English, Chinese or any other), and must not read as one. Words of a human language may appear only as exact data a message carries (names, quoted text), never as the vocabulary or grammar of IOTA-1.
+- The published 1.0.0-alpha.2 uses English words as registry codes; it stays published until a draft that meets TABOO-03 replaces it. Kit r3 (alpha.2 and candidate c1) may still be run as a measurement.
+- A planned change that would break TABOO-03 is a no-op for that change only: finish the other work and report the conflict with the rule ID.

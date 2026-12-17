@@ -1,0 +1,33 @@
+---
+uai: "1.0"
+type: constraints
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Constraints
+
+Hard limits from the owner live in `.uai/taboo.uai` and `.uai/totem.uai`; this file adds the standing project constraints.
+
+## Claims and identity
+
+- Present ɩ.com as the visible brand and JustAnIota.com as the canonical domain.
+- JustAnIota.com may present itself as the authority for IOTA-1 (ɩ≃1) profile records, registry and evidence vocabulary, examples, converter and validator expectations, and its reference tools.
+- UAIX.org controls UAI-1. JustAnIota implements, demonstrates and builds tools on top of UAI-1 but does not define, own, certify or control it. Mention UAIX.org only in that role and never present either site as the other.
+- Do not present Unicode, ISO/IEC 10646, PUA, glyphs or compact strings as semantic authority. Meaning comes from registries, schemas, canonicalization, examples and validation.
+- Do not publish exact-translation, universal-language, certification, SDK/CLI or hosted-service claims without shipped code, tests and evidence behind them. Quantified savings come only from `iota-1/benchmark.json`, stated as measured, including where IOTA-1 does not beat a baseline (concise English tokens).
+
+## Protocol5 experiment
+
+- Protocol5 content may describe approximate embedding similarity over ISO/IEC 10646 symbols and English terms. It must not be described as exact translation, a hidden dictionary, certification or production interoperability.
+- Exactness is a non-goal for Protocol5. Objections that only prove exact universal translation is impossible are non-blocking; objections about approximation quality, bias, coverage, privacy, reproducibility or performance stay actionable.
+- Do not replace the open ISO/IEC 10646 embedding-comparison design with a secret dictionary or a private-use profile unless the owner reverses this decision.
+
+## Repository and hosting
+
+- Never serve `.uai/`, `docs/`, `tests/`, `build/`, `AGENTS.md`, `README.md`, `app/`, `content/`, `templates/`, `config.php` or `router.php`. Deny them before routing and test the denial.
+- Never store or expose secrets, credentials, tokens or private personal data.
+- Branding uses only the official logo derivatives in `assets/brand/` (made from `Just_An_Iota_Offical_Logo.png`, transparent backgrounds). Do not replace them with UAIX, SVG, text-only, character-only or placeholder marks.
+- No destructive filesystem operations outside the working copy without an owner order. Agents never deploy, publish, commit or push unless asked.
+- Current owner instructions, `AGENTS.md`, `.uai` constraints, code, tests and release evidence outrank generated summaries and old chat context.

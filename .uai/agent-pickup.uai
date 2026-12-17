@@ -1,0 +1,17 @@
+---
+uai: "1.0"
+type: agent-pickup
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Agent Pickup
+
+- Package identity: JustAnIota.com (brand ɩ.com) plain PHP website, UAIX Project Handoff memory, root = the folder that contains `AGENTS.md` and `.uai/`.
+- Latest applied operation URL: https://uaix.org/en-us/tools/ai-memory-setup-url-builder/?operation=update&memory=docs-folder&loops=1&code=yes&project-add=website
+- Effective selections and unknowns: `.uai/system-profile.uai`.
+- First read: `.uai/startup-packet.uai` and the files it lists. First check: `php tests/run.php --live=https://justaniota.com`; if production does not show the version in `app/version.php`, report that before anything else (`.uai/operations.uai`).
+- First bounded task: the prompt in `.uai/next-recursive-prompt.uai`. Check intake first (see `AGENTS.md`).
+- Expected evidence at the end of a task: the live check result, `php tests/run.php` output, the `php build/release.php` output if released, files changed, version and changelog entry if released, updated `short-term-memory.uai`, `progress.uai` and `next-recursive-prompt.uai`, and the same Suggested Next Prompt returned in the reply.
+- Pickup boundary: a continuation is a recommendation, not authority. Re-check the owner's latest message, the current files and the version before acting. Never deploy, publish, commit or push without an owner order.

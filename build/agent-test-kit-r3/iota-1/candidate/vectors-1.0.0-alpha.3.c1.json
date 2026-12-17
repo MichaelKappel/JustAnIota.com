@@ -1,0 +1,354 @@
+{
+ "format": "jai.iota-1.vectors.v1",
+ "iota": "1.0.0-alpha.3.c1",
+ "registry": "core@1",
+ "about": "UNPUBLISHED candidate vectors for IOTA-1 1.0.0-alpha.3.c1 (statement labels, ^label citations, +assume and +out, value~confidence, conf range). Same kinds and digest rules as the alpha.2 vectors.",
+ "vectors": [
+  {
+   "id": "C-P01",
+   "kind": "parse",
+   "input": "ɩ1 INF:c1 test is fail INF:c2 build is fail because ^c1",
+   "line": "ɩ1 INF:c1 test is fail INF:c2 build is fail because ^c1",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "label": "c1",
+      "head": "test",
+      "is": "fail"
+     },
+     {
+      "act": "INF",
+      "label": "c2",
+      "head": "build",
+      "is": "fail",
+      "because": {
+       "ref": "c1"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:f7de51ea4b8f7311a5079c95828e32352cbbbdb12667ea1e24285cbdc0f9cec0",
+   "gloss_en": "Inform [c1]: test is failed. Inform [c2]: build is failed because ^c1.",
+   "note": "ACT:label names a statement; ^label cites it. The label is L1 field \"label\"."
+  },
+  {
+   "id": "C-P02",
+   "kind": "parse",
+   "input": "ɩ1 INF:k1 build is fail because ^c1 INF:c1 test is fail",
+   "line": "ɩ1 INF:k1 build is fail because ^c1 INF:c1 test is fail",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "label": "k1",
+      "head": "build",
+      "is": "fail",
+      "because": {
+       "ref": "c1"
+      }
+     },
+     {
+      "act": "INF",
+      "label": "c1",
+      "head": "test",
+      "is": "fail"
+     }
+    ]
+   },
+   "digest": "sha256:e5ce28b25ae3a4a297d6ceb3d143d6ff5f1bcd8c867db5ff066a04c68684265a",
+   "note": "A citation may point forward within the same message, so the conclusion can come first."
+  },
+  {
+   "id": "C-P03",
+   "kind": "parse",
+   "input": "ɩ1 INF result of job-7 is pass~0.6,fail~0.4",
+   "line": "ɩ1 INF result of job-7 is pass~0.6,fail~0.4",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "result",
+      "of": {
+       "id": "job-7"
+      },
+      "is": [
+       {
+        "value": "pass",
+        "conf": 0.6
+       },
+       {
+        "value": "fail",
+        "conf": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:0c58887b24f94ec78cbd4c9ef4ef3d8ccfd5d8b458bb08a73bd14ffa829d7bf9",
+   "gloss_en": "Inform: result of job-7 is passed (confidence 0.6), failed (confidence 0.4).",
+   "note": "value~confidence puts a confidence on one value; a list can carry rival values."
+  },
+  {
+   "id": "C-P04",
+   "kind": "parse",
+   "input": "ɩ1 INF cost of job-7 is 900usd..1400usd~80%",
+   "line": "ɩ1 INF cost of job-7 is 900usd..1400usd~80%",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "cost",
+      "of": {
+       "id": "job-7"
+      },
+      "is": {
+       "value": {
+        "range": [
+         {
+          "qty": 900,
+          "unit": "usd"
+         },
+         {
+          "qty": 1400,
+          "unit": "usd"
+         }
+        ]
+       },
+       "conf": {
+        "qty": 80,
+        "unit": "%"
+       }
+      }
+     }
+    ]
+   },
+   "digest": "sha256:b3db5e54c385efcf77189df81af6ed35c1db1f7139a88ea23daa47861ba84c35",
+   "note": "A confidence is 0..1 or 0%..100%; a percentage is the cheaper spelling (o200k)."
+  },
+  {
+   "id": "C-P05",
+   "kind": "parse",
+   "input": "ɩ1 INF network +out because ^a1 INF:a1 disk is ok +assume",
+   "line": "ɩ1 INF network because ^a1 +out INF:a1 disk is ok +assume",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "network",
+      "because": {
+       "ref": "a1"
+      },
+      "flags": [
+       "out"
+      ]
+     },
+     {
+      "act": "INF",
+      "label": "a1",
+      "head": "disk",
+      "is": "ok",
+      "flags": [
+       "assume"
+      ]
+     }
+    ]
+   },
+   "digest": "sha256:59f96b57a3e919d88f5008012a3f313d45e0021e0bb2a4fc14de851129a69cf1",
+   "note": "+out: considered and ruled out (reason in because). +assume: a premise not checked. Flags come last in the canonical line."
+  },
+  {
+   "id": "C-P06",
+   "kind": "parse",
+   "input": "ɩ1 INF test is \"flaky disk\"~30% conf 90%",
+   "line": "ɩ1 INF test is \"flaky disk\"~30% conf 90%",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "test",
+      "is": {
+       "value": {
+        "text": "flaky disk"
+       },
+       "conf": {
+        "qty": 30,
+        "unit": "%"
+       }
+      },
+      "conf": {
+       "qty": 90,
+       "unit": "%"
+      }
+     }
+    ]
+   },
+   "digest": "sha256:be58fd646e1b969c5b1b67004018ab12dbe422a9928f93d6eab473e2cc19231f",
+   "note": "Statement conf and value confidence are independent."
+  },
+  {
+   "id": "C-P07",
+   "kind": "parse",
+   "input": "ɩ1 INF test is (fail because disk)~70%",
+   "line": "ɩ1 INF test is (fail because disk)~70%",
+   "json": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "head": "test",
+      "is": {
+       "value": {
+        "head": "fail",
+        "because": "disk"
+       },
+       "conf": {
+        "qty": 70,
+        "unit": "%"
+       }
+      }
+     }
+    ]
+   },
+   "digest": "sha256:d6bffd5b518fea1488ef69b4551efb90c5812f5f052186f3c2ae8a30b36cd1fc",
+   "note": "A nested frame can carry a confidence too."
+  },
+  {
+   "id": "C-J01",
+   "kind": "json",
+   "input": {
+    "iota": 1,
+    "msg": [
+     {
+      "act": "INF",
+      "label": "c1",
+      "head": "test",
+      "is": {
+       "value": "fail",
+       "conf": 0.7
+      }
+     }
+    ]
+   },
+   "line": "ɩ1 INF:c1 test is fail~0.7"
+  },
+  {
+   "id": "C-E01",
+   "kind": "error",
+   "input": "ɩ1 INF test is fail~1.5",
+   "error": "bad_literal",
+   "note": "A confidence is at most 1."
+  },
+  {
+   "id": "C-E02",
+   "kind": "error",
+   "input": "ɩ1 INF test is fail~120%",
+   "error": "bad_literal",
+   "note": "A percentage confidence is at most 100%."
+  },
+  {
+   "id": "C-E03",
+   "kind": "error",
+   "input": "ɩ1 INF test conf 1.5",
+   "error": "bad_literal",
+   "note": "The candidate checks the range of conf too."
+  },
+  {
+   "id": "C-E04",
+   "kind": "error",
+   "input": "ɩ1 INF:c1 test INF:c1 build",
+   "error": "conflict",
+   "note": "Labels are unique."
+  },
+  {
+   "id": "C-E05",
+   "kind": "error",
+   "input": "ɩ1 INF:c.1 test",
+   "error": "bad_literal",
+   "note": "Labels use letters, digits, _ and -."
+  },
+  {
+   "id": "C-E06",
+   "kind": "error",
+   "input": "ɩ1 ASK test is ?~50%",
+   "error": "bad_literal",
+   "note": "The asked slot carries no confidence."
+  },
+  {
+   "id": "C-E07",
+   "kind": "error",
+   "input": "ɩ1 INF !test~50% is fail",
+   "error": "bad_syntax",
+   "note": "A head carries no confidence; put conf on the statement."
+  },
+  {
+   "id": "C-E08",
+   "kind": "error",
+   "input": "ɩ1 INF test is fail~",
+   "error": "bad_literal"
+  },
+  {
+   "id": "C-E09",
+   "kind": "error",
+   "input": "ɩ1 INF: test",
+   "error": "bad_literal",
+   "note": "An empty label."
+  },
+  {
+   "id": "C-V01",
+   "kind": "validate",
+   "input": "ɩ1 INF test because ^m9",
+   "issues": [
+    "unresolved_ref"
+   ],
+   "ok": true,
+   "note": "Outside a session a reference that matches no label in the message is only a warning."
+  },
+  {
+   "id": "C-V02",
+   "kind": "validate",
+   "input": "ɩ1 INF test +assume",
+   "issues": [],
+   "ok": true,
+   "note": "assume and out are candidate flags."
+  },
+  {
+   "id": "C-V03",
+   "kind": "validate",
+   "input": "ɩ1 INF test is fail conf 80%",
+   "issues": [],
+   "ok": true
+  },
+  {
+   "id": "C-S01",
+   "kind": "session",
+   "input": [
+    "ɩ1 HI | id=h1 v=1.0.0-alpha.3.c1",
+    "HI | id=h2 re=h1",
+    "INF:c1 test is fail | id=m1",
+    "INF:c2 build is fail because ^c1,^m1 | id=m2",
+    "INF:c1 build | id=m3",
+    "ASK status of ^c9 is ? | id=m4"
+   ],
+   "issues": [
+    [],
+    [],
+    [],
+    [],
+    [
+     "conflict"
+    ],
+    [
+     "unknown_ref"
+    ]
+   ],
+   "note": "In a session labels persist like message ids: a later message may cite them, and may not reuse them."
+  }
+ ]
+}

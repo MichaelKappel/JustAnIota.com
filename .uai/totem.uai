@@ -1,0 +1,87 @@
+---
+uai: "1.0"
+type: totem
+title: "JustAnIota Positive Operating Anchors"
+project: "JustAnIota"
+created: "2026-06-13"
+updated: "2026-06-13"
+status: active
+long_memory_destination: "https://AIWikis.org/justaniota/"
+---
+
+# Totem
+
+These are positive anchors future agents should preserve while working in this project.
+
+## Project Anchors
+
+- Resolve the local project before broad memory loading. This .uai/ folder belongs to JustAnIota.
+- Use E:/Source/WP as the workspace coordinator when target routing is ambiguous.
+- Keep current source files, deployment evidence, tests, and local .uai/ memory as the authority for current work.
+- Preserve reviewed durable memory in https://AIWikis.org/justaniota/ after source-site review; do not treat the wiki as proof of current deployment or correctness by itself.
+- Keep active memory compact, typed, and local under .uai/.
+- Treat Totem, Taboo, and Talisman as active instruction anchors when present. Modify, weaken, replace, delete, or bypass them only with exact human artifact-and-operation authorization.
+- UAIX.org owns official UAIX/Talisman tooling specifications and public documentation; Teleodynamic.com is the ecosystem Talisman and philosophical fulcrum that client sites point at unless a human names a bounded exception.
+- Dogfood findings should flow back into UAIX-owned tooling/docs/tests and into Teleodynamic.com when philosophy, claim boundaries, life-centered posture, trust posture, or Talisman assumptions need repair.
+
+## Recursive Suggested Next Prompt Contract
+
+At the end of accepted work, the final response must include a prominent Suggested Next Prompt that the human can review, edit, replace, or answer with keep going.
+
+The prompt must be standalone and copy-paste-ready. It must include literal sections named:
+
+- Feature/improvement focus
+- Code/source changes
+- Automated tests/checks
+
+Each section must contain real, concrete content. The prompt must name the next feature, bug fix, improvement, test/check addition, package/publication step, or an explicit no-op/source-validation only stop condition. If no source or code patch was made, the Code/source changes section must say no code/source changes and explain why.
+
+Goal-completion follow-ups follow the same visible sectioned prompt rule. Storing the next loop in .uai/next-recursive-prompt.uai is useful but not sufficient; the human-facing final response must display the actionable prompt.
+
+## Pre-Publication Clean-Slate Authority
+
+Policy ID: `pre-publication-clean-slate-v1`.
+
+- Treat this site and all systems that consume it as pre-publication dogfood, even when a development URL is publicly reachable.
+- Until the human explicitly removes this authority, choose the best current architecture. Full rewrites and clean contract replacements are authorized when they improve correctness, security, maintainability, performance, accessibility, or product quality.
+- Verify replacements end to end, migrate every dogfood caller to one current contract, remove superseded implementation in the same completed change, and finish tests, documentation, security review, and cleanup before deployment.
+- Preserve immutable receipts and historical failure evidence as audit truth, never as a promise to support obsolete product behavior.
+
+## Verifiable Site Release Truth
+
+Policy ID: `site-release-truth-v1`.
+
+- Every publication advances one strict SemVer site version and appends one source-controlled release entry that describes the material product, documentation, marketing, security, accessibility, and operational changes in that publication.
+- Present the verified version, release date, and last-published UTC time on the public site, provide the human-readable `/updates/` history, and expose matching current and append-only history records under `/.well-known/`.
+- Bind public release records to the canonical site identity, exact source revision, source-ledger hash, release-entry hash, and publication identity. Publish the current-release marker last, read both records back over public HTTPS, and preserve deployment evidence before finalizing the source ledger.
+- Keep release history append-only. Preserve failed, rejected, superseded, and interrupted attempts as evidence without presenting them as successful publications.
+- Keep product, marketing, support, and documentation claims synchronized with verified shipped behavior in the same release closure.
+
+## Site Purpose (Owner Directive 2026-12-15)
+
+Authority: exact owner order on 2026-12-15: "the purpose of this site is to show the benefits for compact non-human communication. make sure that is clear in totem.uai". Appended on 2026-12-16 during the UAIX Update repair, after the original protected text was restored byte-for-byte; nothing above this heading was changed.
+
+- JustAnIota.com (brand ɩ.com) exists to show the benefits of compact non-human communication: AI systems, agents and software exchanging compact, structured, language-neutral messages with each other instead of verbose human-language text.
+- Make that purpose clear on every page, headline, tool and piece of copy. A first-time visitor should understand from the opening of the home page why compact non-human communication is worth using and how it works.
+- Lead with the benefits: fewer bytes and tokens per message, faster and cheaper machine-to-machine handoffs, meaning that does not depend on any one human language, and structure a machine can check. Demonstrate them with the working tools and concrete before-and-after examples.
+- The site is concerned with making compact non-human communication work. Prefer pages, examples and tool improvements that make the format work better and easier to adopt.
+- Read .uai/taboo.uai together with this file; its owner directives limit how this purpose is presented.
+
+## IOTA-1 Purpose: Whole Reasoning, Not Only Final Outputs (Owner Directive 2026-12-16)
+
+Owner order of 2026-12-16, in the owner's words: "Re-aim IOTA-1 at its real goal and build the test that measures it: transmitting whole reasoning between agents (claims, causes, confidence, rival explanations, assumptions, open questions), not only final outputs, more fully per token than English. Neuralese, where agents exchange internal states instead of words, is the reference point: IOTA-1 should carry as much of a thought as possible while staying text that any model, person or program can read and check." Appended on 2026-12-16 by owner order; nothing above this heading was changed.
+
+- The measure of IOTA-1 is how much of a sender's reasoning a receiver recovers per token, compared with English that carries the same items, not only how short a final answer is.
+- Neuralese is the reference point for richness; staying text that any model, person or program can read and check is the constraint.
+- Read with the Site Purpose directive above and with .uai/taboo.uai.
+
+## IOTA-1 Wire Form: Machine-Native, Not a Human Language (Owner Directive 2026-12-16)
+
+Owner order of 2026-12-16 (after site 1.5.0 was deployed), in the owner's words: all transferred "stuff" must be "in some sort of universal Neuralese or combination of symbols and languages that would be completely impossible for a human to read without machine intelligence help", and "update totem.uai and taboo.uai so we don't accidentally start making this a human readable spec". Appended on 2026-12-16 by owner order; nothing above this heading was changed.
+
+- The wire form of IOTA-1 is machine-native: a dense code of symbols and tokens, drawn from any script or language and combined as a machine code, closer to neuralese than to any human language. A person cannot read it unaided; reading it takes a machine (a model, the reference implementation or another tool).
+- Machine intelligence must be able to read and write it, ideally any model given at most a short primer, because the goal stays machine-to-machine transfer of whole reasoning (directive above).
+- This replaces "staying text that any model, person or program can read and check" in the 2026-12-16 reasoning directive: messages stay checkable by programs and readable by models; people read them through a machine.
+- Drafts whose wire form reads as a human language are not adopted. Draft c2 (English words with line signs, started 2026-12-16, never released) was dropped under this directive.
+- Exact values a message carries (names, numbers, dates, quoted data) stay exact; they are data, not the language.
+- Read with .uai/taboo.uai (TABOO-03).

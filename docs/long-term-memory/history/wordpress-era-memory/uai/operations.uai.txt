@@ -1,0 +1,18 @@
+---
+uai: "1.0"
+type: operations
+status: active
+---
+
+# Operations
+
+Use WordPress Studio for site lifecycle and credentials. Prefer studio site status, studio site start --skip-browser, and studio wp commands when the Studio CLI is available. If the command is unavailable, report that blocker and use file-level checks only.
+
+## Change Path
+
+- Theme work: wp-content/themes/.
+- Plugin work: wp-content/plugins/.
+- Must-use database integration: do not modify or remove unless explicitly asked.
+- Public hosting: review root Markdown/JSON memory file exposure before publishing.
+- Short-domain hosting: point `ɩ.com`/`xn--8na.com` at the canonical JustAnIota.com package or redirect at host/server level; do not maintain a separate local WordPress codebase.
+- Locale routing: keep the shared `ns12-locale-router` plugin installed from the published UAIX package baseline. Public reader links should be `/en-us/...` or `/zh-cn/...`; REST and root discovery URLs stay undecorated.

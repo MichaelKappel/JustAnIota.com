@@ -1,0 +1,51 @@
+---
+uai: "1.0"
+type: memory-maintenance
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Memory Maintenance
+
+## One root, three layers
+
+- Hot memory: `.uai/` at the site root. This is the only active AI memory root. Do not create another memory folder, wiki folder or scattered notes.
+- Durable memory: `docs/long-term-memory/` (UAIX docs-folder target, selected 2026-12-16). `.uai/long-term-memory.uai` is a pointer ledger: it points to content and does not hold it.
+- Evidence: `docs/long-term-memory/history/` (older memory kept for provenance) and `docs/long-term-memory/reports/` (retained copies of intake reports). Evidence is not authority and is not loaded by default.
+
+## Authority order
+
+Owner's current instruction > protected anchors (Totem, Taboo, Talisman) > current source code and tests > hot `.uai/` records > durable docs memory > evidence and history > old chat context.
+
+## Protected anchors
+
+- `.uai/totem.uai`, `.uai/taboo.uai` and `.uai/talisman.uai` are read-and-obey files. Change them only on an exact owner order naming the file and the operation. Suggesting a change is fine.
+- The original 2026-06/07 bytes of Totem and Taboo are kept as an exact prefix of each file. Owner-authorized additions are appended below them with their authority and date. `tests/run.php` checks the prefix digests recorded in `.uai/exports/manifest.json`.
+- `.uai/talisman.uai` is empty by owner decision (2026-12-15). Do not fill it without an owner order.
+
+## Write rules
+
+- Keep each current fact once, in its owning record. Replace stale statements instead of appending contradictions.
+- Remove obsolete, rejected, superseded and duplicated instructions from active records, indexes, exports and handoffs. Do not archive by default.
+- Keep historical material only for a stated purpose (evidence, recovery, research provenance). Label it non-authoritative and keep it out of default pickup.
+- File types: `.uai` for AI memory records, `.human` for human explanations, `.json` for structured data. Durable docs memory is Markdown.
+- Rewrite a healthy record only when its facts change. Do not touch files just to log a visit.
+
+## When to maintain
+
+- At every accepted work boundary: `short-term-memory.uai`, `progress.uai`, `next-recursive-prompt.uai`, and any owning record whose facts changed.
+- At every release: also regenerate `.uai/exports/manifest.json` with `php tests/run.php --write-manifest`, check `docs/long-term-memory/index.md`, and compact `progress.uai` (keep current focus and recent releases; durable lessons go to docs memory).
+- After intake: `intake-index.uai`, the owning records for accepted findings (with links to the exact report sections), and the report inventory in `docs/long-term-memory/reports/README.md`.
+
+## Visibility (three separate surfaces)
+
+- Repository publication policy: unknown. No repository was available in the 2026-12-16 update. Do not infer it from website rules.
+- Website access: restricted. `.uai/`, `docs/`, `tests/`, `build/`, `AGENTS.md` and `README.md` are denied before routing (Apache `.htaccess` plus nested `Require all denied`; PHP router 404; nginx rules in `README.md`). `robots.txt` is not access control.
+- Transfer custody: release zips are handed to the owner privately in chat. They contain the memory folders.
+- New or unclassified material defaults to restricted until the owner reviews it. Never store secrets, credentials or private personal data in memory.
+
+## Validation
+
+- `php tests/run.php` covers memory checks: protected prefixes, manifest digests, denial of memory paths over HTTP (GET and HEAD).
+- A cold read from `AGENTS.md` must find the configuration, current state, next task and proof without the previous chat.

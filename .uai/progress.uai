@@ -1,0 +1,60 @@
+---
+uai: "1.0"
+type: progress
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Progress
+
+WordPress-era progress (May to September 2026) is kept as evidence in `docs/long-term-memory/history/wordpress-era-memory/uai/progress.uai.txt`. Release notes are in the changelog at the end of `README.md`.
+
+## Current focus
+
+First, every session: the live check (`.uai/operations.uai`). Then draft m1, the machine-code IOTA-1 (Totem "IOTA-1 Wire Form", TABOO-03), measured by reasoning transfer (Totem "IOTA-1 Purpose"): kit r4 held for the owner, kit r3 with the owner, research batch R11 to R14 pending. Next task: `.uai/next-recursive-prompt.uai`.
+
+## 2026-12-17
+
+- Research batch R11 to R14 issued (UAIX Create Report Request(s)); memory cleaned with UAIX Reinforce and Clean for Pre-Handoff as a cleaning pass (superseded c1 statements repaired, old boundary lists retired, TABOO-03 in `AGENTS.md` and `.uai/readme.human`). Released as 1.7.1, memory and records only, which replaces the undeployed 1.7.0.
+- 1.7.0: m1 hardened by measurement, before any agent test. Word list extended to 52 concepts in fifteen languages with a generated vocabulary file (token costs and the languages each form is a common word in); m1 messages became templates so word-choice policies could be compared on the same 60 messages. The primer now teaches a language rotation (español, русский, Deutsch, Türkçe, Indonesia, 한국어, polski, Nederlands), the only policy that passed TABOO-03 everywhere with margin (worst share 0.30, was 0.33); m1 stays below English carrying the same items in both tokenizers (o200k −16% to −28%, cl100k −4% to −14%). Primer 587 tokens. Kit r4 still held. Live check at the start: production on 1.6.0.
+
+## 2026-12-16
+
+- 1.6.0: owner directives recorded (alpha toward beta, any part rewritable; wire form machine-native, Totem "IOTA-1 Wire Form" and TABOO-03, protected bytes unchanged). The English-like draft c2 was dropped before release. Built draft m1, a machine code: signs for structure, symbols for relations, exact values, and content words mixed across languages (none above a third), behind the version switch in `iota1.js` with 21 vectors, a 598-token primer, a draft word list and a TABOO-03 check program. Hand-written m1 carries each kit graph in 14 to 31% fewer o200k tokens than English carrying the same items (1 to 17% in cl100k), and all 60 hand-written m1 messages pass TABOO-03. Kit r3 now packs from frozen copies identical to the shipped zip; kit r4 (testing m1) is drafted and held. Live check at the start: production on 1.5.0 (deployed by the owner).
+- 1.5.0: IOTA-1 re-aimed at reasoning transfer by owner order (Totem directive appended, prefix byte-identical; `.uai/memory.uai` purpose section; overhaul plan re-aimed). Finished the open intake: Neuralese WS02, WS03 and WS05 recorded as observations (intake closed), all 32 converter files dispositioned (four manuscripts await the owner). Defined reasoning transfer (reference thought graph, recovery score, planted-error detection, fidelity per token, billed cost). Drafted the unpublished candidate 1.0.0-alpha.3.c1 behind a version switch in `iota1.js` (statement labels, `^label` citations, `+assume`, `+out`, `value~confidence`, conf range), with 21 candidate vectors, a 578-token candidate primer and measured costs per addition; the 79 alpha.2 vectors still pass and the published alpha.2 files are pinned. Built kit r3 (`build/agent-test-kit-r3/`): three seeded graphs, budgets 50/100/200, five arms and a no-message control, receiver probes plus a planted-error continuation, billed cost with and without caching, direct API only with relay as a fallback; `npm run dry` proves 100% for a perfect and 0% for an empty transfer. Agent Test Kit page: the test described as planned. Kit zip `iota1-agent-test-kit-r3.zip` sha256 7057ce300835d8a6aeb3ed8268a3d45a049a80ad0d8918a0f8d345ba2ea00cba (packed from the unzipped 1.5.0 release; verified from a fresh unzip: dry run, a fake Anthropic API with no sampling parameters and caching on the first system block, no keys in results, and the relay flow). Live check at the start: production on 1.4.0 (1.4.1 not deployed).
+- 1.4.1: ingested twenty research reports (UAIX Ingest Report Result(s), integrate-accepted; guidance and contract retrieved live and digest-matched). Retained them with digests, verified their measurable claims here (o200k counts, rewrites, Fisher tests, registry membership, primer size, Anthropic platform facts), rejected R01's token table and R10's token figures, and recorded observations, eleven proposals and five unresolved conflicts in `docs/long-term-memory/iota-1-overhaul.md`. Live check at the start: production on 1.4.0.
+- After 1.4.0: wrote the improvement plan after test 1 (behaviour, language alpha.3, primer, tests; decision rule) and issued ten self-contained research briefs R01 to R10 for independent agents.
+- 1.4.0: agent test 1 processed. Re-scored the 30 returned conversations with the kit's scorer (identical results, no integrity warnings), retained them with digests, published `iota-1/agent-test-1.json` and the results on the Agent Test Kit page, removed the claim that IOTA-1 costs about as many tokens as concise English (home page, Benchmarks page, specification), fixed the identifier rule on the specification page, and wrote primer revision 2 from the evidence. Built kit r2 (zip sha256 3e7d6e099c4f0ed4d1bc39b6161b68871c45f07b423866dc9c3592cd6ff4e9b8). Live check at the start: production on 1.3.0 (1.3.1 not deployed).
+- Agent tests assigned to a separate agent. Built the kit `iota1-agent-test-kit-1.0.0-alpha.2-r1.zip` (sha256 1c1c2ddf76c54ae34c5b3ded1c76cd5583ce6258e9bead548025a11b93a0be72; source `build/agent-test-kit/`): three tasks with private briefs and scripted outcome checks (ci-triage, data-handoff, scheduling), IOTA-1 and concise-English arms, a harness for the Anthropic and OpenAI-compatible APIs plus a relay mode for isolated sub-agents, and a scorer (success, outcome checks, transcript literals, valid-line rate through `iota1.js`, o200k tokens, the 15% bar). Verified: dry run from a fresh unzip with `npm install`, a fake API server (request shapes, a 429 retry, no keys in results), a deliberately flawed transcript (multi-line, guessed code, `#` sigil in an answer, non-ISO time) and a filled relay skeleton. Required pairs: same model; two vendors. Awaiting results.
+- 1.3.1: deployment made unmissable. The owner saw "Site version 1.1.1" after deploying 1.3.0; the agent found 1.3.0 answering only under `/justaniota-site/` (zip wrapper folder extracted in the web root). The owner moved the files and 1.3.0 passed the live check. Added root deploy zips built only by `build/release.php`, the live check `php tests/run.php --live=URL` with a diagnosis for each known failure, `.zip` denial, and a mandatory build/deploy/verify procedure with a live-state ledger in `.uai/operations.uai`, wired into AGENTS.md, the startup packet and the human front door.
+- 1.3.0: IOTA-1 1.0.0-alpha.2 published. Owner chose the `ɩ1` marker. Registry core@1 (263 concepts, en-US and zh-CN), L1 JSON Schema, 79 hand-written vectors with independent digests, reference implementation `iota1.js` (browser and Node), agent primer (about 1,500 tokens), measured benchmark, ten specification pages, tools rewired, build scripts in `build/iota-1/`, WordPress-era claims corrected. Syntax was revised twice after measuring; final result: about 64% fewer tokens than JSON and parity with concise English (published as measured).
+
+- Memory update (UAIX Update URL, `memory=docs-folder&loops=1&code=yes&project-add=website`), release 1.2.2:
+  - Restored the older memory into the single `.uai/` root. Totem and Taboo now start with their original protected bytes, followed by the owner's 2026-12-15 directives; Talisman untouched (empty by owner decision).
+  - Rewrote the typed records for the plain PHP site; added AGENTS.md, coding standards, system profile, agent pickup, receiver brief and continuation record; filled startup packet, memory maintenance, identity and world context.
+  - Created `docs/long-term-memory/` with an index, the IOTA-1 overhaul findings, the port record, retained report copies with digests, and the WordPress-era memory as evidence.
+  - Added `tests/run.php`; denied `docs/`, `tests/` and `AGENTS.md` over HTTP; renamed safety-named tool fields and reworded the remaining TABOO-01 strings.
+- IOTA-1 overhaul started: read key report sections, measured tokens, drafted registry core@1; paused for the memory update, then completed in 1.3.0.
+
+## 2026-12-15
+
+- 1.0.0: plain PHP rebuild of the WordPress theme 3.187.0, verified against a WordPress reference install.
+- 1.1.0: UAIX identity wording removed, dead links fixed, versioned zips and footer version.
+- 1.1.1: main header bar height reduced.
+- 1.2.0: owner purpose and content-limit directives recorded; 14 published strings reworded.
+- 1.2.1: empty universal UAIX files added.
+
+## Backlog (not yet authorized as tasks unless the owner says so)
+
+- Release truth: `/updates/` page, release date and last-published UTC time, `/.well-known/` current and history records (Totem `site-release-truth-v1`).
+- Decide which WordPress-era features return in the new IOTA-1 format: machine-readable registry and schemas, `llms.txt`, discovery records, examples (see `docs/long-term-memory/plain-php-port.md`).
+- Finish the intake review of the two 2026-12-16 report zips.
+- Automated accessibility check in `tests/run.php`.
+- A second, independently written IOTA-1 implementation (required before leaving alpha).
+- Registry additions found during agent tests.
+- Full content review of the remaining WordPress-era pages (about, implementations, roadmap) against what the site ships.
+
+## Done criteria for the agent tests
+
+At least two model pairs run the three kit tasks in IOTA-1 and in concise English (at least 5 runs per arm), transcripts checked with `node iota-1/iota1.js session`, results (task success, literal preservation, valid-line rate, tokens, turns) published on the site as measured, and registry or grammar changes that the runs justify shipped as 1.0.0-alpha.3.

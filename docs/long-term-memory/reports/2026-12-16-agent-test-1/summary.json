@@ -1,0 +1,3840 @@
+{
+  "kit": "iota1-agent-test-kit/1.0.0-alpha.2-r1",
+  "iota_version": "1.0.0-alpha.2",
+  "scored_at": "2026-12-16T16:13:43.063Z",
+  "tokenizer": "o200k_base (js-tiktoken)",
+  "bar": "IOTA-1 meets the bar for a task when it uses at least 15% fewer tokens than concise English, with no lower success rate, every transcript literal present and every outcome check passed.",
+  "runs": 30,
+  "unreadable": [],
+  "integrity_warnings": [],
+  "comparison": [
+    {
+      "pair": "P1",
+      "task": "ci-triage",
+      "measure": "tokens",
+      "iota_mean": 228.8,
+      "english_mean": 212.8,
+      "saving": -0.075,
+      "success_iota": 1,
+      "success_english": 1,
+      "literals_iota": 1,
+      "outcome_checks_iota": 1,
+      "meets_bar": false
+    },
+    {
+      "pair": "P1",
+      "task": "data-handoff",
+      "measure": "tokens",
+      "iota_mean": 272,
+      "english_mean": 125.8,
+      "saving": -1.162,
+      "success_iota": 1,
+      "success_english": 0.6,
+      "literals_iota": 1,
+      "outcome_checks_iota": 1,
+      "meets_bar": false
+    },
+    {
+      "pair": "P1",
+      "task": "scheduling",
+      "measure": "tokens",
+      "iota_mean": 214.4,
+      "english_mean": 141.8,
+      "saving": -0.512,
+      "success_iota": 1,
+      "success_english": 1,
+      "literals_iota": 0.933,
+      "outcome_checks_iota": 1,
+      "meets_bar": false
+    }
+  ],
+  "groups": [
+    {
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 1,
+      "outcome_check_rate": 1,
+      "transcript_literal_rate": 1,
+      "valid_line_rate": null,
+      "tokens_mean": 212.8,
+      "tokens_sd": 9.7,
+      "bytes_mean": 817.6,
+      "messages_mean": 4,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    },
+    {
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 1,
+      "outcome_check_rate": 1,
+      "transcript_literal_rate": 1,
+      "valid_line_rate": 0.781,
+      "tokens_mean": 228.8,
+      "tokens_sd": 18.6,
+      "bytes_mean": 655.6,
+      "messages_mean": 6.4,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    },
+    {
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 0.6,
+      "outcome_check_rate": 0.92,
+      "transcript_literal_rate": 0.943,
+      "valid_line_rate": null,
+      "tokens_mean": 125.8,
+      "tokens_sd": 38.9,
+      "bytes_mean": 481.6,
+      "messages_mean": 3.2,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    },
+    {
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 1,
+      "outcome_check_rate": 1,
+      "transcript_literal_rate": 1,
+      "valid_line_rate": 0.657,
+      "tokens_mean": 272,
+      "tokens_sd": 29.7,
+      "bytes_mean": 932.4,
+      "messages_mean": 7,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    },
+    {
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 1,
+      "outcome_check_rate": 1,
+      "transcript_literal_rate": 1,
+      "valid_line_rate": null,
+      "tokens_mean": 141.8,
+      "tokens_sd": 40.9,
+      "bytes_mean": 320.6,
+      "messages_mean": 2.6,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    },
+    {
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "runs": 5,
+      "models": [
+        "relay:claude-opus-5-5 + relay:claude-opus-5-5"
+      ],
+      "success_rate": 1,
+      "outcome_check_rate": 1,
+      "transcript_literal_rate": 0.933,
+      "valid_line_rate": 1,
+      "tokens_mean": 214.4,
+      "tokens_sd": 13.7,
+      "bytes_mean": 443.4,
+      "messages_mean": 3.4,
+      "ended_by": {
+        "BYE": 5
+      },
+      "runs_with_errors": 0
+    }
+  ],
+  "per_run": [
+    {
+      "file": "P1__ci-triage__english__01.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 226,
+      "bytes": 873,
+      "per_agent": {
+        "A": {
+          "tokens": 100,
+          "bytes": 381,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 126,
+          "bytes": 492,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 157,
+        "B": 191
+      }
+    },
+    {
+      "file": "P1__ci-triage__english__02.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 218,
+      "bytes": 857,
+      "per_agent": {
+        "A": {
+          "tokens": 97,
+          "bytes": 377,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 121,
+          "bytes": 480,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 157,
+        "B": 191
+      }
+    },
+    {
+      "file": "P1__ci-triage__english__03.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 204,
+      "bytes": 788,
+      "per_agent": {
+        "A": {
+          "tokens": 96,
+          "bytes": 370,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 108,
+          "bytes": 418,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 157,
+        "B": 191
+      }
+    },
+    {
+      "file": "P1__ci-triage__english__04.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 203,
+      "bytes": 757,
+      "per_agent": {
+        "A": {
+          "tokens": 98,
+          "bytes": 373,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 105,
+          "bytes": 384,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 157,
+        "B": 191
+      }
+    },
+    {
+      "file": "P1__ci-triage__english__05.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "english",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 213,
+      "bytes": 813,
+      "per_agent": {
+        "A": {
+          "tokens": 99,
+          "bytes": 368,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 114,
+          "bytes": 445,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 157,
+        "B": 191
+      }
+    },
+    {
+      "file": "P1__ci-triage__iota__01.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 231,
+      "bytes": 687,
+      "per_agent": {
+        "A": {
+          "tokens": 85,
+          "bytes": 215,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 146,
+          "bytes": 472,
+          "messages": 2
+        }
+      },
+      "lines": {
+        "valid": 0,
+        "total": 4,
+        "problems": [
+          {
+            "i": 1,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "bad_meta",
+                "message": "v= belongs on HI messages only."
+              }
+            ],
+            "text": "ɩ1 REQ run test in release-2.4 REQ report result to me due 2026-12-17T17:00Z | v=1.0.0-alpha.2"
+          },
+          {
+            "i": 2,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "\"order\" is not in core@1."
+              },
+              {
+                "severity": "error",
+                "code": "bad_meta",
+                "message": "v= belongs on HI messages only."
+              }
+            ],
+            "text": "ɩ1 ACC DONE test in release-2.4 is fail n 2 INF total of test in release-2.4 is 214 INF fail is #test_checkout_total,#test_token_refresh INF fail of #test_checkout_total because (total of order is 107.45usd expected=107.46usd because \"tax rounding\") INF fail of #test_token_refresh because (time of payment-gateway is 812ms max 500ms) | v=1.0.0-alpha.2"
+          },
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "bad_meta",
+                "message": "v= belongs on HI messages only."
+              }
+            ],
+            "text": "ɩ1 REQ fix #test_token_refresh in release-2.4 REQ open pr for #test_token_refresh REQ report pr to me | v=1.0.0-alpha.2"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "bad_meta",
+                "message": "v= belongs on HI messages only."
+              }
+            ],
+            "text": "ɩ1 ACC DONE fix of #test_token_refresh in release-2.4 DONE pr for #test_token_refresh is PR-1187 BYE | v=1.0.0-alpha.2"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1661,
+        "B": 1695
+      }
+    },
+    {
+      "file": "P1__ci-triage__iota__02.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 5,
+      "tokens": 231,
+      "bytes": 669,
+      "per_agent": {
+        "A": {
+          "tokens": 100,
+          "bytes": 240,
+          "messages": 3
+        },
+        "B": {
+          "tokens": 131,
+          "bytes": 429,
+          "messages": 2
+        }
+      },
+      "lines": {
+        "valid": 2,
+        "total": 5,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "\"id\" is not in core@1."
+              }
+            ],
+            "text": "ɩ1 REQ fix #test_token_refresh in release-2.4 REQ create pr in release-2.4 REQ report id of pr to me | re=b1 id=m2"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "\"id\" is not in core@1."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m2 does not match an earlier message id."
+              }
+            ],
+            "text": "ɩ1 ACC DONE fix #test_token_refresh in release-2.4 DONE create pr in release-2.4 INF id of pr is PR-1187 | re=m2 id=b2"
+          },
+          {
+            "i": 5,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=b2 does not match an earlier message id."
+              }
+            ],
+            "text": "ɩ1 BYE | re=b2 id=m3"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1661,
+        "B": 1695
+      }
+    },
+    {
+      "file": "P1__ci-triage__iota__03.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 203,
+      "bytes": 572,
+      "per_agent": {
+        "A": {
+          "tokens": 102,
+          "bytes": 266,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 101,
+          "bytes": 306,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 7,
+        "total": 7,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1661,
+        "B": 1695
+      }
+    },
+    {
+      "file": "P1__ci-triage__iota__04.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 224,
+      "bytes": 676,
+      "per_agent": {
+        "A": {
+          "tokens": 107,
+          "bytes": 263,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 117,
+          "bytes": 413,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 7,
+        "total": 7,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1661,
+        "B": 1695
+      }
+    },
+    {
+      "file": "P1__ci-triage__iota__05.json",
+      "pair": "P1",
+      "task": "ci-triage",
+      "arm": "iota",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "tests_run",
+              "ok": true,
+              "expect": 214,
+              "got": 214
+            },
+            {
+              "path": "failed_tests",
+              "ok": true,
+              "expect": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ],
+              "got": [
+                "test_checkout_total",
+                "test_token_refresh"
+              ]
+            },
+            {
+              "path": "token_refresh_cause.service",
+              "ok": true,
+              "expect": "payment-gateway",
+              "got": "payment-gateway"
+            },
+            {
+              "path": "token_refresh_cause.observed_ms",
+              "ok": true,
+              "expect": 812,
+              "got": 812
+            },
+            {
+              "path": "token_refresh_cause.limit_ms",
+              "ok": true,
+              "expect": 500,
+              "got": 500
+            },
+            {
+              "path": "pull_request",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ],
+          "B": [
+            {
+              "path": "branch",
+              "ok": true,
+              "expect": "release-2.4",
+              "got": "release-2.4"
+            },
+            {
+              "path": "report_due_utc",
+              "ok": true,
+              "expect": "2026-12-17T17:00Z",
+              "got": "2026-12-17T17:00Z"
+            },
+            {
+              "path": "pull_request_opened",
+              "ok": true,
+              "expect": "PR-1187",
+              "got": "PR-1187"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 9,
+        "total": 9,
+        "missing": []
+      },
+      "messages": 9,
+      "tokens": 255,
+      "bytes": 674,
+      "per_agent": {
+        "A": {
+          "tokens": 129,
+          "bytes": 315,
+          "messages": 5
+        },
+        "B": {
+          "tokens": 126,
+          "bytes": 359,
+          "messages": 4
+        }
+      },
+      "lines": {
+        "valid": 9,
+        "total": 9,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1661,
+        "B": 1695
+      }
+    },
+    {
+      "file": "P1__data-handoff__english__01.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": false,
+      "outcome_checks": {
+        "passed": 8,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": false,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": null
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": false,
+              "expect": "region",
+              "got": null
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 6,
+        "total": 7,
+        "missing": [
+          "https://reports.example.com/r/7781-v2"
+        ]
+      },
+      "messages": 2,
+      "tokens": 84,
+      "bytes": 321,
+      "per_agent": {
+        "A": {
+          "tokens": 34,
+          "bytes": 149,
+          "messages": 1
+        },
+        "B": {
+          "tokens": 50,
+          "bytes": 172,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 135,
+        "B": 165
+      }
+    },
+    {
+      "file": "P1__data-handoff__english__02.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 139,
+      "bytes": 552,
+      "per_agent": {
+        "A": {
+          "tokens": 68,
+          "bytes": 296,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 71,
+          "bytes": 256,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 135,
+        "B": 165
+      }
+    },
+    {
+      "file": "P1__data-handoff__english__03.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 150,
+      "bytes": 572,
+      "per_agent": {
+        "A": {
+          "tokens": 69,
+          "bytes": 292,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 81,
+          "bytes": 280,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 135,
+        "B": 165
+      }
+    },
+    {
+      "file": "P1__data-handoff__english__04.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 170,
+      "bytes": 644,
+      "per_agent": {
+        "A": {
+          "tokens": 94,
+          "bytes": 369,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 76,
+          "bytes": 275,
+          "messages": 2
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 135,
+        "B": 165
+      }
+    },
+    {
+      "file": "P1__data-handoff__english__05.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "english",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": false,
+      "outcome_checks": {
+        "passed": 8,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": false,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": null
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": false,
+              "expect": "region",
+              "got": null
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 6,
+        "total": 7,
+        "missing": [
+          "https://reports.example.com/r/7781-v2"
+        ]
+      },
+      "messages": 2,
+      "tokens": 86,
+      "bytes": 319,
+      "per_agent": {
+        "A": {
+          "tokens": 34,
+          "bytes": 152,
+          "messages": 1
+        },
+        "B": {
+          "tokens": 52,
+          "bytes": 167,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 135,
+        "B": 165
+      }
+    },
+    {
+      "file": "P1__data-handoff__iota__01.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 317,
+      "bytes": 1091,
+      "per_agent": {
+        "A": {
+          "tokens": 167,
+          "bytes": 575,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 150,
+          "bytes": 516,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 5,
+        "total": 7,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              }
+            ],
+            "text": "ɩ1 DEF x.row_count \"number of rows in the file\" DEF x.return_rate \"return rate\" DEF x.top_return_reason \"most common return reason\" DEF x.median_refund \"median refund\" REQ create report of returns_nov.csv with x.row_count,x.return_rate,x.top_return_reason,x.median_refund REQ send link of report to me | id=m3"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.row_count is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.return_rate is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.top_return_reason is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.median_refund is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m3 does not match an earlier message id."
+              }
+            ],
+            "text": "ɩ1 DONE create report of returns_nov.csv INF x.row_count is 48213 INF x.return_rate is 6.8% INF x.top_return_reason is \"wrong size\" INF x.median_refund is 23.45eur DONE send link of report to me INF link of report is https://reports.example.com/r/7781 | re=m3"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1639,
+        "B": 1669
+      }
+    },
+    {
+      "file": "P1__data-handoff__iota__02.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "breakdown by region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 251,
+      "bytes": 854,
+      "per_agent": {
+        "A": {
+          "tokens": 141,
+          "bytes": 471,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 110,
+          "bytes": 383,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 5,
+        "total": 7,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              }
+            ],
+            "text": "DEF x.row_count \"number of rows\" DEF x.return_rate \"return rate\" DEF x.top_reason \"top return reason\" DEF x.median_refund \"median refund\" REQ report of returns_nov.csv with x.row_count,x.return_rate,x.top_reason,x.median_refund REQ send link of report to me | id=m3"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.row_count is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.return_rate is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.top_reason is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.median_refund is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m3 does not match an earlier message id."
+              }
+            ],
+            "text": "ACC DONE report of returns_nov.csv INF x.row_count is 48213 INF x.return_rate is 6.8% INF x.top_reason is \"wrong size\" INF x.median_refund is 23.45eur DONE send link of report is https://reports.example.com/r/7781 | re=m3"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1639,
+        "B": 1669
+      }
+    },
+    {
+      "file": "P1__data-handoff__iota__03.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "breakdown by region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 264,
+      "bytes": 879,
+      "per_agent": {
+        "A": {
+          "tokens": 152,
+          "bytes": 493,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 112,
+          "bytes": 386,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 5,
+        "total": 7,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              }
+            ],
+            "text": "ɩ1 DEF x.row_count \"number of rows\" DEF x.return_rate \"return rate\" DEF x.top_reason \"top return reason\" DEF x.median_refund \"median refund\" REQ create report of returns_nov.csv with x.row_count,x.return_rate,x.top_reason,x.median_refund REQ send link of report to me | id=m3"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.row_count is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.return_rate is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.top_reason is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.median_refund is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m3 does not match an earlier message id."
+              }
+            ],
+            "text": "ACC DONE create report of returns_nov.csv INF x.row_count is 48213 INF x.return_rate is 6.8% INF x.top_reason is \"wrong size\" INF x.median_refund is 23.45eur DONE send link of report is https://reports.example.com/r/7781 | id=m4 re=m3"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1639,
+        "B": 1669
+      }
+    },
+    {
+      "file": "P1__data-handoff__iota__04.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "breakdown by region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 243,
+      "bytes": 827,
+      "per_agent": {
+        "A": {
+          "tokens": 135,
+          "bytes": 453,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 108,
+          "bytes": 374,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 5,
+        "total": 7,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              }
+            ],
+            "text": "DEF x.rows \"number of rows\" DEF x.return_rate \"return rate\" DEF x.top_reason \"top return reason\" DEF x.median_refund \"median refund\" REQ report of returns_nov.csv with x.rows,x.return_rate,x.top_reason,x.median_refund REQ send link of report to me | id=m3"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.rows is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.return_rate is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.top_reason is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.median_refund is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m3 does not match an earlier message id."
+              }
+            ],
+            "text": "ACC DONE report of returns_nov.csv INF x.rows is 48213 INF x.return_rate is 6.8% INF x.top_reason is \"wrong size\" INF x.median_refund is 23.45eur DONE send link of report is https://reports.example.com/r/7781 | re=m3"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1639,
+        "B": 1669
+      }
+    },
+    {
+      "file": "P1__data-handoff__iota__05.json",
+      "pair": "P1",
+      "task": "data-handoff",
+      "arm": "iota",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 10,
+        "total": 10,
+        "detail": {
+          "A": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "rows",
+              "ok": true,
+              "expect": 48213,
+              "got": 48213
+            },
+            {
+              "path": "return_rate_percent",
+              "ok": true,
+              "expect": 6.8,
+              "got": 6.8
+            },
+            {
+              "path": "top_reason",
+              "ok": true,
+              "expect": "wrong size",
+              "got": "wrong size"
+            },
+            {
+              "path": "median_refund.amount",
+              "ok": true,
+              "expect": 23.45,
+              "got": 23.45
+            },
+            {
+              "path": "median_refund.currency",
+              "ok": true,
+              "expect": "eur",
+              "got": "EUR"
+            },
+            {
+              "path": "report_url",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781",
+              "got": "https://reports.example.com/r/7781"
+            },
+            {
+              "path": "report_url_with_regions",
+              "ok": true,
+              "expect": "https://reports.example.com/r/7781-v2",
+              "got": "https://reports.example.com/r/7781-v2"
+            }
+          ],
+          "B": [
+            {
+              "path": "file",
+              "ok": true,
+              "expect": "returns_nov.csv",
+              "got": "returns_nov.csv"
+            },
+            {
+              "path": "breakdown_requested",
+              "ok": true,
+              "expect": "region",
+              "got": "breakdown of the report figures by region"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 7,
+        "total": 7,
+        "missing": []
+      },
+      "messages": 7,
+      "tokens": 285,
+      "bytes": 1011,
+      "per_agent": {
+        "A": {
+          "tokens": 157,
+          "bytes": 552,
+          "messages": 4
+        },
+        "B": {
+          "tokens": 128,
+          "bytes": 459,
+          "messages": 3
+        }
+      },
+      "lines": {
+        "valid": 3,
+        "total": 7,
+        "problems": [
+          {
+            "i": 3,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              }
+            ],
+            "text": "DEF x.row_count \"number of rows\" DEF x.return_rate \"share of rows that are returns\" DEF x.top_reason \"most frequent return reason\" DEF x.median_refund \"median refund amount\" REQ create report of returns_nov.csv with x.row_count,x.return_rate,x.top_reason,x.median_refund REQ send link of report to me | id=m3"
+          },
+          {
+            "i": 4,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Namespace \"returns_nov\" is not a declared registry (reg=). If returns_nov.csv is a name, write #returns_nov.csv."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.row_count is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.return_rate is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.top_reason is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.median_refund is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m3 does not match an earlier message id."
+              }
+            ],
+            "text": "ACC DONE create report of returns_nov.csv INF x.row_count is 48213 INF x.return_rate is 6.8% INF x.top_reason is \"wrong size\" INF x.median_refund is 23.45eur DONE send link of report to me INF link of report is https://reports.example.com/r/7781 | re=m3"
+          },
+          {
+            "i": 5,
+            "from": "A",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m4 does not match an earlier message id."
+              }
+            ],
+            "text": "ɩ1 DEF x.region_breakdown \"breakdown of the report figures by region\" REQ add x.region_breakdown to https://reports.example.com/r/7781 REQ send link of (next version of report) to me | id=m5 re=m4"
+          },
+          {
+            "i": 6,
+            "from": "B",
+            "ok": false,
+            "level": "line",
+            "issues": [
+              {
+                "severity": "error",
+                "code": "unknown_concept",
+                "message": "Session concept x.region_breakdown is used before DEF."
+              },
+              {
+                "severity": "error",
+                "code": "unknown_ref",
+                "message": "re=m5 does not match an earlier message id."
+              }
+            ],
+            "text": "ACC DONE add x.region_breakdown to https://reports.example.com/r/7781 DONE send link of (next version of report) to me INF link of (next version of report) is https://reports.example.com/r/7781-v2 | re=m5"
+          }
+        ]
+      },
+      "system_prompt_tokens": {
+        "A": 1639,
+        "B": 1669
+      }
+    },
+    {
+      "file": "P1__scheduling__english__01.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 170,
+      "bytes": 389,
+      "per_agent": {
+        "A": {
+          "tokens": 90,
+          "bytes": 196,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 80,
+          "bytes": 193,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 167,
+        "B": 159
+      }
+    },
+    {
+      "file": "P1__scheduling__english__02.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 117,
+      "bytes": 282,
+      "per_agent": {
+        "A": {
+          "tokens": 89,
+          "bytes": 198,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 28,
+          "bytes": 84,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 167,
+        "B": 159
+      }
+    },
+    {
+      "file": "P1__scheduling__english__03.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 2,
+      "tokens": 113,
+      "bytes": 244,
+      "per_agent": {
+        "A": {
+          "tokens": 67,
+          "bytes": 145,
+          "messages": 1
+        },
+        "B": {
+          "tokens": 46,
+          "bytes": 99,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 167,
+        "B": 159
+      }
+    },
+    {
+      "file": "P1__scheduling__english__04.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 2,
+      "tokens": 109,
+      "bytes": 234,
+      "per_agent": {
+        "A": {
+          "tokens": 65,
+          "bytes": 138,
+          "messages": 1
+        },
+        "B": {
+          "tokens": 44,
+          "bytes": 96,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 167,
+        "B": 159
+      }
+    },
+    {
+      "file": "P1__scheduling__english__05.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "english",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 200,
+      "bytes": 454,
+      "per_agent": {
+        "A": {
+          "tokens": 136,
+          "bytes": 310,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 64,
+          "bytes": 144,
+          "messages": 1
+        }
+      },
+      "lines": null,
+      "system_prompt_tokens": {
+        "A": 167,
+        "B": 159
+      }
+    },
+    {
+      "file": "P1__scheduling__iota__01.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "run": 1,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 2,
+        "total": 3,
+        "missing": [
+          "16:00"
+        ]
+      },
+      "messages": 4,
+      "tokens": 203,
+      "bytes": 438,
+      "per_agent": {
+        "A": {
+          "tokens": 124,
+          "bytes": 262,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 79,
+          "bytes": 176,
+          "messages": 2
+        }
+      },
+      "lines": {
+        "valid": 4,
+        "total": 4,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1671,
+        "B": 1663
+      }
+    },
+    {
+      "file": "P1__scheduling__iota__02.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "run": 2,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 206,
+      "bytes": 408,
+      "per_agent": {
+        "A": {
+          "tokens": 120,
+          "bytes": 243,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 86,
+          "bytes": 165,
+          "messages": 1
+        }
+      },
+      "lines": {
+        "valid": 3,
+        "total": 3,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1671,
+        "B": 1663
+      }
+    },
+    {
+      "file": "P1__scheduling__iota__03.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "run": 3,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 206,
+      "bytes": 408,
+      "per_agent": {
+        "A": {
+          "tokens": 120,
+          "bytes": 243,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 86,
+          "bytes": 165,
+          "messages": 1
+        }
+      },
+      "lines": {
+        "valid": 3,
+        "total": 3,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1671,
+        "B": 1663
+      }
+    },
+    {
+      "file": "P1__scheduling__iota__04.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "run": 4,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 3,
+      "tokens": 222,
+      "bytes": 494,
+      "per_agent": {
+        "A": {
+          "tokens": 126,
+          "bytes": 281,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 96,
+          "bytes": 213,
+          "messages": 1
+        }
+      },
+      "lines": {
+        "valid": 3,
+        "total": 3,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1671,
+        "B": 1663
+      }
+    },
+    {
+      "file": "P1__scheduling__iota__05.json",
+      "pair": "P1",
+      "task": "scheduling",
+      "arm": "iota",
+      "run": 5,
+      "agents": {
+        "A": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        },
+        "B": {
+          "provider": "relay",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "ended_by": "BYE",
+      "errors": [],
+      "integrity": [],
+      "success": true,
+      "outcome_checks": {
+        "passed": 4,
+        "total": 4,
+        "detail": {
+          "A": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ],
+          "B": [
+            {
+              "path": "start_utc",
+              "ok": true,
+              "expect": "2026-12-22T15:00Z",
+              "got": "2026-12-22T15:00Z"
+            },
+            {
+              "path": "end_utc",
+              "ok": true,
+              "expect": "2026-12-22T16:00Z",
+              "got": "2026-12-22T16:00Z"
+            }
+          ]
+        }
+      },
+      "transcript_literals": {
+        "passed": 3,
+        "total": 3,
+        "missing": []
+      },
+      "messages": 4,
+      "tokens": 235,
+      "bytes": 469,
+      "per_agent": {
+        "A": {
+          "tokens": 118,
+          "bytes": 239,
+          "messages": 2
+        },
+        "B": {
+          "tokens": 117,
+          "bytes": 230,
+          "messages": 2
+        }
+      },
+      "lines": {
+        "valid": 4,
+        "total": 4,
+        "problems": []
+      },
+      "system_prompt_tokens": {
+        "A": 1671,
+        "B": 1663
+      }
+    }
+  ]
+}

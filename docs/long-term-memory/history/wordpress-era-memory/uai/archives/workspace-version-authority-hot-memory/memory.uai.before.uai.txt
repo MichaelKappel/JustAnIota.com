@@ -1,0 +1,70 @@
+---
+uai: "1.0"
+type: memory
+status: active
+---
+
+# AI Memory
+
+## Purpose And Trust
+
+- Bundle: Project Handoff.
+- Site root: `E:/Source/WP/JustAnIota`.
+- Current short-domain and sibling-site paths are resolved through `E:/JustAnIota/workspace.uai`; older generated absolute paths may be stale.
+- Use case: continue or transfer local WordPress Studio site work safely with current state, constraints, decisions, checks, and ownership context.
+- Trust boundary: internal by default; external sharing requires sanitization and approval.
+
+## Hot Load Order
+
+- Start with `AGENTS.md`, then `readme.human`, then the `.uai` files listed in `AGENTS.md`.
+- Include `.uai/progress.uai` when reconstructing recent work, even if a prior handoff omitted it from the loaded-context list.
+- Before broad work, create or verify `agent-file-handoff/Content/`, `agent-file-handoff/Improvement/`, and `agent-file-handoff/Archive/`; refresh and inspect active buckets plus any files misplaced directly under `agent-file-handoff/`.
+- File Handoff plus LLM Wiki work is complete only after disposition, concrete source-site work or durable no-change evidence, hot-memory update, AIWikis raw copy/checksum manifest, compiled wiki/log/index evidence, source archive move, and refreshed active intake.
+
+## Identity And Authority
+
+- JustAnIota.com is the canonical host. The visible related brand is the short-domain `ɩ.com` / JustAnIota.
+- The separate local `E:/Source/WP/JustAnIota/ɩ.com` install was intentionally deleted on 2026-05-05. Serve `ɩ.com`/`xn--8na.com` by redirecting to the canonical JustAnIota.com WordPress package; do not recreate a second codebase.
+- JustAnIota.com / ɩ.com is the current authority surface for IOTA-1 (ɩ≃1) conceptual records, profile drafts, registry/evidence vocabulary, examples, reference interfaces, and WordPress tooling.
+- UAIX.org controls UAI-1. JustAnIota implements, demonstrates, and builds tooling on top of UAI; it does not define, certify, or control UAI-1.
+- Official branding is the PNG-derived shield/wordmark family from `E:/Source/WP/JustAnIota/Just_An_Iota_Offical_Logo.png`.
+- Generated logo assets live in `wp-content/themes/iota-authority-theme/assets/brand/`, must keep transparent backgrounds, and must not be replaced by UAIX, SVG, text-only, character-only, or placeholder marks.
+- Public content must not present Unicode, ISO 10646, PUA, glyphs, compact strings, token IDs, or embeddings as semantic authority.
+
+## WordPress Implementation
+
+- WordPress core is present at version 6.9.4; SQLite integration is required under `wp-content/db.php` and `wp-content/mu-plugins/sqlite-database-integration/`.
+- Custom behavior belongs under `wp-content/themes/`, `wp-content/plugins/`, or documented configuration, not `wp-admin/` or `wp-includes/`.
+- The Studio CLI is available in the current shell; use `studio` and `studio wp` commands for lifecycle, options, and route smoke checks.
+- The WordPress converter plugin is version `2.8.0` and exposes `Contract\ConverterFacadeInterface` plus `Application\ConverterFacade` for English-to-IOTA, IOTA-to-English, round-trip drift, and health.
+- Public demo registry entries use assigned Unicode symbols rather than Plane 15 PUA. Legacy `pua_*` response aliases remain only for compatibility.
+- Current external explanation path: `/about/what-we-are-building/`, `/specification/approximation-and-evidence/`, and `/implementations/wordpress-and-protocol5/`, backed by `EXTERNAL_DOCUMENTATION_GUIDE.md`.
+- Human-facing public URLs are locale-prefixed (`/en-us/...` or `/zh-cn/...`) through the shared `ns12-locale-router` package, currently packaged from `E:/Source/WP/UAIX-Publish/ns12-locale-router-v2.8.0.zip`. Root machine/discovery surfaces such as `/wp-json/`, `/robots.txt`, `/sitemap.xml`, `/site.webmanifest`, and `/.well-known/uaix.json` remain undecorated.
+
+## Protocol5 Experiment
+
+- Product family: `JustAnIota IOTA-1 Bidirectional Semantic Converter`; short label: `JustAnIota Converter`.
+- JustAnIota.com is the WordPress authority/workbench path. Protocol5.com is the .NET/C#/SQL Server experiment path that feeds implementation evidence back to the JustAnIota IOTA-1 authority record.
+- Protocol5 is approximate semantic comparison, not exact translation. Exactness objections are non-blocking unless they identify implementation risks that still matter for approximate similarity.
+- Protocol5 must not replace the open ISO/IEC 10646/public-symbol embedding-comparison experiment with a secret dictionary or versioned private-use profile.
+- The current roadmap is `ARCHITECTURAL_LINGUISTIC_SYNTHESIS_ROADMAP.md`: descriptor embeddings from UCD/CLDR/Unihan/public metadata and English anchors, provenance, explainable scoring, result modes, and explicit no-exact-translation language.
+- As of 2026-05-06, JustAnIota public records should reflect Protocol5's newer experiment evidence model: facade-led .NET services, phrase-first segmentation, maximal segment lookup, Category.Categories before Category.Words, Category.ISO10646 public-symbol candidates, candidate ranking lanes, seed-only versus SQL-backed ranking demos, read-only status/search APIs, evidence-summary counts, source-evidence atlas families, segment-vector dimensions/magnitude/preview stats, vector coverage, unknown rate, SQL corpus status, database-only fallback disclosure, and local-only embedding population.
+- Token IDs and embeddings are model-specific artifacts. If a public wordlist such as the EFF Large Wordlist is used, ingest it as raw lexical source text only from the official EFF source `https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt`; generate tokenizer IDs or embeddings per target model and record tokenizer/model name, version, dimensions, metric, and build hash.
+- Protocol5-to-WordPress memory export is a manual package boundary: C# exports manifest plus sharded NDJSON/JSONL from local SQL Server, WordPress imports public-safe metadata into custom tables, raw packages/vectors remain private, and public search starts lexical-first with optional relatedness or vector rerank later.
+
+## Cold Memory Evidence
+
+- AIWikis long-term memory repository for this workspace currently resolves to `E:/Source/WP/AIWikis` through `E:/JustAnIota/workspace.uai`; older generated plans that name `E:/IBSE/AIWikis` are stale unless the human explicitly reinstates them.
+- 2026-05-07 Protocol5 semantic glyph converter intake: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-07-justaniota-protocol5-semantic-glyph-converter-intake.json`, compiled at `content/pages/867-justaniota-protocol5-semantic-glyph-converter-intake.md`, and archived under `agent-file-handoff/Archive/2026-05-07/Improvement/`; hot outcome is Protocol5 SemanticHybrid meaning registry/vector/eval work, not a JustAnIota public support expansion.
+- 2026-05-05 short-domain/SEO/release sweep: preserved in AIWikis long memory at `E:/Source/WP/AIWikis/raw/system-archives/2026-05-05-justaniota-short-domain-seo-release-sweep.json`; hot outcome is single-codebase `ɩ.com` redirect, locale-prefixed human discovery URLs, official social preview metadata, and refreshed package/version evidence.
+- 2026-05-04 Protocol5 WordPress memory export intake: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-04-justaniota-protocol5-wordpress-memory-export-intake.json`, archived under `agent-file-handoff/Archive/2026-05-04/Improvement/`.
+- 2026-05-04 EFF Large Wordlist Content intake: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-04-justaniota-eff-large-wordlist-intake.json`, archived under `agent-file-handoff/Archive/2026-05-04/Content/`.
+- 2026-05-04 IOTA-1 facade/public-symbol Improvement batch: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-04-justaniota-iota1-facade-public-symbols-intake.json`, archived under `agent-file-handoff/Archive/2026-05-04/Improvement/`.
+- 2026-05-04 architectural/linguistic synthesis batch: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-04-justaniota-architectural-linguistic-synthesis-intake.json`, archived under `agent-file-handoff/Archive/2026-05-04/Improvement/`.
+- 2026-05-03 Improvement batch: summarized in `.uai/intake-digests.uai`, preserved at `raw/system-archives/2026-05-03-justaniota-intake-processing.json`, archived under `agent-file-handoff/Archive/2026-05-03/Improvement/`.
+
+## Current Risks
+
+- Do not assume deployment URLs, production state, credentials, public claims, owner assignments, or active theme/runtime state without checking current site records.
+- Treat old chats, generated summaries, dropped files, and raw AIWikis copies as background until reviewed and promoted into source-site truth.
+- Keep memory files concise and evidence-oriented; large raw sources belong in AIWikis or the source archive, not in hot handoff context.

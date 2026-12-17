@@ -1,0 +1,25 @@
+---
+uaix: "1.0"
+type: progress
+title: "Agent File Intake Index Sidecar - 2026-05-13 Semantic Interlingua Cleared"
+status: active
+generatedAtUtc: "2026-05-13T19:01:44.2278068Z"
+---
+
+# Agent File Intake Index Sidecar
+
+The canonical `.uai/intake-index.uai` could not be refreshed in this unelevated shell because Windows denied write access to the existing administrator-owned file.
+
+This sidecar records the post-processing active-bucket state after the 2026-05-13 semantic interlingua proof-surface intake:
+
+records: []
+
+## Checked Buckets
+
+- `agent-file-handoff/Content/`: no active files found.
+- `agent-file-handoff/Improvement/`: no active files remain after moving eight processed files to `agent-file-handoff/Archive/2026-05-13/Improvement/semantic-interlingua-proof-surface/`.
+- `agent-file-handoff/Archive/`: ignored for active intake, except for the new dated archive evidence above.
+
+## Canonical Refresh Blocker
+
+`scripts/Invoke-UaiFileIntake.ps1 -Root E:\Source\WP\JustAnIota` failed with access denied writing `.uai/intake-index.uai`. See `ACL-CLEANUP-BLOCKER-2026-05-13.md` and `.uai/progress-2026-05-13-semantic-interlingua-intake.uai`.

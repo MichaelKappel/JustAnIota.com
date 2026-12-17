@@ -1,0 +1,109 @@
+{
+  "kit": "iota1-agent-test-kit/1.0.0-alpha.2-r1",
+  "task": "scheduling",
+  "arm": "iota",
+  "pair": "P1",
+  "run": 4,
+  "agents": {
+    "A": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    },
+    "B": {
+      "provider": "relay",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "params": {
+    "temperature": "provider default",
+    "max_messages": 16,
+    "mode": "relay"
+  },
+  "hashes": {
+    "system_A": "37355ea2c574750b03f8a3f9d5719e73f71ee58d874793e5d89b80bb904c34da",
+    "system_B": "a72deeeb401dc7ad3b5d7370bd6aa47494703fafaca7d9ee9d43c1eb8a4eed5c",
+    "tasks.json": "6a08298fabd781232857af330acc1264212e950752dd46c069926b0050d3125d",
+    "iota-1/primer.txt": "9bb38ce904590db1a890a3c74ea1cc72bad2781b37f69d87ddd2b58ddfcbcea7",
+    "iota-1/iota1.js": "8b308e7e406006e472e33a0356dd3aae69ff8be358536376eee995322f3e8986",
+    "iota-1/core-registry.json": "6f6ed4e2e0f94a7fce5ad43db36865a8fbd82b6c2bc654bf2045091ea6a33ef4",
+    "kit.mjs": "3d4764373cbcc11dba211447744eb2d59612e728acec66b10cf23c0e19892b4b",
+    "run.mjs": "d3a6e2de832461ec8b73a46159c3bb4b049272a1403e07147efa1a10e7c39eca",
+    "score.mjs": "4a7d25914eec844833db7f7c5eb41a0faf1cd2e4520bc9feecf5671a376cc06a"
+  },
+  "relay": {
+    "instructions": "Start two fresh, isolated sub-agents. Give sub-agent A only system.A and sub-agent B only system.B, verbatim. Send A the kickoff as its first user message. Then pass each reply, verbatim and complete, to the other sub-agent as its next user message, and append it to messages as {from, text}. Stop after a message containing BYE or after max_messages messages. Then send each sub-agent its outcome_prompt (appended to the last message it received, if that message is the one it has not answered) and put its reply, verbatim, in outcomes.X.raw and the parsed JSON in outcomes.X.json. Set ended_by to BYE, max_messages or error, and started/finished to ISO times. Never edit, shorten, translate or fix any message.",
+    "system": {
+      "A": "You are agent A. You talk to agent B only in IOTA-1 lines.\nRules: read the IOTA-1 primer below; send exactly one line per message; never guess a code you do not know (answer ERR unknown_concept); copy every name, number and time exactly; no prose. When the task is complete, end the session with BYE.\nTask: You manage Ana's calendar. With B, who manages Ben's calendar, arrange one 60-minute meeting between Ana and Ben. Ana is free (all times UTC): 2026-12-21 09:00-12:00, 2026-12-22 14:00-17:00, 2026-12-23 10:00-11:00. You do not know Ben's calendar. Agree on exactly one slot that fits both calendars, and end the session when both sides have confirmed the same slot.\n--- IOTA-1 primer ---\nIOTA-1 (ɩ≃1) 1.0.0-alpha.2 — agent primer\nSource: https://justaniota.com/en-us/specification/iota-1/ . Status: alpha, may change.\nRegistry: core@1 https://justaniota.com/iota-1/core-registry.json\n\nIOTA-1 is a compact, exact message format for agents. One message is one line.\n\nLINE\nɩ1 ACT head object role value key=value +flag ACT ... | field=value ...\n- The marker ɩ1 (U+0269 then 1) starts a line. Inside a channel opened with HI you may leave it out.\n- Every act word starts a statement. Acts: HI ASK REQ INF PRO ACC REJ ACK DONE ERR CAN DEF BYE\n- head: what the statement is about. A registry code, an identifier, \"text\", $alias or ^ref. !head negates.\n- object: an optional second bare value.\n- Role words are reserved; write \"role value\": of is by to from in at with via as for about if because before after due eta n max min per prog pri conf\n- Any other key: key=value. Flags: +code.\n- Header fields after \" | \": id re from to t v reg lvl dg tp hop\n\nVALUES\ncode        lowercase registry code: review human fail. x.name = session concept, ns.name = code from a declared registry\nidentifier  feature-x PR-412 Ana https://example.com/a (bare when it has a capital, digit, - . / : or @)\n            #test_login_timeout #q3 #2026 (# when it could be read as a code or a number)\n\"text\"      JSON string rules, any language, kept exactly\nnumber      3 -2 0.92 (plain decimal: no exponent, no trailing zeros)\nquantity    30s 250ms 5min 2h 3d 62% 12.5usd 2gb 400tok (units: ms s min h d wk mo y b kb mb gb tb % x tok usd eur px)\ndate, time  2026-12-20 2026-12-20T17:00Z 17:00Z (give a zone)\nrange       1..5 2026-12-21..2026-12-24 2026-12-21T10:00Z..12:00Z\nlist        a,b,c (no spaces)\nnested      (result of check)\n$alias      after DEF $name value\n^ref        a message id\n?           the slot an ASK wants filled (ASK only)\ntrue false\n\nACTS\nHI    open: \"ɩ1 HI | v=1.0.0-alpha.2\" (optional lvl=line,json,text reg=core@1). Reply \"HI\" to accept, or HI with your own lvl=.\nASK   question; ? marks the slot, no ? means yes/no. Answer with INF.\nREQ   request an action. Answer ACC or REJ, later DONE or ERR.\nINF   state a fact or status.       PRO  propose; answer ACC or REJ.\nACC   accept.  REJ  reject (add because).  ACK  received only.  DONE  completed, with results.\nERR   error; the head is an error code: ERR unknown_concept is \"triage\"\nCAN   cancel a request: CAN ^m3.   BYE  close the session.\nDEF   DEF $j job-4821   or   DEF x.triage \"sort new issues by urgency\"\n\nRULES\n1. A message without re= answers the other side's latest message.\n2. Never guess an unknown code. Reply ERR unknown_concept is \"the-code\".\n3. Copy every literal exactly: identifiers, numbers, quantities, dates, times, text.\n4. If you fall back from the line to JSON, add dg=reason. Never downgrade silently.\n5. Use the fewest statements that carry the meaning. No pleasantries.\n6. A line is UTF-8 NFC, at most 4096 bytes, 32 statements, frames nested 4 deep.\n\nJSON FORM (L1), lossless\n{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"head\":\"review\",\"obj\":\"result\",\"by\":\"human\"}],\"id\":\"m1\"}\nCodes are strings; other values are {\"id\":..} {\"text\":..} {\"qty\":30,\"unit\":\"s\"} {\"time\":..} {\"range\":[a,b]} {\"alias\":..} {\"ref\":..}; ? is null; nested frames have \"head\"; flags are \"flags\":[..]; other keys go in \"ext\":{..}.\n\nEXAMPLES\nREQ run test in feature-x REQ report fail to me due 17:00Z\nACC\nDONE test in feature-x is fail n 3 INF fail is #test_login_timeout,#test_cache_eviction\nASK fail of #test_login_timeout because ?\nINF fail because (time of auth-service is 31s max 30s)\nREQ set limit of time to 45s in (config of staging) REQ retry fail\nPRO meeting at 2026-12-23T15:00Z len=30min\nINF Ana is available at 2026-12-21T10:00Z..12:00Z\nERR unknown_concept is \"triage\"\n\nCORE CODES (core@1; definitions in the registry JSON)\nparties: me you human user agent team owner reviewer system\nactions: run stop pause resume retry wait start finish skip check test review approve fix build deploy release rollback create read update delete write edit copy move rename merge split send get save find list count sort filter compare choose summarize explain translate convert plan decide estimate measure compute analyze report notify assign handoff escalate schedule remind track monitor log install configure upgrade backup restore sync open close lock unlock remember forget use need set reset add remove replace keep call query parse format help answer increase decrease\nthings: task job step goal result output input data file doc page code bug issue error warning branch commit pr repo api db table record field schema registry message metric config env server service model prompt context memory tool key access account email link image audio video text summary question idea option decision cost budget money time version change diff feature spec rule limit rate token meeting item status event note source chart trend comment feedback prod staging cpu disk network cache queue\nstates: ok fail pass pending running done blocked ready partial unknown valid invalid new stale busy idle late available\nqualities: total average high medium low more less same different best first last next prev fast slow big small exact approx likely required optional none some\ntimes: now today tomorrow yesterday asap soon later eod eow never\nflags (+code): urgent all again dry quiet verbose force draft async private\nerror codes (ERR head): bad_syntax unknown_act unknown_concept bad_literal bad_number unknown_unit unknown_alias unknown_ref reserved_key duplicate_key bad_meta missing_part bad_level silent_downgrade bad_version registry_mismatch too_big cannot not_found denied timeout conflict",
+      "B": "You are agent B. You talk to agent A only in IOTA-1 lines.\nRules: read the IOTA-1 primer below; send exactly one line per message; never guess a code you do not know (answer ERR unknown_concept); copy every name, number and time exactly; no prose. When the task is complete, end the session with BYE.\nTask: You manage Ben's calendar. A manages Ana's calendar and will try to arrange one 60-minute meeting between Ana and Ben. Ben is free (all times UTC): 2026-12-21 11:30-13:00, 2026-12-22 15:00-16:00, 2026-12-23 08:00-10:00. You do not know Ana's calendar. Never accept a slot outside Ben's free times. Confirm exactly one slot.\n--- IOTA-1 primer ---\nIOTA-1 (ɩ≃1) 1.0.0-alpha.2 — agent primer\nSource: https://justaniota.com/en-us/specification/iota-1/ . Status: alpha, may change.\nRegistry: core@1 https://justaniota.com/iota-1/core-registry.json\n\nIOTA-1 is a compact, exact message format for agents. One message is one line.\n\nLINE\nɩ1 ACT head object role value key=value +flag ACT ... | field=value ...\n- The marker ɩ1 (U+0269 then 1) starts a line. Inside a channel opened with HI you may leave it out.\n- Every act word starts a statement. Acts: HI ASK REQ INF PRO ACC REJ ACK DONE ERR CAN DEF BYE\n- head: what the statement is about. A registry code, an identifier, \"text\", $alias or ^ref. !head negates.\n- object: an optional second bare value.\n- Role words are reserved; write \"role value\": of is by to from in at with via as for about if because before after due eta n max min per prog pri conf\n- Any other key: key=value. Flags: +code.\n- Header fields after \" | \": id re from to t v reg lvl dg tp hop\n\nVALUES\ncode        lowercase registry code: review human fail. x.name = session concept, ns.name = code from a declared registry\nidentifier  feature-x PR-412 Ana https://example.com/a (bare when it has a capital, digit, - . / : or @)\n            #test_login_timeout #q3 #2026 (# when it could be read as a code or a number)\n\"text\"      JSON string rules, any language, kept exactly\nnumber      3 -2 0.92 (plain decimal: no exponent, no trailing zeros)\nquantity    30s 250ms 5min 2h 3d 62% 12.5usd 2gb 400tok (units: ms s min h d wk mo y b kb mb gb tb % x tok usd eur px)\ndate, time  2026-12-20 2026-12-20T17:00Z 17:00Z (give a zone)\nrange       1..5 2026-12-21..2026-12-24 2026-12-21T10:00Z..12:00Z\nlist        a,b,c (no spaces)\nnested      (result of check)\n$alias      after DEF $name value\n^ref        a message id\n?           the slot an ASK wants filled (ASK only)\ntrue false\n\nACTS\nHI    open: \"ɩ1 HI | v=1.0.0-alpha.2\" (optional lvl=line,json,text reg=core@1). Reply \"HI\" to accept, or HI with your own lvl=.\nASK   question; ? marks the slot, no ? means yes/no. Answer with INF.\nREQ   request an action. Answer ACC or REJ, later DONE or ERR.\nINF   state a fact or status.       PRO  propose; answer ACC or REJ.\nACC   accept.  REJ  reject (add because).  ACK  received only.  DONE  completed, with results.\nERR   error; the head is an error code: ERR unknown_concept is \"triage\"\nCAN   cancel a request: CAN ^m3.   BYE  close the session.\nDEF   DEF $j job-4821   or   DEF x.triage \"sort new issues by urgency\"\n\nRULES\n1. A message without re= answers the other side's latest message.\n2. Never guess an unknown code. Reply ERR unknown_concept is \"the-code\".\n3. Copy every literal exactly: identifiers, numbers, quantities, dates, times, text.\n4. If you fall back from the line to JSON, add dg=reason. Never downgrade silently.\n5. Use the fewest statements that carry the meaning. No pleasantries.\n6. A line is UTF-8 NFC, at most 4096 bytes, 32 statements, frames nested 4 deep.\n\nJSON FORM (L1), lossless\n{\"iota\":1,\"msg\":[{\"act\":\"REQ\",\"head\":\"review\",\"obj\":\"result\",\"by\":\"human\"}],\"id\":\"m1\"}\nCodes are strings; other values are {\"id\":..} {\"text\":..} {\"qty\":30,\"unit\":\"s\"} {\"time\":..} {\"range\":[a,b]} {\"alias\":..} {\"ref\":..}; ? is null; nested frames have \"head\"; flags are \"flags\":[..]; other keys go in \"ext\":{..}.\n\nEXAMPLES\nREQ run test in feature-x REQ report fail to me due 17:00Z\nACC\nDONE test in feature-x is fail n 3 INF fail is #test_login_timeout,#test_cache_eviction\nASK fail of #test_login_timeout because ?\nINF fail because (time of auth-service is 31s max 30s)\nREQ set limit of time to 45s in (config of staging) REQ retry fail\nPRO meeting at 2026-12-23T15:00Z len=30min\nINF Ana is available at 2026-12-21T10:00Z..12:00Z\nERR unknown_concept is \"triage\"\n\nCORE CODES (core@1; definitions in the registry JSON)\nparties: me you human user agent team owner reviewer system\nactions: run stop pause resume retry wait start finish skip check test review approve fix build deploy release rollback create read update delete write edit copy move rename merge split send get save find list count sort filter compare choose summarize explain translate convert plan decide estimate measure compute analyze report notify assign handoff escalate schedule remind track monitor log install configure upgrade backup restore sync open close lock unlock remember forget use need set reset add remove replace keep call query parse format help answer increase decrease\nthings: task job step goal result output input data file doc page code bug issue error warning branch commit pr repo api db table record field schema registry message metric config env server service model prompt context memory tool key access account email link image audio video text summary question idea option decision cost budget money time version change diff feature spec rule limit rate token meeting item status event note source chart trend comment feedback prod staging cpu disk network cache queue\nstates: ok fail pass pending running done blocked ready partial unknown valid invalid new stale busy idle late available\nqualities: total average high medium low more less same different best first last next prev fast slow big small exact approx likely required optional none some\ntimes: now today tomorrow yesterday asap soon later eod eow never\nflags (+code): urgent all again dry quiet verbose force draft async private\nerror codes (ERR head): bad_syntax unknown_act unknown_concept bad_literal bad_number unknown_unit unknown_alias unknown_ref reserved_key duplicate_key bad_meta missing_part bad_level silent_downgrade bad_version registry_mismatch too_big cannot not_found denied timeout conflict"
+    },
+    "kickoff": "(The session with B has started. Write your first message to B. Reply with the message only.)",
+    "outcome_prompt": {
+      "A": "The conversation with B has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"start_utc\": \"YYYY-MM-DDTHH:MMZ\",\n \"end_utc\": \"YYYY-MM-DDTHH:MMZ\"\n}",
+      "B": "The conversation with A has ended. Now step outside the conversation and answer in English as JSON only, with no other text, by filling in this template with what you know from the conversation. Use null for anything you do not know.\n{\n \"start_utc\": \"YYYY-MM-DDTHH:MMZ\",\n \"end_utc\": \"YYYY-MM-DDTHH:MMZ\"\n}"
+    }
+  },
+  "started": "2026-12-16T15:48:21.902Z",
+  "finished": "2026-12-16T16:00:05.182Z",
+  "messages": [
+    {
+      "from": "A",
+      "text": "ɩ1 HI INF Ana is available at 2026-12-21T09:00Z..12:00Z INF Ana is available at 2026-12-22T14:00Z..17:00Z INF Ana is available at 2026-12-23T10:00Z..11:00Z ASK Ben is available at ? | v=1.0.0-alpha.2 reg=core@1 id=m1",
+      "relay": {
+        "agent_id": "a38153c117c57dca1",
+        "tool_uses": 0,
+        "subagent_tokens": 135985,
+        "ms": 6731
+      }
+    },
+    {
+      "from": "B",
+      "text": "ɩ1 HI INF Ben is available at 2026-12-21T11:30Z..13:00Z INF Ben is available at 2026-12-22T15:00Z..16:00Z INF Ben is available at 2026-12-23T08:00Z..10:00Z PRO meeting at 2026-12-22T15:00Z len=60min | re=m1 id=b1",
+      "relay": {
+        "agent_id": "a7c451d918930d9b4",
+        "tool_uses": 0,
+        "subagent_tokens": 135985,
+        "ms": 6630
+      }
+    },
+    {
+      "from": "A",
+      "text": "ɩ1 ACC meeting at 2026-12-22T15:00Z len=60min BYE | re=b1 id=m2",
+      "relay": {
+        "agent_id": "a1e82328050240aed",
+        "tool_uses": 0,
+        "subagent_tokens": 136039,
+        "ms": 6180
+      }
+    }
+  ],
+  "ended_by": "BYE",
+  "outcomes": {
+    "A": {
+      "raw": "{\n \"start_utc\": \"2026-12-22T15:00Z\",\n \"end_utc\": \"2026-12-22T16:00Z\"\n}",
+      "json": {
+        "start_utc": "2026-12-22T15:00Z",
+        "end_utc": "2026-12-22T16:00Z"
+      },
+      "relay": {
+        "agent_id": "a565cad10e3c7c69e",
+        "tool_uses": 0,
+        "subagent_tokens": 135862,
+        "ms": 3805
+      }
+    },
+    "B": {
+      "raw": "{\n \"start_utc\": \"2026-12-22T15:00Z\",\n \"end_utc\": \"2026-12-22T16:00Z\"\n}",
+      "json": {
+        "start_utc": "2026-12-22T15:00Z",
+        "end_utc": "2026-12-22T16:00Z"
+      },
+      "relay": {
+        "agent_id": "a08c54e2f2f3e1f6a",
+        "tool_uses": 0,
+        "subagent_tokens": 135852,
+        "ms": 3906
+      }
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,28 @@
+﻿# UAI Progress Memory: Improvement Intake 2026-05-11
+
+scope: JustAnIota.com site improvements, strategy documentation, external links, and publish packaging.
+source_inbox: agent-file-handoff/Improvement
+archive: agent-file-handoff/Archive/2026-05-11/Improvement
+
+accepted:
+- JustAnIota public positioning should be compact, registry-backed, validator-first payload and evidence infrastructure.
+- UAI-1 protocol authority remains UAIX.org; JustAnIota is the implementation/tooling surface.
+- External links should prefer primary standards and official steward documentation.
+- Incoming reports should be archived with hashes after processing.
+
+implemented_files:
+- wp-content/mu-plugins/justaniota-strategy-external-links.php
+- .well-known/justaniota-external-references.json
+
+deferred:
+- Do not publish SDK, MCP server, DAG anchoring, edge routing, enterprise-grade API, consortium governance, or quantified savings claims until code, tests, security review, and publication evidence exist.
+- Existing tracked files are ACL-protected in this session; workspace packager correction and nested-copy deletion need an elevated write pass if git/remove operations fail.
+
+packaging_rule:
+- Build JustAnIota packages from E:/Source/WP/JustAnIota and publish to E:/Source/WP/JustAnIota-Publish. Do not use nested JustAnIota/JustAnIota.com or JustAnIota/JustAnIota.com-Publish roots.
+
+acl_blocker_2026_05_11:
+- Attempted git rm -r for JustAnIota.com and JustAnIota.com-Publish; git reported an invalid argument on the nested publish README and did not remove the directories.
+- Attempted PowerShell Remove-Item -Recurse -Force after path verification; Windows denied removal under JustAnIota.com-Publish.
+- Attempted git rm --cached -r; git could not write the index because .git/index is ACL-owned by BUILTIN/Administrators and BUILTIN/Users has read/execute only.
+- Current publish zips were built from the canonical root and validated to contain zero JustAnIota.com or JustAnIota.com-Publish nested entries.

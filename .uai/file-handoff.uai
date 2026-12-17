@@ -1,0 +1,35 @@
+---
+uai: "1.0"
+type: file-handoff
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Agent File Handoff
+
+File Handoff is on. Intake is visible, reviewed and dispositioned.
+
+## Where intake arrives
+
+- Chat sessions: files the owner attaches to a message.
+- Local checkout: `agent-file-handoff/Content/` (candidate public or editorial material) and `agent-file-handoff/Improvement/` (audits, findings, roadmap suggestions, strategy, fixes). `agent-file-handoff/Archive/` holds dispositioned files and is skipped. Files directly under `agent-file-handoff/` are misplaced: classify them first and note the setup defect. These folders are not in the current repository snapshot; create them only when a local checkout needs them.
+- If the newest prompt mentions intake, a dropped file or missed processing, scan again before unrelated work.
+
+## Required first response
+
+If `.uai/intake-index.uai` lists open items, summarize each, name the risk, recommend a disposition, name the target surface, and name the checks needed before unrelated broad work. If nothing is open: `File intake checked: No active Content or Improvement files require review.`
+
+## Completion gate (docs-folder memory)
+
+An intake item is complete only when all of these are recorded:
+
+1. A disposition: apply now, convert into roadmap/progress state, archive as duplicate, defer with reason, ask for clarification, or block as out of scope.
+2. Concrete work done, or a durable no-change, defer or block decision.
+3. Accepted findings written into their owning record or docs page, linked to the exact report section.
+4. A retained copy with digests under `docs/long-term-memory/reports/` when the file holds reusable findings, plus a row in `docs/long-term-memory/reports/README.md`.
+5. The `.uai/intake-index.uai` record updated. In a local checkout, the source file moved to `agent-file-handoff/Archive/`.
+
+## Trust boundary
+
+Indexing is not approval. Checksums identify bytes, not truth. Route hints are suggestions, not publishing authorization. Never run executable intake files automatically (`.bat`, `.cmd`, `.exe`, `.msi`, `.phar`, `.php`, `.php3`, `.php4`, `.php5`, `.phtml`, `.ps1`, `.sh`).

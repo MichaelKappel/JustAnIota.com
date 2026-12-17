@@ -1,0 +1,23 @@
+---
+uai: "1.0"
+type: architecture
+status: active
+---
+
+# Architecture
+
+- JustAnIota.com is a WordPress Studio site root under `E:/Source/WP/JustAnIota`; the previous nested `E:/Source/WP/JustAnIota/JustAnIota.com` path is no longer the active Studio root.
+- Related brand/domain: `ɩ.com` (`xn--8na.com`) redirects into the canonical JustAnIota.com WordPress package. The former separate `E:/Source/WP/JustAnIota/ɩ.com` install was deleted on 2026-05-05 and should not be recreated.
+- JustAnIota.com is the IOTA-1 (ɩ≃1) conceptual/profile authority surface: public pages, registry/evidence vocabulary, examples, validation language, and WordPress reference tooling lead from here.
+- WordPress core lives in wp-admin/ and wp-includes/.
+- Mutable site surface should live in wp-content/themes/, wp-content/plugins/, uploads, or documented configuration.
+- The WordPress implementation of the `JustAnIota IOTA-1 Bidirectional Semantic Converter` now lives in `wp-content/plugins/justaniota-iota1-converter/` with a must-use local loader at `wp-content/mu-plugins/justaniota-iota1-converter-loader.php`.
+- The converter plugin separates registry lookup, Unicode inspection, deterministic conversion/decode, envelope validation, and REST routing into testable services.
+- The active theme's converter workbench calls the plugin REST service when available and keeps its browser-only path as fallback.
+- The shared `ns12-locale-router` package owns human route decoration. Public reader URLs should use `/en-us/...` or `/zh-cn/...`; machine/discovery roots stay undecorated.
+- Protocol5.com is the .NET experiment implementation path. Its target/current architecture is a Facade over application/logic services, phrase-aware segmentation, maximal segment lookup, ADO.NET repositories, SQL Server 2025 vector storage/search, read-only public evidence APIs, local-only embedding population, and a local LM Studio embedding adapter.
+- Protocol5's runtime target is approximate semantic search over populated ISO/IEC 10646 symbol embeddings and English term embeddings; it must also support database-only lookup after population.
+- Protocol5's corpus target is an open public-symbol atlas: Unicode/UCD, CLDR emoji metadata, Unihan enrichment, approved grapheme clusters or emoji sequences, English anchors, descriptor embeddings, provenance records, search audits, and experiment runs.
+- Protocol5 should generate embeddings from public descriptor text, category/word rows, ISO10646 glyph rows, and English anchors, not from naked code-point numbers. WordPress remains the registry/validator/workbench path and should not host the Protocol5 semantic engine or population workflow in request lifecycle code.
+- SQLite integration is required for the local database.
+- UAI memory files live at the site root and .uai/.

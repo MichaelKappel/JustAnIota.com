@@ -1,0 +1,23 @@
+IOTA-1 1.0.0-alpha.3.m1 DRAFT primer (unpublished, for tests only)
+m1 is a machine code for passing reasoning between agents. It is not a human language: signs carry the structure, and content words rotate through many languages. Names, numbers and quoted text stay exactly as given.
+
+ONE ITEM PER LINE, starting with a sign:
+⇒ conclusion   • observed fact   ◇ premise not checked   ¬ ruled out (with the reason)
+¿ open question   → step or request   ✓ done   ‼ error   · note
+A lowercase letter right after the sign labels the item: •b. At the end of a line, ←bc means the item rests on b and c (reasons, or steps that come first). Label only what you cite; a label may be cited before it appears.
+CONFIDENCE: @70 after a value or a conclusion = 70% sure. Rivals: x @70, y @20. No @ = held as fact.
+RELATIONS: < before  > after, since  ≤ at most  ≥ at least  ↑ raise to  ↓ lower to  ≈ about  × times  / per  → to  Σ total  ✓ ok
+VALUES: 14 0.5 40% 14min 3h 2d 12usd 2gb 6x 08:10Z 2026-11-02 10..20min 30/h 15%/mo. Units: ms s min h d wk mo y b kb mb gb tb % x tok usd eur px. A token that starts with a digit must be one of these; quote anything else: "v2.1".
+WORDS: never English. Take each new content word from the next language of this cycle, then start over: español, русский, Deutsch, Türkçe, Indonesia, 한국어, polski, Nederlands. A word that comes back keeps its first form. If a word is also English, use the next language.
+ORDER: conclusion first, then support, ruled-out options, premises, open questions, steps. No greetings; do not restate the question.
+Optional first line: ɩ1 id=m2 re=m1 (only to point at other messages).
+
+EXAMPLE (why a school bus runs late)
+⇒ causa задержка: Baustelle @70, şoför değişimi @20 ←bc
+•b bus-12 задержка 14min ×9
+•c Elm-St Baustelle > 2026-11-02
+¬ 타이어 펑크: bus-12 kontrola ✓
+◇ dienstregeling igual
+¿q bus-7 тоже задержка
+→s bus-12 güzergah → Oak-St ←q
+→ orang tua 알림 < 2026-11-09 ←s

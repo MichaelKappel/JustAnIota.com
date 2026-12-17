@@ -1,0 +1,29 @@
+---
+uai: "1.0"
+type: memory
+status: active
+---
+
+# JustAnIota Project Memory
+
+This active .uai record is current working memory. Keep it compact, immediately loadable, and free of copied package numbers.
+
+## Workspace Version Authority
+
+- Read $WorkspaceRoot\workspace.uai before package builds, upload instructions, ZIP names, manifest/checksum work, deployment summaries, or publication claims.
+- The root workspace coordinator is the only live authority for the current workspace package number.
+- Site, project, plugin, theme, generated .uai, and wizard handoff records point to the root coordinator instead of carrying copied current package fields.
+- Site-scoped, project-scoped, and plugin-scoped package passes may advance the root coordinator while unchanged sibling projects skip package numbers until their next package pass.
+
+## Current Context Boundary
+
+- Load AGENTS.md, eadme.human when present, .uai/workspace-guidance.uai, and the focused typed .uai records needed for the task.
+- Treat publish manifests, checksum files, deployment ledgers, test reports, and long-memory wiki records as evidence, not as active version authority.
+- The prior overgrown active record was preserved at $ArchiveRelative for review and evidence recovery.
+- Do not infer production upload, activation, root-file copy, cache refresh, route health, sync, certification, endorsement, runtime execution, or runtime enforcement from local source or package files.
+
+## Next Work
+
+- Continue from the human's current request and the current source tree.
+- For packaging, update or read only the root workspace.uai for the selected package pass, then build the affected target with official workspace scripts.
+- Record durable results in typed evidence, publish manifests, checksum files, or the configured long-memory wiki; keep this file short and current.

@@ -1,0 +1,66 @@
+---
+uai: "1.0"
+type: test-plan
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Test Plan
+
+## Release suite: `php tests/run.php`
+
+Runs with PHP CLI only. It starts `php -S` on a free local port with `router.php` and checks:
+
+- PHP lint of every `.php` file (including `build/release.php`).
+- Every URL in `/sitemap.xml` returns 200; `/robots.txt` and `/site.webmanifest` return 200.
+- Every internal link and asset on those pages resolves (200, or a redirect to a 200 page).
+- Internal paths are denied for GET and HEAD: `.uai/` files, `docs/`, `tests/`, `build/`, `.zip` files, `AGENTS.md`, `README.md`, `config.php`, `router.php`, `app/`, `content/`, `templates/`.
+- TABOO-01 terms (safety, safe, guardrail and their forms) do not appear in rendered pages, tool markup, `assets/js/justaniota-tools.js`, `robots.txt`, the sitemap or the web manifest.
+- The footer shows the version in `app/version.php`.
+- IOTA-1: `iota-1/index.json` is current; every file exists and is served with its media type; registry codes are unique and labelled; the primer lists every code; the conformance vectors pass in Node; every benchmark line is valid in a session; `/iota-1/` redirects to the specification page.
+- Draft 1.0.0-alpha.3.m1 (unpublished): the published alpha.2 primer, vectors, registry and schema match their pinned digests (`PUBLISHED_ALPHA2`); the m1 vectors (`build/iota-1/candidate/`) pass in Node; the m1 primer example validates with `--candidate` and, when python3 with wordfreq is installed, passes TABOO-03 (`build/iota-1/m1/taboo03.py`; skipped otherwise); kit r3's frozen copies match their pinned digests (`KIT_R3_FROZEN`); the kit r3 and r4 sources exist, parse (`node --check`) and have budgets 50/100/200 and their five arms.
+- The protected Totem and Taboo prefixes match the digests in `.uai/exports/manifest.json`, and every file listed in the manifest matches its digest.
+- Relative links in `docs/long-term-memory/*.md` resolve, including `#section` anchors into retained reports.
+
+`php tests/run.php --write-manifest` regenerates `.uai/exports/manifest.json` first (run it after editing memory files).
+
+## Live deployment check: `php tests/run.php --live=https://justaniota.com`
+
+Checks production, not this folder, and runs only the live checks. Run it at the start of every session and after every deploy. It passes only when:
+
+- `/en-us/` is 200 and its footer shows "Site version" equal to `app/version.php`, and a cache-busted request (`?jai-live-check=time`) shows the same version.
+- No second copy of the site answers from `/justaniota-site/`, `/JustAnIota-X/` or `/site/` (detected by a real static file, `assets/css/style.css`, under that folder).
+- `/iota-1/index.json` is byte-identical to this release and `/sitemap.xml` is 200.
+- `.uai/` files, `AGENTS.md`, `README.md`, `docs/`, `tests/`, `build/`, `app/version.php` and `JustAnIota-X.zip` are not served.
+
+On failure it prints a diagnosis (subfolder deploy, page cache, old files or OPcache, missing `.htaccess`, exposed files, out-of-date working copy) with the fix; the same table is in `.uai/operations.uai`. Verified on 2026-12-16 against a local Apache in four set-ups (subfolder deploy, missing `.htaccess`, correct deploy, production).
+
+## Release build: `php build/release.php`
+
+Refuses to build unless the version is in `app/version.php`, the README title and changelog, `.uai/short-term-memory.uai` and the manifest, and `php tests/run.php` passes. Writes the zip with the site at its root and reads it back to check: `index.php` and `.htaccess` at the root, `.uai/` included, no wrapper folder, every file present, the zipped `app/version.php` matches.
+
+## Agent-to-agent tests: `build/agent-test-kit/`
+
+Run by another agent with the kit built from this folder (see its `README.md` and `ASSIGNMENT.md`). Before using returned results: re-score with `node score.mjs --results=<folder>`, confirm no integrity warnings, and compare with the returned `summary.json`. Then publish with `node build/iota-1/gen_agent_test.mjs <retained folder> iota-1/agent-test-N.json` (needs js-tiktoken; deterministic) and add the file to `IOTA_FILES` in `tests/run.php`. Since r2 the scorer marks lines that failed only because an earlier line was rejected (knock-on). Dry run for any kit change: `npm run dry` (6 scripted conversations, all succeed, all lines valid).
+
+## Kit r4 draft: `build/agent-test-kit-r4/` (draft m1, held)
+
+Package with `sh build/agent-test-kit-r4/pack.sh OUTDIR` (needs python3 with wordfreq): the dry run as for r3 (100% perfect, 0% empty, sampling parameters refused), `node measure.mjs --check --taboo03` (m1 primer at most 600 tokens with a valid example; contamination and leak checks; `m1/vocab.json` matches the lexicon and recomputed token costs; hand-written m1 messages valid under every word-choice policy; every rotation-policy m1 message and the primer example pass TABOO-03 with a worst top-language share of at most 0.30, and English messages fail it), a regeneration of `m1/vocab.json` that must be byte-identical, and the m1 vectors. `node measure.mjs` reproduces the tables in the overhaul plan ("Draft m1"). After a run, `python3 m1/taboo03.py results/taboo03-input.json` checks the delivered m1 messages.
+
+## Reasoning-transfer test: `build/agent-test-kit-r3/` (kit r3, built 2026-12-16, not run)
+
+Definition and scoring: `docs/long-term-memory/iota-1-overhaul.md` (section "Reasoning transfer"). Since 1.6.0 it packs from its frozen copies in `build/agent-test-kit-r3/iota-1/` and gives a zip whose files are identical to the shipped one. Package with `sh build/agent-test-kit-r3/pack.sh OUTDIR`, which runs `npm run dry` and the candidate vectors and stops on any failure. The dry run checks: candidate primer at most 600 tokens with valid examples; no seeded literal or scenario word in the primers; no question containing an answer; every answer and planted value present in the notes; hand-written messages valid; a perfect transfer scores 1 and an empty one 0 in all 96 scripted runs; `run.mjs` refuses sampling parameters for Claude. `npm run measure` reproduces the token tables in the overhaul plan.
+
+When results come back: re-score with `node score.mjs --results=<folder>/results`, confirm no integrity warnings and that the numbers match the returned `summary.json`, read single low-recovery runs, then apply the decision rule in the overhaul plan.
+
+Research proposals taken into kit r3: an English arm told to carry the same items (`en-items`) beside free concise English, a JSON arm, direct API calls with no sampling parameters, billed cost with and without caching from API usage, seeded literal variants paired across arms, a primer that mirrors no test task (checked), and receiver-side scoring. Not yet taken: a length-control arm padded to the primer size, 20 to 40 variants per task (default 5 seeds), more tasks (tables, three agents, error recovery), thinking tokens and latency per call, and the statistics (paired bootstrap, Holm correction; `docs/long-term-memory/reports/2026-12-16-research-p01-p10/P06-benchmark.md` §3, `docs/long-term-memory/reports/2026-12-16-research-r01-r10/R04-evaluation-method.md` §2.1), which the scorer should gain before results are published.
+
+## Other checks
+
+- JavaScript syntax: `node --check assets/js/justaniota-tools.js` when Node is available.
+- Tool behavior: open each tool page and run its samples. In the browser, also run `IOTA1.runVectors(await (await fetch('/iota-1/vectors.json')).json())` on a tool page: expect 0 failed. The 1.3.0 check used a Playwright script in the agent workspace (not in the repository); the only console errors were the Google Analytics request, which the sandbox blocks.
+- Build reproducibility: the scripts in `build/iota-1/` regenerate the published files byte for byte.
+- Benchmark: `node iota-1/benchmark.mjs iota-1 iota-1/benchmark-corpus.json` (needs `npm install js-tiktoken`); publish the numbers as measured.
+- Apache: test `.htaccess` denial with a real Apache when access rules change.
+- Visual changes: compare screenshots at 390, 1366 and 1917 px widths.

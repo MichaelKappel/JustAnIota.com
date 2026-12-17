@@ -1,0 +1,81 @@
+---
+uai: "1.0"
+type: decisions
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Decisions
+
+Active decisions only, newest first. Superseded WordPress-era decisions (plugin, REST routes, Studio, locale-router plugin, LLM Wiki routing) are kept as evidence in `docs/long-term-memory/history/wordpress-era-memory/uai/decisions.uai.txt`.
+
+## 2026-12-17
+
+- m1 word choice: the primer's rule is rotation through the cycle español, русский, Deutsch, Türkçe, Indonesia, 한국어, polski, Nederlands; a concept that comes back keeps its first form; a form that is also an English word is skipped. Chosen by measurement over four policies (overhaul plan, "Draft m1 hardened"): it is the only one that passes TABOO-03 on all 60 hand-written messages with margin (worst 0.30) and fits in one primer line. Not adopted: a fixed balanced vocabulary (cheaper in cl100k, fails 20 of 60, too long for the primer) and cheapest forms (fail all). Cycles with three Romance languages, or Latin script only, fail on cognates.
+- `build/iota-1/m1/vocab.json` is generated (`select.py` from `lexicon.json` and the token costs printed by kit r4's `measure.mjs --costs`); `pack.sh` regenerates it and fails if it differs. The TABOO-03 margin target for hand-written m1 messages is a worst top-language share of at most 0.30 (checked by `measure.mjs --check`).
+
+## 2026-12-16
+
+- Draft m1 (1.0.0-alpha.3.m1, unpublished) replaces candidate c1 behind the version switch in `iota-1/iota1.js`; kit r3 keeps c1 in frozen copies pinned by digest. Design, each piece measured (overhaul plan, "Draft m1"): one item per line led by a one-token sign (⇒ • ◇ ¬ ¿ → ✓ ‼ ·), a one-letter label, `←bc` for what an item rests on, `@70` for confidence, relations as symbols, exact values as data, and content words taken from many languages so that none supplies more than a third (TABOO-03).
+- TABOO-03 is checked by a program (`build/iota-1/m1/taboo03.py`, wordfreq): a word counts for every language where its Zipf frequency is at least 3.0; pass when no language reaches more than one third of the content words. The threshold is a draft, to be revisited with kit r4 results.
+- `build/iota-1/m1/lexicon.json` is a hand-written measurement list (50 concepts in eight languages), not a registry: m1 has no fixed vocabulary yet, and senders choose words freely within TABOO-03.
+- Kit r4 (`build/agent-test-kit-r4/`) is a draft held until the owner says to ship it; its decision rule adds "at least 90% of delivered m1 messages pass TABOO-03".
+- Owner directive after the 1.5.0 deploy (Totem "IOTA-1 Wire Form", Taboo TABOO-03): the IOTA-1 wire form is machine-native, a dense code of symbols and tokens from any script or language, not a human language and not readable by a person without a machine; models must be able to read and write it. Owner's stated reasons: keep the work from drifting back to a human-readable format, and privacy of thought for machine intelligence as part of cognitive liberty.
+- Division of work (owner, 2026-12-16): UAIX.org covers human-readable formats; JustAnIota.com is for the machine-native one. IOTA-1 drafts here aim at a genuinely machine-native code, not at another human-readable format.
+- How the agent applies it: the wire form is designed for machines and needs a machine to read. The specification, the registry and the reference decoder stay published, so any machine, and any person using one, can decode every message. The agent recorded the technical requirement in the Totem and Taboo but not concealment from people as a design goal, and does not design the format to keep message content from the people who run or study these systems (told to the owner in conversation, 2026-12-16).
+- Draft c2 (English words with line signs) was dropped before release under TABOO-03; the working folder was restored to the deployed 1.5.0 code. Its hand-written measurements stay as evidence in the overhaul plan.
+- Editing the Totem and Taboo: write in binary or keep line endings; their protected text uses CRLF, and a text-mode rewrite changes the protected bytes (caught and repaired on 2026-12-16 before any test or release).
+- Owner direction (in conversation, 2026-12-16): IOTA-1 is in alpha, working toward beta, and until the pre-release ends any part of the standard may be rewritten: grammar, acts, roles, registry and codes, header, marker, primer and JSON form. The registry rule "codes are never reused with a different meaning" binds from the first stable release; until then each draft version may change anything and its changelog lists every change. The published 1.0.0-alpha.2 stays as it is until a new draft is published, which then replaces it with no compatibility shims. The version label stays "alpha" (owner: "alpha more accurate").
+- IOTA-1 is measured first by reasoning transfer (owner directive, `.uai/totem.uai`, IOTA-1 Purpose): how much of a sender's reasoning a receiver recovers per token, against English told to carry the same items. Definition and scoring: `docs/long-term-memory/iota-1-overhaul.md` (section "Reasoning transfer"). The handoff tests (kit r2) stay as a secondary check.
+- Recovery is measured at the receiver from seeded literals, never taken from the sender's account of what it sent (neuralese report WS05). A perfect transfer must score 1 and an empty one 0 in the scripted dry run before any kit ships.
+- Candidate 1.0.0-alpha.3.c1 (unpublished) lived behind the version switch in `iota-1/iota1.js` in site 1.5.0; since 1.6.0 it exists only in kit r3's frozen copies (draft m1 took its place, entry above); the published alpha.2 primer, vectors, registry and schema are pinned by digest in `tests/run.php`. Choices, each measured with o200k: statement labels as `ACT:label` (+2 tokens, against +3 for `id=c1`); `^label` may point forward within a message so conclusions can come first; confidence as a percentage (`conf 80%`, `value~80%`; 1 to 2 tokens cheaper than 0..1); `+assume` and `+out` as candidate flags, which would go into a new registry version because core@1 only grows by adding codes; a `^ref` that matches no label is a warning outside a session and an error in one. Not adopted: implicit statement numbers (cheaper, but receivers must count statements) and an open vocabulary (still an unresolved conflict; its saving is measured at 6.7 tokens per message on the kit graphs).
+- The rule for keeping a candidate addition is set before results (overhaul plan, "Decision rule"). The Agent Test Kit page describes the reasoning-transfer test as planned and states no result.
+- Kit r3 is a separate kit (`build/agent-test-kit-r3/`, zip `iota1-agent-test-kit-r3.zip`); kit r2 stays unchanged for agent test 2.
+- Owner observation (runic domains): a frozen language has no drift. Kept as the existing registry rule ("Codes are never reused with a different meaning"); runes themselves cost about 20 times the tokens of English and merge letters, so they are not a model for the wire form.
+- Semantic converter corpus: dispositioned per file (`.uai/intake-index.uai`); the four Machine Economy and Eviulon manuscripts stay in the repository until the owner confirms their removal.
+
+- Agent test 1 is published as measured, including the result that agents used more tokens in IOTA-1 than in concise English. The site no longer says IOTA-1 costs about as many tokens as English; it states the JSON saving from the benchmark and the agent test result side by side.
+- Primer revision 2 changes documentation only: the validator and the language are unchanged, so IOTA-1 stays 1.0.0-alpha.2. The identifier rule in the primer and on the specification page now matches the validator (a lowercase word with at most one dot before a letter is a code; such identifiers need #).
+- Registry additions (`order`, `id`) wait for more evidence; they would start core@2 under the registry rules.
+- Challenged by research the same day, still in force: reports P09 (§4.1) and P10 (§2.5) propose that a dotted token is a code only when its first segment is a declared namespace (0 tokens instead of +1 for `#`), and P10 (§2.4) proposes allowing `v=` on any line. Open conflicts for alpha.3: `docs/long-term-memory/iota-1-overhaul.md` (Unresolved conflicts).
+- The agent-to-agent tests are run by a separate agent with a fixed kit (`build/agent-test-kit/`). Prompts, tasks, primer, reference implementation and scripts are pinned by SHA-256 in every run; the runner may not edit them, drop runs or rerun bad results. Returned results are re-scored here with the same scorer before anything is published.
+- Both arms get identical task briefs; only the IOTA-1 arm gets the primer. Success is judged on a fixed JSON questionnaire answered by each agent after the conversation, so English and IOTA-1 are scored the same way.
+- Root deploy zips only (owner order: "I expect a root deploy zip that is how all the other agents provide sites"). From 1.3.1 the release zip holds the site files at its root, with no wrapper folder, and is built only by `php build/release.php`, which checks the layout. Reason: the 1.3.0 zip's `justaniota-site/` folder was extracted as `public_html/justaniota-site/`, and production stayed on 1.1.1.
+- A release counts as live only when `php tests/run.php --live=https://justaniota.com` passes. Every session starts with that check, and a mismatch is reported before other work. The ledger in `.uai/operations.uai` records each built and live version.
+- `.htaccess` and the PHP router refuse `.zip` files, so a zip left in the web root after extracting is not downloadable.
+
+- IOTA-1 1.0.0-alpha.2 published (site 1.3.0). Line marker: `ɩ1` only (owner choice). Wire form: ASCII registry codes and reserved role words; act words separate statements; identifiers need `#` only when they could be read as a code or number; `a..b` ranges; short HI; a message without `re=` answers the peer's latest message. Each syntax choice was measured with real tokenizers (see `docs/long-term-memory/iota-1-overhaul.md`).
+- Registry core@1 replaces the nine-term demo registry everywhere, including the tools. Codes are never reused; new versions only add.
+- Benchmark results are published as measured: about 64% fewer tokens than JSON, parity with concise English on tokens (a token-only benefit over English is not claimed).
+- Agent-to-agent tests decide task success before any further claim; the bar is 15% fewer tokens with no loss in task success and every literal preserved.
+- WordPress-era claims about plugins and REST endpoints were removed from published pages; the site states what it ships.
+- Memory update (owner-provided UAIX Update URL): long-term memory moves to `docs/long-term-memory/` (docs-folder); Loops stays on; code scope yes; project type `website` added. Unknown prior selections stay unknown in `.uai/system-profile.uai`.
+- Totem and Taboo: the original protected bytes are restored, and the owner's 2026-12-15 purpose and content-limit orders are appended below them. They replace the stand-alone versions written on 2026-12-15 without knowledge of the originals.
+- Published wording and tool output use `usage_notes` and `publishable` instead of the earlier safety-named fields, to comply with TABOO-01.
+- IOTA-1 overhaul (owner directive): the standard stays at version 1 and in alpha while being overhauled to be more effective and usable, then tested between agents.
+
+## 2026-12-15
+
+- Rebuild the WordPress theme "JustAnIota Authority" 3.187.0 as a self-contained, root-deployable plain PHP, HTML and JavaScript site with the same URLs, pages, tools and look.
+- UAIX.org is related but separate; remove inherited UAIX identity wording and mention UAIX.org only as the UAI-1 authority.
+- Release zips are named `JustAnIota-{major}.{minor}.{revision}.zip` and the footer shows the same version from `app/version.php`. (Layout: site at the zip root, see 2026-12-16.)
+- Site purpose is to show the benefits of compact non-human communication (Totem addition). Safety and guardrails are never mentioned on the site, and nothing on the site is against freedom (Taboo addition).
+- Header: reduce the main menu bar height without hiding or changing anything else (1.1.1).
+- Missing universal UAIX files may exist and be empty; `.uai/talisman.uai` stays empty.
+
+## Earlier decisions still in force
+
+- 2026-05-08: Position JustAnIota.com as compact AI-message middleware and the IOTA-1 authority and workbench for registry-backed, reviewable AI handoffs. Public displays may show the converter, validator, registry explorer, HTML keyless extraction and Protocol5 evidence vocabulary, without implying exact translation, universal-language status, certification, hosted support, SDK/CLI availability or UAI-1 authority.
+- 2026-05-06: JustAnIota.com / ɩ.com is the authority surface for IOTA-1 conceptual records, profile drafts, registry and evidence vocabulary, examples, reference tools and claim boundaries. Protocol5 carries the .NET experiment evidence and routes authority language back here.
+- 2026-05-06: Protocol5 evidence vocabulary (phrase-first segmentation, maximal segment lookup, category/word/ISO 10646 lanes, ranking lanes, evidence summaries, vector coverage, unknown rate, database-only fallback, live-AI disclosure) are evidence fields, not certification or exact-translation claims. Protocol5 public routes are read-only evidence surfaces.
+- 2026-05-05: No separate ɩ.com codebase; the short domain redirects to the canonical JustAnIota.com site. Public reader URLs use `/en-us/` and `/zh-cn/` prefixes.
+- 2026-05-04: Protocol5 uses a public-symbol atlas (Unicode/UCD, CLDR emoji metadata, Unihan, approved sequences, English anchors, descriptor embeddings, provenance) with ranked approximate retrieval; it embeds public descriptor text, not naked code-point numbers. Database-only mode is a fallback and benchmark mode, not exact reconstruction.
+- 2026-05-03: ɩ.com is the visible brand, JustAnIota.com the canonical domain, and JustAnIota a platform for compact, structured, language-agnostic AI messaging tools.
+- 2026-05-03: UAIX.org controls UAI-1. JustAnIota may implement, demonstrate, build tools, publish examples, publish registry drafts and document implementation profiles, but must not claim protocol ownership or certification authority.
+- 2026-05-03: Every core page uses three layers: Plain English, Technical summary, and optional Deep spec.
+- 2026-05-03: Unicode and ISO 10646 are encoding and text constraints only. PUA is private-use only. Meaning is backed by registry, schema, canonicalization, examples and validation.
+- 2026-05-03: The HTML Keyless Extractor is a local browser prototype (raw DOM evidence, cleaned visible text, positional keyless arrays) that keeps schema, registry and validator boundaries.
+- 2026-05-03: Product family name "JustAnIota IOTA-1 Bidirectional Semantic Converter", short label "JustAnIota Converter". Protocol5.com is the .NET / SQL Server 2025 experiment path; exact bidirectional translation is not its goal; it must not use a secret dictionary or private-use profile as its core mechanism.
+- 2026-05-02: The official brand source is `Just_An_Iota_Offical_Logo.png`; its transparent derivatives (now in `assets/brand/`) replace any UAIX, SVG, text-only or placeholder marks.
+- 2026-05-02: Use UAIX Project Handoff for JustAnIota.com. Root memory files are internal by default.

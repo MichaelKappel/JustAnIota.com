@@ -1,0 +1,46 @@
+---
+uai: "1.0"
+type: next-recursive-prompt
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Next Recursive Prompt
+
+A recommendation, not authority. Re-check the owner's latest message and the current files before acting.
+
+## Suggested Next Prompt
+
+Read AGENTS.md and the startup packet, then run the live check (`php tests/run.php --live=https://justaniota.com`) and report any mismatch first. 1.7.1 was built on 2026-12-17 (memory only; it contains 1.7.0, which was never deployed); production last showed 1.6.0.
+
+Directives in force:
+
+- The wire form is a machine code, not a human language (Totem "IOTA-1 Wire Form", Taboo TABOO-03). The specification, registry and decoder stay published.
+- IOTA-1 is in alpha, working toward beta, and any part may be rewritten.
+- The measure is reasoning transfer per token.
+- Draft m1: `docs/long-term-memory/iota-1-overhaul.md`, sections "Draft m1" and "Draft m1 hardened". Kit r4 tests m1 and is held until the owner ships it.
+
+### Feature/improvement focus
+
+1. If results or reports are attached (kit r3 or r4 runs, or the research reports R11 to R14 of batch 7a0d8e56-3dce-4ab9-b873-c029e716eadb): ingest them under the UAIX rules.
+   - Re-score with the kit, check integrity and read single runs.
+   - For r4, run `python3 m1/taboo03.py` on the delivered m1 messages.
+   - Apply the decision rule set before the results, and record what models actually wrote in m1, especially whether senders kept the language rotation.
+2. If the owner says to ship kit r4: set its version to r4, write the final assignment, package it with `sh build/agent-test-kit-r4/pack.sh` and hand over the zip with a short prompt for the external agent.
+3. Otherwise, close the cl100k gap against English with the same terse wording (m1 is +5% to +20% there) without losing the TABOO-03 margin. Measure each change on the kit graphs (seeds 1 to 20), for example:
+   - reorder the cycle so the most frequent concepts land on languages cheap in both tokenizers;
+   - use shorter forms or abbreviations a model still reads;
+   - use symbols for frequent relations (count, rate, limit).
+   Record the changes that failed too.
+
+### Code/source changes
+
+- m1 in `iota-1/iota1.js` behind the version switch; `build/iota-1/gen_primer.py`, `build/iota-1/gen_vectors.py` (`--candidate`); `build/iota-1/m1/` (regenerate `vocab.json` with `select.py`); kit r4. Kit r3 stays as shipped (frozen copies pinned).
+- Memory updates. Bump the version, add the README changelog entry and build only with `php build/release.php`. Hand over with the deploy steps and the live check.
+
+### Automated tests/checks
+
+- Run the live check first. `php tests/run.php` passes, with the protected Totem and Taboo prefixes, the pinned alpha.2 files and the kit r3 frozen copies.
+- `sh build/agent-test-kit-r4/pack.sh /tmp/kit-r4` passes: 100% for a perfect transfer and 0% for an empty one, `measure.mjs --check --taboo03` (worst share at most 0.30), a byte-identical regeneration of `m1/vocab.json`, and the m1 vectors.
+- `sh build/agent-test-kit-r3/pack.sh /tmp/kit-r3` gives a zip whose files are identical to the shipped r3 zip.

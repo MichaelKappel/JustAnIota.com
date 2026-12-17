@@ -1,0 +1,26 @@
+---
+uai: "1.0"
+type: style
+status: active
+---
+
+# Style
+
+- Follow existing WordPress and PHP style where present.
+- Use WordPress APIs, hooks, filters, escaping, and sanitization for custom PHP.
+- Prefer block theme conventions for new theme work unless a human specifies otherwise.
+- Keep memory files factual, concise, and evidence-oriented.
+- Do not add marketing claims without public evidence and owner approval.
+
+## Visual Direction
+
+- Use the official PNG-derived shield/wordmark family from `E:/Source/WP/JustAnIota/Just_An_Iota_Offical_Logo.png` for branding, favicon, header, press, and compact UI uses.
+- Logo images must render on transparent backgrounds. Do not add persistent rectangular backplates behind logos.
+- The header shield image must not inherit `.site-branding__mark` pseudo-frames, inset borders, colored boxes, or cream/yellow/white backplates. Use the transparent PNG mark directly, prefer the 256px derivative for the larger header slot, scale it to fill the available space, and keep any social-preview card backgrounds separate from raw logo rendering.
+- The highly visible top utility strip must read like public-facing "about us" positioning, not internal governance documentation. Preferred copy: `We build compact AI messaging tools.` Keep it short enough for the narrow top slot. Do not put canonical-host bookkeeping, protocol-authority boundaries, or UAIX.org ownership language in that top strip; keep those details in About, Press, footer, metadata, or memory where context needs them.
+- Preserve room near the header logo/domain for the muted middle tagline `Compact AI messaging tools` plus the smaller supporting line `Language-neutral AI messaging: registries, schemas, validation.` The top header label `JustAnIota UAI tooling` and the smaller supporting line should share the same gold/brown accent color. Do not recolor `Compact AI messaging tools`; keep it in the existing muted blue-gray title color. Keep the supporting line concise enough to stay on one desktop line while still explaining the site without replacing the official shield or primary domain wordmark.
+- The single-character domain can be explained in text, but it must not replace the official logo family as the live brand.
+
+- Keep visual alignment with the related ɩ.com / JustAnIota.com identity when shared branding is in scope.
+- Favor a blue authority-site look with a shield/circuit motif, clean public-standards presentation, and a layout close to the sister `Iota-authority-theme.zip` when that package becomes available.
+- Do not install or trust a theme ZIP automatically; inspect source, provenance, licensing, and package contents first.

@@ -1,0 +1,29 @@
+---
+uai: "1.0"
+type: long-term-memory
+project: "JustAnIota.com"
+created: "2026-05-26"
+updated: "2026-05-26"
+status: active
+destination: "https://AIWikis.org/justaniota/"
+---
+
+# Long-Term Memory
+
+Reviewed durable memory for JustAnIota.com routes to `https://AIWikis.org/justaniota/` after source-site review. AIWikis long memory can preserve source-safe summaries, original-file manifests, checksums, and retrieval pointers, but this source tree remains the authority for current code, content, package state, and deployment evidence.
+
+Do not leave old memory folders as active truth. Consolidate current facts into `.uai/short-term-memory.uai`, preserve durable reviewed material in the long-term wiki/archive, and remove or clearly retire the confusing path.
+
+<!-- BEGIN WORKSPACE-UAI-MEMORY-RULE -->
+## Workspace .uai Memory Rule
+
+This record is part of the canonical local `.uai/` suite. Do not create a separate memory directory, wiki folder, or scattered Markdown notes for default project memory.
+
+If legacy or mistakenly created memory exists, review it before broad work. Move current working facts into `.uai/short-term-memory.uai` or the correct typed `.uai/*.uai` record, preserve durable reviewed facts in the long-term wiki/AIWikis namespace or `.uai/archives/` evidence, document what moved, then remove or clearly retire the confusing path.
+<!-- END WORKSPACE-UAI-MEMORY-RULE -->
+
+## UAIX And LLM Wiki Wizard Alignment
+
+- .uai/wiki-wizard-alignment.uai records the active wizard-source rule for this project.
+- Root shared wiki report/file pages must be crawl maps, not flattened dumps of every sibling site's reports or files.
+- Source-site .uai/ truth wins over unreviewed wiki memory until facts are reviewed and promoted.

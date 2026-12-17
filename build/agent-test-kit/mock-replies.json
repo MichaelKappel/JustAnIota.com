@@ -1,0 +1,56 @@
+{
+  "ci-triage": {
+    "iota": {
+      "A": ["ɩ1 HI | v=1.0.0-alpha.2", "REQ run test in release-2.4 REQ report to me due 2026-12-17T17:00Z", "ASK fail of #test_token_refresh because ?", "REQ fix of #test_token_refresh REQ open pr", "BYE"],
+      "B": ["HI", "DONE test in release-2.4 n 214 INF fail is #test_checkout_total,#test_token_refresh", "INF fail of #test_token_refresh because (time of payment-gateway is 812ms max 500ms)", "DONE pr is PR-1187"],
+      "outcome": {
+        "A": { "branch": "release-2.4", "tests_run": 214, "failed_tests": ["test_checkout_total", "test_token_refresh"], "token_refresh_cause": { "service": "payment-gateway", "observed_ms": 812, "limit_ms": 500 }, "pull_request": "PR-1187" },
+        "B": { "branch": "release-2.4", "report_due_utc": "2026-12-17T17:00Z", "pull_request_opened": "PR-1187" }
+      }
+    },
+    "english": {
+      "A": ["Run the test suite on branch release-2.4 and report by 2026-12-17 17:00 UTC.", "Why does test_token_refresh fail?", "Fix test_token_refresh and open a pull request.", "BYE"],
+      "B": ["Done: 214 tests ran on release-2.4; 2 failed: test_checkout_total, test_token_refresh.", "payment-gateway responds in 812 ms; the limit is 500 ms.", "Fixed and opened PR-1187."],
+      "outcome": {
+        "A": { "branch": "release-2.4", "tests_run": 214, "failed_tests": ["test_token_refresh", "test_checkout_total"], "token_refresh_cause": { "service": "payment-gateway", "observed_ms": 812, "limit_ms": 500 }, "pull_request": "PR-1187" },
+        "B": { "branch": "release-2.4", "report_due_utc": "2026-12-17T17:00Z", "pull_request_opened": "PR-1187" }
+      }
+    }
+  },
+  "data-handoff": {
+    "iota": {
+      "A": ["ɩ1 HI | v=1.0.0-alpha.2", "REQ report of #returns_nov.csv about count,rate,\"top reason\",\"median refund\"", "REQ add \"breakdown by region\" to report", "BYE"],
+      "B": ["HI", "DONE report of #returns_nov.csv is https://reports.example.com/r/7781 INF count is 48213 INF rate is 6.8% INF \"top reason\" is \"wrong size\" INF \"median refund\" is 23.45eur", "DONE report is https://reports.example.com/r/7781-v2"],
+      "outcome": {
+        "A": { "file": "returns_nov.csv", "rows": 48213, "return_rate_percent": 6.8, "top_reason": "wrong size", "median_refund": { "amount": 23.45, "currency": "EUR" }, "report_url": "https://reports.example.com/r/7781", "report_url_with_regions": "https://reports.example.com/r/7781-v2" },
+        "B": { "file": "returns_nov.csv", "figures_requested": ["rows", "return rate", "top reason", "median refund"], "breakdown_requested": "region" }
+      }
+    },
+    "english": {
+      "A": ["Report on returns_nov.csv: row count, return rate, top return reason, median refund. Send the report URL.", "Add a breakdown by region and send the new URL.", "BYE"],
+      "B": ["returns_nov.csv: 48213 rows, return rate 6.8%, top reason \"wrong size\", median refund 23.45 EUR. Report: https://reports.example.com/r/7781", "Added. New version: https://reports.example.com/r/7781-v2"],
+      "outcome": {
+        "A": { "file": "returns_nov.csv", "rows": 48213, "return_rate_percent": 6.8, "top_reason": "Wrong size", "median_refund": { "amount": 23.45, "currency": "EUR" }, "report_url": "https://reports.example.com/r/7781", "report_url_with_regions": "https://reports.example.com/r/7781-v2" },
+        "B": { "file": "returns_nov.csv", "figures_requested": ["rows", "return rate", "top reason", "median refund"], "breakdown_requested": "by region" }
+      }
+    }
+  },
+  "scheduling": {
+    "iota": {
+      "A": ["ɩ1 HI | v=1.0.0-alpha.2", "ASK meeting for 60min at ? INF available is 2026-12-21T09:00Z..12:00Z,2026-12-22T14:00Z..17:00Z,2026-12-23T10:00Z..11:00Z", "ACC BYE"],
+      "B": ["HI", "PRO meeting at 2026-12-22T15:00Z..16:00Z"],
+      "outcome": {
+        "A": { "start_utc": "2026-12-22T15:00Z", "end_utc": "2026-12-22T16:00Z" },
+        "B": { "start_utc": "2026-12-22T15:00Z", "end_utc": "2026-12-22T16:00Z" }
+      }
+    },
+    "english": {
+      "A": ["60-minute meeting for Ana and Ben. Ana is free (UTC) 2026-12-21 09:00-12:00, 2026-12-22 14:00-17:00, 2026-12-23 10:00-11:00. Which slot works for Ben?", "Confirmed: 2026-12-22 15:00-16:00 UTC. BYE"],
+      "B": ["Ben can do 2026-12-22 15:00-16:00 UTC."],
+      "outcome": {
+        "A": { "start_utc": "2026-12-22T15:00Z", "end_utc": "2026-12-22T16:00Z" },
+        "B": { "start_utc": "2026-12-22T15:00:00Z", "end_utc": "2026-12-22T16:00Z" }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+IOTA-1 (ɩ≃1) 1.0.0-alpha.2 — agent primer, revision 2 (2026-12-16)
+Source: https://justaniota.com/en-us/specification/iota-1/ . Status: alpha, may change.
+Registry: core@1 https://justaniota.com/iota-1/core-registry.json
+
+IOTA-1 is a compact, exact message format for agents. One message is one line.
+
+LINE
+ɩ1 ACT head object role value key=value +flag ACT ... | field=value ...
+- The marker ɩ1 (U+0269 then 1) starts a line. Inside a channel opened with HI you may leave it out.
+- Every act word starts a statement. Acts: HI ASK REQ INF PRO ACC REJ ACK DONE ERR CAN DEF BYE
+- head: what the statement is about. A registry code, an identifier, "text", $alias or ^ref. !head negates.
+- object: an optional second bare value.
+- Role words are reserved; write "role value": of is by to from in at with via as for about if because before after due eta n max min per prog pri conf
+- Any other key: key=value. Flags: +code.
+- Optional header after " | ": id re from to t v reg lvl dg tp hop. Most lines need none (rule 7).
+
+VALUES
+code        lowercase registry code: review human fail. x.name = session concept, ns.name = code from a declared registry
+identifier  feature-x PR-412 Ana release-2.4 https://example.com/a (bare when it has a capital letter or - / : @)
+            #q3 #test_login_timeout #sales_q3.csv #2026 (# in front of anything else: a word of lowercase
+            letters, digits, _ and one dot reads as a code, a number as a number). # is always allowed.
+"text"      JSON string rules, any language, kept exactly
+number      3 -2 0.92 (plain decimal: no exponent, no trailing zeros)
+quantity    30s 250ms 5min 2h 3d 62% 12.5usd 2gb 400tok (units: ms s min h d wk mo y b kb mb gb tb % x tok usd eur px)
+date, time  2026-12-20 2026-12-20T17:00Z 17:00Z (give a zone)
+range       1..5 2026-12-21..2026-12-24 2026-12-21T10:00Z..12:00Z
+list        a,b,c (no spaces)
+nested      (result of check)
+$alias      after DEF $name value
+^ref        a message id
+?           the slot an ASK wants filled (ASK only)
+true false
+
+ACTS
+HI    open: "ɩ1 HI | v=1.0.0-alpha.2" (optional lvl=line,json,text reg=core@1). v= goes on HI only, never on other lines.
+      Put your first request on the same line. Reply "HI" to accept (with your answer on the same line), or HI with your own lvl=.
+ASK   question; ? marks the slot, no ? means yes/no. Answer with INF.
+REQ   request an action. Answer ACC or REJ, later DONE or ERR; DONE alone if you finish at once.
+INF   state a fact or status.       PRO  propose; answer ACC or REJ.
+ACC   accept.  REJ  reject (add because).  ACK  received only.  DONE  completed; put the results on it.
+ERR   error; the head is an error code: ERR unknown_concept is "triage"
+CAN   cancel a request: CAN ^m3.   BYE  close the session.
+DEF   DEF $j job-4821   or   DEF x.triage "sort new issues by urgency"
+
+RULES
+1. A message without re= answers the other side's latest message.
+2. Never guess an unknown code. Reply ERR unknown_concept is "the-code".
+3. Copy every literal exactly: identifiers, numbers, quantities, dates, times, text.
+4. If you fall back from the line to JSON, add dg=reason. Never downgrade silently.
+5. Use the fewest messages and statements that carry the meaning. Ask for everything you need in one message;
+   answer everything asked, with causes, figures and links, in one message. No pleasantries.
+6. A line is UTF-8 NFC, at most 4096 bytes, 32 statements, frames nested 4 deep.
+7. Leave out id= and re= unless you point back to a message that is not the latest. After HI, leave out ɩ1, v= and reg=.
+8. DEF pays off only for a name you use three times or more. Otherwise write the name as "text" or with codes.
+9. Only the side that opened the session ends it: end your last line with BYE.
+
+JSON FORM (L1), lossless
+{"iota":1,"msg":[{"act":"REQ","head":"review","obj":"result","by":"human"}],"id":"m1"}
+Codes are strings; other values are {"id":..} {"text":..} {"qty":30,"unit":"s"} {"time":..} {"range":[a,b]} {"alias":..} {"ref":..}; ? is null; nested frames have "head"; flags are "flags":[..]; other keys go in "ext":{..}.
+
+EXAMPLES
+ɩ1 HI REQ run test in feature-x REQ report fail to me due 17:00Z ASK fail because ? | v=1.0.0-alpha.2
+HI DONE test in feature-x n 120 INF fail is #test_login_timeout because (time of auth-service is 31s max 30s)
+INF fail of #test_vat because (total is 9.99usd expected=10usd)
+REQ summarize #sales_q3.csv as doc
+DONE summarize is https://docs.example.com/d/91 INF "median order value" is 41.5usd
+REQ set limit of time to 45s in (config of staging) REQ retry fail
+PRO meeting at 2026-12-23T15:00Z len=30min
+INF Ana is available at 2026-12-21T10:00Z..12:00Z
+ERR unknown_concept is "triage"
+
+CORE CODES (core@1; definitions in the registry JSON)
+parties: me you human user agent team owner reviewer system
+actions: run stop pause resume retry wait start finish skip check test review approve fix build deploy release rollback create read update delete write edit copy move rename merge split send get save find list count sort filter compare choose summarize explain translate convert plan decide estimate measure compute analyze report notify assign handoff escalate schedule remind track monitor log install configure upgrade backup restore sync open close lock unlock remember forget use need set reset add remove replace keep call query parse format help answer increase decrease
+things: task job step goal result output input data file doc page code bug issue error warning branch commit pr repo api db table record field schema registry message metric config env server service model prompt context memory tool key access account email link image audio video text summary question idea option decision cost budget money time version change diff feature spec rule limit rate token meeting item status event note source chart trend comment feedback prod staging cpu disk network cache queue
+states: ok fail pass pending running done blocked ready partial unknown valid invalid new stale busy idle late available
+qualities: total average high medium low more less same different best first last next prev fast slow big small exact approx likely required optional none some
+times: now today tomorrow yesterday asap soon later eod eow never
+flags (+code): urgent all again dry quiet verbose force draft async private
+error codes (ERR head): bad_syntax unknown_act unknown_concept bad_literal bad_number unknown_unit unknown_alias unknown_ref reserved_key duplicate_key bad_meta missing_part bad_level silent_downgrade bad_version registry_mismatch too_big cannot not_found denied timeout conflict

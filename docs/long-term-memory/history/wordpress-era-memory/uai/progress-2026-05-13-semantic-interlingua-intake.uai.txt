@@ -1,0 +1,52 @@
+---
+uai: "1.0"
+type: progress
+status: active
+generatedAtUtc: "2026-05-13T20:00:00Z"
+---
+
+# 2026-05-13 Semantic Interlingua Proof Surface Intake
+
+This sidecar exists because the canonical hot-memory files are ACL-blocked in this unelevated shell. The existing `.uai/progress.uai`, `.uai/intake-index.uai`, root memory files, `wp-content/db.php`, and `.git/index` are owned by `BUILTIN\Administrators` and grant `BUILTIN\Users` read/execute only. `PLUTO\Michael` is running without an elevated token, so attempts to update the canonical intake index or start Studio failed with access denied.
+
+## Source Work
+
+The active `agent-file-handoff/Improvement/` semantic-interlingua batch was reviewed and dispositioned. Concrete source-site work already present in this tree:
+
+- `wp-content/mu-plugins/zz-justaniota-iota1-proof-surface.php` adds runtime-seeded proof pages, `/wp-json/jai/v1/*` REST aliases, deterministic converter/validator/registry workbenches, and homepage proof-path content.
+- `schemas/iota-1/*.schema.json` adds envelope, converter-result, concept-registry-record, and validation-report schemas.
+- `fixtures/iota-1/`, `fixtures/concepts/`, `fixtures/converter/`, `fixtures/validator/`, and `fixtures/handoff/` add deterministic examples for concept IDs, canonical envelopes, raw-vs-canonical vector metadata, NFC normalization, Unicode warnings, unknown/abstain behavior, and coding-agent test manifests.
+- `tests/jai-fixture-smoke.php` adds a dependency-free smoke check for the fixture/schema shape.
+
+## Dispositions
+
+| File | Disposition | Outcome |
+| --- | --- | --- |
+| `2026-05-13-iota1-proof-surface-implementation-notes.md` | `convert-into-roadmap-progress` | Preserved as implementation evidence and ACL follow-up context. |
+| `Architecting a True Semantic Interlingua.md` | `convert-into-roadmap-progress` | Accepted layered semantic packet, OPQ/PQ, privacy, evaluation, and versioning requirements. |
+| `Language-Agnostic Embeddings for IOTA-1 and JustAnIota.md` | `apply-now` | Applied concept canonicalization, opaque IDs, multilingual labels, raw expression evidence, and canonical concept vector metadata. |
+| `Language-Agnostic Embeddings for Semantic Equivalence.md` | `convert-into-roadmap-progress` | Accepted neutralizer/discrete-code/security ideas while rejecting exact universal-semantics claims. |
+| `language-agnostic semantic interlingua architecture built on joint multilingual embeddings and vector quantization.md` | `convert-into-roadmap-progress` | Converted component/data-flow and phased roadmap into proof surface and backend-vector follow-up state. |
+| `Robust Automated Testing Strategy for IOTA Aligned Coding AI.md` | `apply-now` | Applied schemas, fixtures, smoke test, manifest YAML, Unicode safety examples, and evidence-completeness gates. |
+| `Semantic Interlingua AI Protocol Research.md` | `convert-into-roadmap-progress` | Preserved future-research and risk context; no 6G, ledger, or solved-universal-language claim was promoted. |
+| `Semantic Interlingua Implementation Plan.md` | `convert-into-roadmap-progress` | Accepted NFC, envelope/provenance, validation, decoding, and phase-roadmap requirements; bounded PUA and exact reconstruction claims. |
+
+## Long Memory Evidence
+
+- AIWikis raw manifest: `E:/Source/WP/AIWikis/raw/system-archives/2026-05-13-justaniota-semantic-interlingua-proof-surface-intake.json`
+- AIWikis raw copies: `E:/Source/WP/AIWikis/raw/system-archives/justaniota/intake-processing/2026-05-13-semantic-interlingua-proof-surface/agent-file-handoff/Improvement/`
+- AIWikis public-safe summary: `E:/Source/WP/AIWikis/content/pages/946-justaniota-semantic-interlingua-proof-surface-intake.md`
+- AIWikis wiki source/log/concept nodes:
+  - `E:/Source/WP/AIWikis/wiki/sources/justaniota-semantic-interlingua-proof-surface-2026-05-13.md`
+  - `E:/Source/WP/AIWikis/wiki/logs/justaniota-semantic-interlingua-proof-surface-2026-05-13.md`
+  - `E:/Source/WP/AIWikis/wiki/concepts/justaniota-semantic-interlingua-proof-surface.md`
+
+## Blocked Checks
+
+- `php` is not on PATH, so direct PHP lint and `php tests/jai-fixture-smoke.php` could not run.
+- `studio site start --path E:/Source/WP/JustAnIota --skip-browser` failed because Windows denied access to `wp-content/db.php`.
+- `scripts/Invoke-UaiFileIntake.ps1` failed because Windows denied write access to `.uai/intake-index.uai`.
+
+## Follow-Up
+
+Run an elevated ACL repair for `E:/Source/WP/JustAnIota` so canonical hot memory, `.git/index`, and Studio runtime files can be modified normally. After that, merge this sidecar into `.uai/progress.uai` and refresh `.uai/intake-index.uai`.

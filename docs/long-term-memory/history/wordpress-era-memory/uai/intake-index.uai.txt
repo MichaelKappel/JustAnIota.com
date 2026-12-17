@@ -1,0 +1,76 @@
+﻿---
+uaix: "1.0"
+type: progress
+title: "Agent File Intake Index"
+status: active
+generatedAtUtc: "2026-05-17T03:02:04.5821153Z"
+---
+
+# Agent File Intake Index
+
+Generated from `agent-file-handoff/`, `agent-file-handoff/Content/`, and `agent-file-handoff/Improvement/`.
+Files directly under `agent-file-handoff/` are misplaced and must be classified into `Content/` or `Improvement/` before they can be processed.
+Missing `Content/`, `Improvement/`, and `Archive/` folders are created automatically.
+Files in `agent-file-handoff/Archive/` are intentionally ignored.
+
+records:
+  - path: "agent-file-handoff/Improvement/Comprehensive Evaluation of Protocol5.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 44553
+    sha256: "sha256:7bc27e9814c9e48a83bcb0a01d5aee0881bd655168fdd31fe8947a6a415b8d5b"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null
+  - path: "agent-file-handoff/Improvement/Decoupled Symbolic Systems Deployment Architecture.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 57454
+    sha256: "sha256:4b13867745c6c66877979d0ace0465d6fdfd755eb6e04988c085decfcfb41035"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null
+  - path: "agent-file-handoff/Improvement/Deployment of Highly Compact Symbolic Systems with SQL Server 2025 and LM Studio.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 36589
+    sha256: "sha256:cbf8a2cb920b708feb34d64620378dd167e124a5ceb3b61887c35dacee6b06a2"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null
+  - path: "agent-file-handoff/Improvement/From Theory to IOTA Implementation.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 57279
+    sha256: "sha256:a6acf5ad9558660082b64e4c594755ce602be3b7902e93721f0ffbb60de35dd0"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null
+  - path: "agent-file-handoff/Improvement/Mapping Semantic Decoupling Patterns.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 63721
+    sha256: "sha256:b4066e9f8d42dab641db26505cf324f0344c73728bcb8d38c605d5f2bd9d4dec"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null
+  - path: "agent-file-handoff/Improvement/Semantic decoupling.md"
+    bucket: Improvement
+    routeHint: site-improvement-report
+    sizeBytes: 40028
+    sha256: "sha256:888e7088375ffb02d817418c521181e15a0dbba3a65c2b05c7384ac9ded6af0b"
+    status: needs-agent-review
+    detectedKind: markdown
+    reviewRisk: low-to-medium
+    disposition: pending
+    reviewedAtUtc: null

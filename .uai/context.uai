@@ -1,0 +1,24 @@
+---
+uai: "1.0"
+type: context
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# Context
+
+- Purpose: show the benefits of compact non-human communication (Totem). AI systems, agents and software exchanging compact, structured, language-neutral messages instead of verbose human-language text: fewer bytes and tokens, faster and cheaper handoffs, meaning that does not depend on one human language, and structure a machine can check.
+- Role: authority surface and workbench for IOTA-1 (ɩ≃1): profile records, registry, schemas, examples, validator and converter expectations, and browser tools.
+- Audience: builders of AI agents and multi-agent systems, people evaluating compact machine messaging, and AI agents reading the site.
+- Site type: self-contained plain PHP site rebuilt on 2026-12-15 from the JustAnIota WordPress theme 3.187.0. 51 page records, news, search, press kit, five browser tools, and the published IOTA-1 files under `iota-1/` (primer, registry core@1, JSON Schema, vectors, reference implementation, benchmark).
+- Current public truth: what the site code in this folder renders. Its version is in `app/version.php` and shows in the footer.
+- Locales: `/en-us/` and `/zh-cn/` prefixes serve the same English content; canonical links use `/en-us/`.
+
+## Success criteria
+
+- A first-time visitor understands the purpose from the opening of the home page.
+- The tools show the benefits with concrete before-and-after examples and work in the browser without a server API.
+- Quantified claims come only from `iota-1/benchmark.json` (measured) and are restated as measured, including where IOTA-1 does not win.
+- Every published claim matches shipped behavior. Nothing published breaks TABOO-01 or TABOO-02.
+- `php tests/run.php` passes for every release.

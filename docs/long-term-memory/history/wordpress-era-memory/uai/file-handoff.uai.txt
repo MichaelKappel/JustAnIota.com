@@ -1,0 +1,50 @@
+---
+uaix: "1.0"
+type: operations
+title: "Agent File Handoff"
+status: active
+---
+
+# Agent File Handoff
+
+## Purpose
+
+This site uses AGENTS.md-triggered local file intake: visible, reviewed, dispositioned.
+
+In the configured File Handoff plus LLM Wiki mode, review is not complete until accepted information has driven concrete source-site work or a durable no-change/defer/block decision, hot memory has been updated, the original files have been preserved in AIWikis long-memory with transfer evidence, and active files have been moved to Archive.
+
+## Active Buckets
+
+- `agent-file-handoff/Content/` is for candidate public or editorial material.
+- `agent-file-handoff/Improvement/` is for audits, QA findings, bug notes, roadmap suggestions, strategy, and site-fix work.
+- `agent-file-handoff/Archive/` is for already-dispositioned files and is ignored during routine intake.
+- `agent-file-handoff/` root is not an active bucket. If files are found directly under the root, classify them into `Content/` or `Improvement/` before disposition and record the root drop as a setup defect.
+- The local intake helper creates missing `Content/`, `Improvement/`, and `Archive/` folders and flags root-level misplaced files so a missing folder does not silently hide active intake.
+- If a human explicitly asks an LLM Wiki such as AIWikis.org to consolidate Archive files, record source path, final memory path, sha256, disposition, actor, time, and transfer evidence, then update the LLM Wiki history/log/index before removing the source archive copy.
+
+## Required First Response
+
+If `.uai/intake-index.uai` lists `needs-agent-review` files, the AI must summarize each file, name the risk, recommend a disposition, name the target surface, and name checks needed before unrelated broad work.
+
+For accepted files, the AI must also name the concrete work completed, the hot-memory file updated, the long-memory destination, and the Archive destination. Memory routing alone is not completion.
+
+If no active files are pending, the AI must say:
+
+File intake checked: No active Content or Improvement files require review.
+
+## Dispositions
+
+- Apply now.
+- Convert into roadmap/progress state.
+- Archive as duplicate.
+- Defer with reason.
+- Ask for clarification.
+- Block as unsafe or out of scope.
+
+## Blocked Extensions
+
+Block automatic execution for `.bat`, `.cmd`, `.exe`, `.msi`, `.phar`, `.php`, `.php3`, `.php4`, `.php5`, `.phtml`, `.ps1`, and `.sh`.
+
+## Trust Boundary
+
+Indexing is not approval. Checksums identify bytes, not truth. Route hints are suggestions, not publishing authorization. Promotion requires normal review for the named target. Executable files must never be run automatically.

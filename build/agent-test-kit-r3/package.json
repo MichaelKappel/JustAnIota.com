@@ -1,0 +1,14 @@
+{
+  "name": "iota1-reasoning-transfer-kit",
+  "version": "3.0.0-r3",
+  "private": true,
+  "description": "IOTA-1 reasoning-transfer test: alpha.2, the unpublished alpha.3.c1 candidate, English and JSON at fixed token budgets (JustAnIota.com).",
+  "scripts": {
+    "dry": "node check.mjs",
+    "measure": "node measure.mjs",
+    "score": "node score.mjs"
+  },
+  "dependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

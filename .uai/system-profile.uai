@@ -1,0 +1,47 @@
+---
+uai: "1.0"
+type: system-profile
+project: "JustAnIota.com"
+updated: "2026-12-16"
+status: active
+---
+
+# System Profile and Setup Configuration
+
+This is the authoritative record of the UAIX setup selections for this project. `AGENTS.md`, `.uai/readme.human` and `.uai/agent-pickup.uai` point here instead of carrying a full canonical setup URL, because several original selections are unknown.
+
+## Latest applied operation
+
+- Operation: Update / Maintenance, applied 2026-12-16 by the agent on the owner's request.
+- Operation URL (explicit targets only): https://uaix.org/en-us/tools/ai-memory-setup-url-builder/?operation=update&memory=docs-folder&loops=1&code=yes&project-add=website
+- Guidance as given in the owner's prompt: contract `uaix.agent-setup-entry.v1` 1.4.0; operation guidance SHA-256 `2129f8e915004da093405046e88045b0cc6da88fb35f782abcd9108b8e3a6661`; contract SHA-256 `83cc83844a7c93fbd0fd6c2c1051b5790c320d50d512a7cfcbd742c7fef4fc5d`.
+- Live check on 2026-12-16: `https://uaix.org/memory-setup-contract.json` reported format `uaix.ai-memory.integration-config.v1`, version 1.4.0. The fetch tool returned summaries only, so the digests were not verified byte-for-byte. Freshness: version verified, digests unverified.
+- Guidance files consulted (summaries): agent-setup.txt, files.txt, update.txt, add-project-type.txt, docs-folder.txt, loops.txt, individual-work.txt, repair-verification.txt, project-types.json (catalog release 2026.12.06.3).
+- Original canonical setup URL: not recovered. The provided older memory did not include `AGENTS.md` or `agent-pickup.uai`. Historical wizard source (evidence of the old setup, not a current selection): https://uaix.org/en-us/tools/ai-memory-package-wizard/#setup-file-handoff-llm-wiki
+- Full canonical URL regeneration: blocked until the owner confirms the unknown selections below.
+
+## Selections
+
+| Setting | Prior state and evidence | Requested 2026-12-16 | Effective now |
+| --- | --- | --- | --- |
+| Bundle | Project Handoff (decision 2026-05-02). Verified, historical. | omitted | Project Handoff (preserved) |
+| memory | LLM Wiki long memory at https://AIWikis.org/justaniota/ (older long-term-memory and file-handoff records, May to June 2026), equivalent to `llmwiki-llmwikis`. Verified, historical. | `docs-folder` | `docs-folder`: new durable material goes to `docs/long-term-memory/`. The AIWikis namespace was unreachable, so its contents are not migrated. It stays a legacy source, not retired and not deleted. Migration gate: BLOCKED. |
+| visibility | Repository policy unknown. Website: memory internal (decision 2026-05-02, `.htaccess` denial). | omitted | Preserved. Repository policy unknown; website access restricted; transfer custody private zip to owner. |
+| file-handoff | 1 (older file-handoff and intake-index records). Verified, historical. | omitted | 1 (preserved; adapted to chat uploads, see `.uai/file-handoff.uai`) |
+| multi-agent | Unknown; no evidence found. | omitted | unknown |
+| advanced-persona | Unknown; no persona files in the provided memory. | omitted | unknown |
+| persona-safety-overlay | Unknown. | omitted | unknown |
+| loops | 1 (Totem: Recursive Suggested Next Prompt Contract). Verified. | 1 | 1 (already satisfied; continuation record restored) |
+| code | Code-bearing (WordPress theme, plugin, test plan). Verified, historical. Now plain PHP and JavaScript. | yes | yes |
+| project types | Unknown; no project-type record and no primary recorded. | `project-add=website` | `website` added (catalog: artifacts site source, content, routes, deployment configuration; verification: "test routes, accessibility, security and changed behavior"). Other prior types and the primary remain unknown; no primary set. |
+| locale | Unknown (site serves `/en-us/` and `/zh-cn/` routes). | omitted | unknown |
+
+## Website type coverage
+
+| Artifact | Location | Check |
+| --- | --- | --- |
+| Site source | `index.php`, `app/`, `templates/`, `assets/` | PHP lint and route checks in `tests/run.php` |
+| Content | `content/` | Route, link and taboo-term checks in `tests/run.php` |
+| Routes | `app/router.php`, `router.php`, `content/redirects.php` | Every sitemap URL returns 200; internal links resolve |
+| Deployment configuration | `.htaccess`, nested `.htaccess` files, nginx rules in `README.md`, `config.php` | Denial checks in `tests/run.php`; Apache test when rules change |
+| Accessibility | templates and CSS (skip link, landmarks, labels) | Manual review; no automated accessibility check yet |

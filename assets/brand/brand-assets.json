@@ -1,0 +1,257 @@
+{
+  "brand_asset_manifest": "justaniota-official-brand-assets.v2",
+  "canonical_source": "E:/JustAnIota/Just_An_Iota_Offical_Logo.png",
+  "source_sha256": "b3e574dfc6b9449e5b1134d479fa16fa2de943a77cad506d4b77d6ea785c0cf6",
+  "rule": "This PNG is the official JustAnIota / short-domain branding source. Logo derivatives must keep transparent backgrounds and must not be replaced by inherited UAIX/SVG/text-only/character-only lockups.",
+  "transparent_logo_backgrounds_required": true,
+  "generated": [
+    {
+      "file": "justaniota-official-lockup-master.png",
+      "label": "Official cropped full lockup master",
+      "transparent_background": true,
+      "bytes": 1072316,
+      "sha256": "569475e945af228a9498710aaf5f5b89dc2253b769c84aa2978e01eb2d94de7d",
+      "dimensions": "1220x578"
+    },
+    {
+      "file": "justaniota-official-lockup-1280.png",
+      "label": "Official full lockup 1280px",
+      "transparent_background": true,
+      "bytes": 576214,
+      "sha256": "aba092bd343aaf259376ea000b6ef37f0943e3152fada29584e9fcc1c5cc5796",
+      "dimensions": "1280x606"
+    },
+    {
+      "file": "justaniota-official-lockup-1280.webp",
+      "label": "Official full lockup 1280px WebP",
+      "transparent_background": true,
+      "bytes": 447698,
+      "sha256": "e97460485821c4f7b62f3b76bb6ef8edf2e7d79944747caa58160ab5c90eb302",
+      "dimensions": "1280x606"
+    },
+    {
+      "file": "justaniota-official-lockup-640.png",
+      "label": "Official full lockup 640px",
+      "transparent_background": true,
+      "bytes": 159371,
+      "sha256": "02e472dfa4f56c6b2a094135e10d5e1ac4fcd452a753a9fe2f0422af8a0973f5",
+      "dimensions": "640x303"
+    },
+    {
+      "file": "justaniota-official-lockup-640.webp",
+      "label": "Official full lockup 640px WebP",
+      "transparent_background": true,
+      "bytes": 119488,
+      "sha256": "443f70af38199cbe5ff684f7a03a9c1606540f6fff4d7e3b955467ab11154423",
+      "dimensions": "640x303"
+    },
+    {
+      "file": "justaniota-official-lockup-320.png",
+      "label": "Official full lockup 320px",
+      "transparent_background": true,
+      "bytes": 48101,
+      "sha256": "7dafb6de88cd91c8660c4dc7351ba7ab11f4007b847422e10e578d2fcf53dade",
+      "dimensions": "320x152"
+    },
+    {
+      "file": "justaniota-official-lockup-320.webp",
+      "label": "Official full lockup 320px WebP",
+      "transparent_background": true,
+      "bytes": 35232,
+      "sha256": "b320b7ea46073c2f6982999493aaec36bd3589b3cdcb935cb58b4dc5246eaf6e",
+      "dimensions": "320x152"
+    },
+    {
+      "file": "justaniota-official-mark-master.png",
+      "label": "Official shield mark master",
+      "transparent_background": true,
+      "bytes": 894163,
+      "sha256": "224994c576aadf73b5ba500314a2d2ceb409c535514852ab0566b124271c0718",
+      "dimensions": "1024x1024"
+    },
+    {
+      "file": "justaniota-official-mark-512.png",
+      "label": "Official shield mark 512px",
+      "transparent_background": true,
+      "bytes": 273051,
+      "sha256": "7e17b86c41650ea5e10574e07e4c3c7ce58992b11c359b2a561fb4d469747221",
+      "dimensions": "512x512"
+    },
+    {
+      "file": "justaniota-official-mark-256.png",
+      "label": "Official shield mark 256px",
+      "transparent_background": true,
+      "bytes": 75060,
+      "sha256": "3f9fb800a2f3b59e91132c895509d99d7b62dbcfbfa326a93482f7ef9fad17a4",
+      "dimensions": "256x256"
+    },
+    {
+      "file": "justaniota-official-mark-192.png",
+      "label": "Official shield mark 192px",
+      "transparent_background": true,
+      "bytes": 44671,
+      "sha256": "b2602250fcec8e1198b6e57d0c3c2ced56e2c7128ec8e018ac5b14a5a504cbfd",
+      "dimensions": "192x192"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "label": "Official shield mark 180px",
+      "transparent_background": true,
+      "bytes": 39821,
+      "sha256": "4287076cbe425b91d7eab2e47319cbba966f7913a1aadb5be20639e42e3d999f",
+      "dimensions": "180x180"
+    },
+    {
+      "file": "justaniota-official-mark-128.png",
+      "label": "Official shield mark 128px",
+      "transparent_background": true,
+      "bytes": 21209,
+      "sha256": "66899ee8b6a0cc0bca4903a648ef5937f018139d67105c86555db086afb93d81",
+      "dimensions": "128x128"
+    },
+    {
+      "file": "justaniota-official-mark-64.png",
+      "label": "Official shield mark 64px",
+      "transparent_background": true,
+      "bytes": 6188,
+      "sha256": "9cc519e7e615d5aa9389c6987a4833756f63cfec4962c0f5c1329195b8cbe7ea",
+      "dimensions": "64x64"
+    },
+    {
+      "file": "justaniota-official-mark-32.png",
+      "label": "Official shield mark 32px",
+      "transparent_background": true,
+      "bytes": 2005,
+      "sha256": "5398d600d5b485a91b67fbefbf2a445967781e729f48b2f67cb7c1e3cc688bbd",
+      "dimensions": "32x32"
+    },
+    {
+      "file": "justaniota-official-mark-16.png",
+      "label": "Official shield mark 16px",
+      "transparent_background": true,
+      "bytes": 769,
+      "sha256": "9964a038c82310245319fe7a3156eb3f283d75097a7304039f694ac59c62c259",
+      "dimensions": "16x16"
+    },
+    {
+      "file": "justaniota-official-mark-512.webp",
+      "label": "Official shield mark 512px WebP",
+      "transparent_background": true,
+      "bytes": 209488,
+      "sha256": "4c924b0e9dbdca885267ce5da727e15c1c09f8ddbd4c5fd7550bdb52cd14db07",
+      "dimensions": "512x512"
+    },
+    {
+      "file": "justaniota-official-mark-128.webp",
+      "label": "Official shield mark 128px WebP",
+      "transparent_background": true,
+      "bytes": 15684,
+      "sha256": "b69e006da624a7c0000fe03960e92a4b84248b91798184df6f97c0ee59c1ee16",
+      "dimensions": "128x128"
+    },
+    {
+      "file": "favicon.ico",
+      "label": "Official transparent favicon ICO bundle",
+      "transparent_background": true,
+      "bytes": 6738,
+      "sha256": "4786e1aed05e3b1f952947feaca3cecdfeb06bf6b029c9cd2d4d29b063748e3f",
+      "dimensions": null
+    },
+    {
+      "file": "justaniota-official-wordmark-960.png",
+      "label": "Official wordmark 960px",
+      "transparent_background": true,
+      "bytes": 224876,
+      "sha256": "803a0b9925996d0c93fbb1756f2c4967d38980e880ddd5e4442948722c7e3720",
+      "dimensions": "960x489"
+    },
+    {
+      "file": "justaniota-official-wordmark-960.webp",
+      "label": "Official wordmark 960px WebP",
+      "transparent_background": true,
+      "bytes": 170122,
+      "sha256": "e44e6fe64f8a9448ae75c6af373383fc767f436a293045b3aaf3d02cbe533aba",
+      "dimensions": "960x489"
+    },
+    {
+      "file": "justaniota-official-wordmark-480.png",
+      "label": "Official wordmark 480px",
+      "transparent_background": true,
+      "bytes": 67125,
+      "sha256": "766b6228cd34756a78ae93b5a7075846771ccf312eff412c599cb42a0d08d4eb",
+      "dimensions": "480x245"
+    },
+    {
+      "file": "justaniota-official-wordmark-480.webp",
+      "label": "Official wordmark 480px WebP",
+      "transparent_background": true,
+      "bytes": 49058,
+      "sha256": "74524a77169737e196a2be0633b11ca6ea123a27291afc343ada14c4c794d496",
+      "dimensions": "480x245"
+    },
+    {
+      "file": "justaniota-social-1200x630.png",
+      "label": "Official social preview 1200x630",
+      "transparent_background": false,
+      "bytes": 223810,
+      "sha256": "aa761b07a5e54be6ca535fb13f963da9ee8297bb95e78818d6b2bd6496dfd1df",
+      "dimensions": "1200x630"
+    },
+    {
+      "file": "justaniota-social-1200x630.webp",
+      "label": "Official social preview 1200x630 WebP",
+      "transparent_background": false,
+      "bytes": 36040,
+      "sha256": "218da5496eb2187a3602177535b83b2def30ea537a2d082bc53ce082b79ef894",
+      "dimensions": "1200x630"
+    },
+    {
+      "file": "justaniota-social-1200x900.png",
+      "label": "Official social preview 1200x900",
+      "transparent_background": false,
+      "bytes": 275705,
+      "sha256": "6e19ee5772585810bb7f14a9a71670b7bf697d3b40a04d78429bcb9dc351348c",
+      "dimensions": "1200x900"
+    },
+    {
+      "file": "justaniota-social-1200x900.webp",
+      "label": "Official social preview 1200x900 WebP",
+      "transparent_background": false,
+      "bytes": 42410,
+      "sha256": "6e44836de030607c5514a57be4082e60afea529cacf7e9113f4a65baf11e6267",
+      "dimensions": "1200x900"
+    },
+    {
+      "file": "justaniota-social-1200x1200.png",
+      "label": "Official social preview 1200x1200",
+      "transparent_background": false,
+      "bytes": 278115,
+      "sha256": "7e1aa43634979e140c76c406f70e2a73c9dc691c1f44c882892abd5c78df102f",
+      "dimensions": "1200x1200"
+    },
+    {
+      "file": "justaniota-social-1200x1200.webp",
+      "label": "Official social preview 1200x1200 WebP",
+      "transparent_background": false,
+      "bytes": 43050,
+      "sha256": "c38af6dbf84eaed281af78130783efa67655de5a9bdbedccb774209c3c7ba066",
+      "dimensions": "1200x1200"
+    },
+    {
+      "file": "justaniota-social-1600x900.png",
+      "label": "Official social preview 1600x900",
+      "transparent_background": false,
+      "bytes": 431987,
+      "sha256": "90d40c3e953b44360ea4bc6869fe8fd75de164246ceddab217b795be59dbbf38",
+      "dimensions": "1600x900"
+    },
+    {
+      "file": "justaniota-social-1600x900.webp",
+      "label": "Official social preview 1600x900 WebP",
+      "transparent_background": false,
+      "bytes": 59018,
+      "sha256": "f5478cbf0584ff86ebb63dd2ac3bfc7e5baeb53383f9502d330fe538bde2019a",
+      "dimensions": "1600x900"
+    }
+  ]
+}
